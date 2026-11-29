@@ -1,5 +1,14 @@
 # 分类总结
 
+## 2026-11-30 新增判断
+
+- **自动驾驶／自主系统：** failure-driven VLA flywheel 以闭环 failure map 分配合成数据预算，海事 latent probe 则把压缩表征直接接到广域移动目标判断。两者共同把“表征/数据是否有用”落回下游行动后果；重建偏差、时间对齐、长尾事件、空间误差和保守回退必须随平均指标一同公开。
+- **机器人／具身智能：** RoboEvo² 把 coding-agent 搜索、验证轨迹和策略蒸馏写成递归 harness—policy 闭环，曲面触诊又把内禀几何、接触力与主动采样统一。近期系统不再只扩大策略，而是把失败、物理状态和可复用修复纳入运行资产；试错伤害、错误经验回灌、急停和 p95 成本是硬约束。
+- **SLAM／3D／长期自治：** scene-graph EQA 的 answerability 与 AgenTAP 的主动点位复查均显示，记忆价值应按可保留、可验证并能支持下游行动的证据衡量，而非 object F1 或最终问答分数。空间状态需带来源、时效、置信度和撤销路径。
+- **GitHub Agent／Skills／基础设施／生产力：** llm.asm、opengame 与 robotics plugin 体现从极简本地运行时到高层可执行工作流的两端扩张；100x-engineer-skill、inspect-robots、agentdream 则把约束、评测和记忆维护推向同一链条。可安装性不能替代构建复现、硬件/工具最小权限、历史记录版本化与许可证审计。
+
+依据：[本期 arXiv](reports/2026-11-30/arxiv.md)／[本期 GitHub](reports/2026-11-30/github-trending.md)。
+
 ## 2026-11-29 新增判断
 
 - **自动驾驶／自主系统：** ActRosetta 显示 action 编码细节足以令导航世界模型误差和排名翻转；序贯感知认证又把扫描预算直接系到安全证据。近期“证据进入控制”的问题已延伸到动作接口本身：必须同时固定训练—rollout 编码、传感偏置假设、footprint 和闭环风险，不能以离线视频误差替代。
