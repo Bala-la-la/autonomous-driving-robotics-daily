@@ -1,137 +1,150 @@
 # 自动驾驶、机器人与开源趋势日报
 
-## 最新一期｜2026-11-30
+## 最新一期｜2026-12-01
 
-- [arXiv 独立报告](reports/2026-11-30/arxiv.md)
-- [GitHub Trending 独立报告](reports/2026-11-30/github-trending.md)
+- [arXiv 独立报告](reports/2026-12-01/arxiv.md)
+- [GitHub Trending 独立报告](reports/2026-12-01/github-trending.md)
 - [分类趋势总结](CATEGORY_SUMMARY.md)
 
 ## 日期与证据口径
 
-检索截至北京时间 2026-11-30 06:00。周末没有新的 arXiv 常规提交批次；`cs.RO` 等相关分类最新可用批次仍为 **2026-11-25 UTC v1**。本期从该批次回溯补选 7 篇，均未出现在 11 月 25--29 日报告，以下均明确不是当日新稿。题目、作者、时间、机制与数值来自 arXiv 摘要；摘要未完整披露机构时不臆测，性能为作者报告。
+检索截至北京时间 2026-12-01 06:00。周末无新的 arXiv 常规提交批次；相关分类最新可用批次为 **2026-11-27 UTC v1**。本期精选该批次 7 篇此前未纳入本仓库的论文，均明确标为回溯稿而非 12 月 1 日新稿。题目、作者、时间、方法及数值均来自 arXiv 摘要；摘要未完整披露机构时不臆测，实验结论均为作者报告。
 
 ## 自动驾驶／移动自治
 
-### 1. [A Failure-Driven Data Flywheel for Post-Training Vision-Language-Action Models](https://arxiv.org/abs/2611.34698)
+### 1. [Argus: From Rasterized-Camera Self-Play to Real-Camera Driving](https://arxiv.org/abs/2611.37876)
 
-- **作者／机构／提交：** Yuhao Luo、Zihao Sheng、Zilin Huang 等；机构未完整披露；v1，2026-11-25 16:54 UTC。
-- **问题与创新：** 新平台的驾驶 VLA 常缺少针对失败条件的数据。方法在重建的真实场景中插入目标实体，按行为要求绘制 failure map，再把合成数据预算迭代投向仍失败的条件，而非均匀扩充数据。
-- **机制／实验与结果：** 遮挡行人场景中，五轮后 AutoVLA 的关键期无碰撞率从 **0.261→0.579**、ReCogDrive 从 **0.390→0.765**；真车上后者安全通过为 **4/5**，基线 **1/5**。停牌让行的线前停车率也由 0.100→0.897（AutoVLA）。
-- **关注价值／局限：** 使“哪里补数据”可由闭环失败证据决定；仍主要依赖重建/插入场景，真实稀有事件覆盖、生成偏差、顺序训练遗忘与未发生碰撞的样本量须独立审计。
-
-### 2. [Enhancing Maritime Domain Awareness using Latent Space Representations](https://arxiv.org/abs/2611.34899)
-
-- **作者／机构／提交：** Rikard Vinge、Miguel A. Belenguer-Plomer、Isabelle Wittmann 等；机构未完整披露；v1，2026-11-25 18:51 UTC。
-- **问题与创新：** 大规模 Sentinel-1 原始影像会形成处理“数据重力”。工作直接在 TerraMind 的压缩 latent 上做船只检测、定位和类型探测，并发布约 2,000 张与 AIS 对齐、人工核验的样本。
-- **机制／实验与结果：** 线性／非线性 probe 在 latent 上检测船只的 ROC-AUC 为 **0.95**；长度超 100m 船只的定位中位误差约 **300m**，主类 AIS type-code 准确率 **62%**，且作者指出其与船长强相关。
-- **关注价值／局限：** 是将基础模型表征直接接入广域移动目标态势感知的实用路线；300m 误差和长度混杂不足以支撑近距避碰，仍需报告时间错配、小船、恶劣海况和端到端告警时延。
+- **作者／机构／提交：** Yuan Yin、Elias Ramzi、Tuan-Hung Vu、Marc Lafon、Yihong Xu 等；机构未完整披露；v1，2026-11-27 18:28 UTC（回溯）。
+- **问题与创新：** 从真实相机观测直接自博弈训练驾驶策略成本极高。Argus 先在廉价栅格化“相机”世界中完成 500 万小时 RL，再仅把预训练视觉编码器对齐到真实相机与其标签生成的 raster twin，力图将技能与外观适配解耦。
+- **机制／实验与结果：** Argus-Raster 自博弈、后期以 logged scenes 的单车 PPO 补充；DINOv3 特征对齐后迁移为相机策略。摘要报告仅用 **2.2 小时**重建相机视图已超过一个用 1,800 小时数据训练的 AlpaSim PAI 相机规划器；25 小时对齐后，在 AlpaSim/HUGSIM 比所有比较相机策略高 **5.8 PAI**、**4.9 nuPlan** 点，Argus+ PAI 为 **87.3**。
+- **关注价值／局限：** 为“海量低成本控制经验＋少量真实视觉适配”给出明确接口；但 raster 标签、重建相机和真实道路的偏差可能被对齐掩盖，须看传感失效、长尾交互、时延与实车碰撞/接管证据。
 
 ## 机器人／具身智能
 
-### 3. [RoboEvo²: Recursive Robot Self-Improvement via Harness-Policy Co-Evolution](https://arxiv.org/abs/2611.34675)
+### 2. [Grounded in Imagination: Belief-Guided Embodied Task Planning in Uncertain, Dynamic Environments](https://arxiv.org/abs/2611.37955)
 
-- **作者／机构／提交：** Chenzhi Liu、Jiehong Lin、Wei Huang 等；机构未完整披露；v1，2026-11-25 16:39 UTC。
-- **问题与创新：** 推理 agent 可探索但成本高，VLA 执行快却受限于演示。RoboEvo² 让失败驱动 coding agent 搜索 code/ICL/policy 路线并沉淀 Skill、路由与经验，再用已验证轨迹和反事实偏好蒸馏反哺策略。
-- **机制／实验与结果：** P2H（policy-to-harness）与 H2P（harness-to-policy）递归闭环；LIBERO-PRO standalone 成功率 **11.0%→84.1%**、hybrid **30.4%→90.5%**，并报告 Unitree G1-D hybrid **95.0%**。
-- **关注价值／局限：** 将 agent 试探的收益变成可复用执行资产；大幅提升仍需看真实接触失败、代码/工具沙箱、搜索预算、未见任务和“错误经验被固化”的回滚机制。
+- **作者／机构／提交：** Anqi Li、Yijia Weng、Yang You、Yining Hong、Leonidas Guibas 等；机构未完整披露；v1，2026-11-27 18:59 UTC（回溯）。
+- **问题与创新：** 家居任务同时含未知物位置、含糊偏好与外部人的动态干预，固定状态槽难以覆盖。BeliefAct 将任务相关未知项写成自由文本问题及概率化答案，并为每个假设绑定能证伪它的 test action 与预测观察。
+- **机制／实验与结果：** 新观察到来后按预测一致性重加权信念；DUET-Bench 基于 BEHAVIOR-1K 构建 8 类不确定任务。作者报告整体成功率 **86.7%**、平均轮数 **61.4**（基线 65.3--71.7）、交互距离 **169.7m**；60 轮紧预算下为 **75.0%**，基线为 65.0--67.5%，并在双 Agent Watch-and-Help 保持 100% 完成。
+- **关注价值／局限：** 把“主动观察什么”与信念更新连成可审计规划变量；自由文本信念的校准、错误测试动作的物理安全、LLM 生成的遗漏假设及真机感知噪声仍需单列评估。
 
-### 4. [Autonomous Ergodic Robotic Palpation for Elastic Mapping of Curved Soft Tissues](https://arxiv.org/abs/2611.34670)
+### 3. [CogACT2: Pretraining Simple Vision-Language-Action Models for Strong and Generalizable Robotic Manipulation](https://arxiv.org/abs/2611.37948)
 
-- **作者／机构／提交：** Luca Beber、Cem Bilaloglu、Edoardo Lamon 等；机构未完整披露；v1，2026-11-25 16:36 UTC。
-- **问题与创新：** 传统触诊常假设平面或已有 mesh。该方法仅从曲面点云出发，以 Laplace--Beltrami 几何同时约束材料估计和探索，在连续接触中构建弹性地图。
-- **机制／实验与结果：** UKF 估计局部粘弹参数，曲面 Gaussian Process 融合不确定性，diffusion-based ergodic planner 选择下一段信息量高的轨迹，混合力—阻抗控制保持接触；仿真及不同曲率/材料的硅胶 phantom 真机实验均展示一致定位。
-- **关注价值／局限：** 将曲率、接触力与主动信息采样纳入同一医疗机器人闭环；摘要未给统一定位误差/安全力阈值，组织非均质、滑移、患者运动与临床验证仍为空白。
+- **作者／机构／提交：** Yaobo Liang、Lin Luo、Chengtang Yao、Zhenhua Liu、Xi Chen 等；机构未完整披露；v1，2026-11-27 18:59 UTC（回溯）。
+- **问题与创新：** 通用操作 VLA 日益依赖复杂结构和大规模参数。CogACT2 检验更朴素的 VLM＋action transformer 能否借由统一监督获得泛化，并用 ImageAct 将静态图像依据场景几何转为机器人运动目标来扩展监督。
+- **机制／实验与结果：** 模型总计 **2.4B** 参数；异构示范经稳健标定统一到 camera-space action。作者称其在多项仿真基准优于大量 SOTA，并在 3 种真机上完成双臂与灵巧手任务；摘要未列统一成功率表。
+- **关注价值／局限：** 提醒规模并非唯一瓶颈，坐标统一和可扩展几何监督同样关键；ImageAct 的几何/标定误差、静态图像到接触动作的分布缺口、跨相机和未见本体的结果需全文与独立复现核实。
 
-### 5. [How Well Do Vision-Language Scene Graphs Serve as Memory for Embodied Question Answering?](https://arxiv.org/abs/2611.34745)
+### 4. [COMPASS: Bridging Agentic Reasoning and Dexterous Policies via Compiled Task Fields](https://arxiv.org/abs/2611.37941)
 
-- **作者／机构／提交：** Divyansh Pandey、Shubh Garg、Vedant Khandelwal、Niyati Rawal、Amit Sheth；机构未完整披露；v1，2026-11-25 17:23 UTC。
-- **问题与创新：** EQA 的最终正确率混合了记忆、读图和题目先验。论文提出 answerability：固定规则 reader 仅凭图中保留证据能答对的问题比例，以分离“图真的记住了什么”。
-- **机制／实验与结果：** 基线只恢复 **24.1%** 可见物体类别；四类定向修复让 answerability **27.2%→37.4%**、重训 QA **71.4%→75.9%**，但更好的 object F1 可反而降低 answerability；一项真实视频测试中图记忆还使准确率下降。
-- **关注价值／局限：** 对长期语义地图提出保留证据而非只报 QA 分数的诊断；实验以模拟多房间和固定 reader 为主，图更新延迟、动态遮挡、跨 session 误记和真实导航收益待验证。
+- **作者／机构／提交：** Xiaoshen Han、Jiahang Cao、Xinghang Li、Tao Kong、Hang Lai、Weinan Zhang 等；机构未完整披露；v1，2026-11-27 18:58 UTC（回溯）。
+- **问题与创新：** VLM Agent 的语义推理精细却不适合高频接触控制，冻结视觉运动策略则相反。COMPASS 把执行前的场景/指令推理编译成有状态 potential field，在动作空间中筛选或纠正策略提出的 action chunk。
+- **机制／实验与结果：** field 保留促进任务进展的 chunk、纠偏偏离语义决策的 chunk，而目标邻域仍让底层策略主导；控制环不再查询 Agent。四项真机双臂任务平均成功率由 **6.7%→76.7%**。
+- **关注价值／局限：** 是将慢速语义规划转为高速控制约束的清晰范式；potential 编译错误、状态漂移、接触力与动态障碍下的安全回退、额外前置推理时间仍不能由平均成功率覆盖。
 
-## 交叉方向：视觉几何／决策基础设施
+### 5. [Parvulus: A 10M-Scale World Action Model for Robot Manipulation](https://arxiv.org/abs/2611.37870)
 
-### 6. [Tracking Any Point with Agentic Visual Reasoning](https://arxiv.org/abs/2611.34943)
+- **作者／机构／提交：** Abdullah Ali Sivas、Peter Cho-Ho Lam、Zirui Zhou、Yong Zhang；机构未完整披露；v1，2026-11-27 18:24 UTC（回溯）。
+- **问题与创新：** 视觉操作常将多十亿参数用于模仿学习。Parvulus 在训练时添加预测空间几何与动力学的生成 decoder，使 policy latent 获得物理 grounding；decoder 推理时完全移除。
+- **机制／实验与结果：** 从头在 LIBERO 训练，**9.9M** 参数策略报告 **90--92%** 成功率、超过 **100Hz** 且单步低于 **10ms**，并称可匹配大 100 倍以上模型。
+- **关注价值／局限：** 若成立，可把世界模型从在线昂贵模块变成训练期表征约束；结果目前集中于 LIBERO，真实接触、视觉扰动、跨机器人与 aux-decoder 训练成本/消融须验证。
 
-- **作者／机构／提交：** Xuweiyi Chen、Jin Yao、Linzhan Mou 等；机构未完整披露；v1，2026-11-25 18:59 UTC。
-- **问题与创新：** 长视频中同一物理点会因遮挡、外观变化而断链，通用 VLM 通常缺少像素级对应能力。AgenTAP 直接预测坐标/可见性，并自主选择要复查的帧以验证身份、修正估计。
-- **机制／实验与结果：** 方法从自身初始预测出发主动取证；作者报告 GPT-6 Astra 无 correspondence 专项微调即超过专业跟踪器，并由重识别与重连轨迹构建 EgoTAP-4D；将其加入 D4RT 训练可提升平均 3D tracking。
-- **关注价值／局限：** 为动态建图、操作物体追踪和机器人记忆补上“可复查轨迹”接口；摘要未给完整统一数值，主动检视的延迟/成本、错误自证循环和车载实时性需实测。
+### 6. [ALV: Advancing Whole-Body Intelligence in Reverse, from Action to Language to Vision](https://arxiv.org/abs/2611.37854)
 
-### 7. [Do We Still Need Reinforcement Learning When We Can Read the World Model?](https://arxiv.org/abs/2611.34656)
+- **作者／机构／提交：** Cao Zhuo、Zhang Yingsheng、Qi Zekun、Chen Xuchuan、Li Zekai 等；机构未完整披露；v1，2026-11-27 18:11 UTC（回溯）。
+- **问题与创新：** 人形全身示范稀缺，直接堆叠视觉语言可能把不稳的底层运动带入策略。ALV 反向采用 Action→Language→Vision：先从 tracker 验证的运动建立执行 grounded action space，再以 flow policy 接入指令/本体状态，最后用遥操作数据后训练视觉。
+- **机制／实验与结果：** 语言条件动作会随新指令与 proprioception 持续重条件化；摘要称其在 tracker、扰动和长时域下具有较强执行鲁棒性并改善在线指令切换，且动作先验促进后续 VLA，未给可比较数值表。
+- **关注价值／局限：** 将平衡/可执行运动作为高层智能的前提，而非附属数据；需看跌倒率、接触冲击、动作空间对人体形态的依赖、视觉加入后的退化和真实环境长序列恢复。
 
-- **作者／机构／提交：** Mingchao Zhang、Miduo Cui、Kangze He 等；机构未完整披露；v1，2026-11-25 16:29 UTC。
-- **问题与创新：** RL 通常需要大量交互。论文考察 coding agent 直接阅读可读的环境／世界模型源码，将其转成可执行决策规则，再利用线上反馈或离线数据迭代，而不做任务专用 RL 训练。
-- **机制／实验与结果：** agent 观察环境实现、合成规则、以反馈修改；作者报告其在多类决策基准达到或超过常规 RL 且用更少交互，并给出规则演化和无源码访问的对照。
-- **关注价值／局限：** 为具身仿真、可审计规划和 world-model 工具链提供“读模型再控制”的备选范式；结论依赖可访问且忠实的源码，真实世界隐变量、模型失配、不可安全试错和代码权限不能由基准成绩消除。
+## 交叉方向：SLAM／4D 场景与可控世界模型
+
+### 7. [Mundo: Towards Customizable World Models](https://arxiv.org/abs/2611.37932)
+
+- **作者／机构／提交：** Yihang Luo、Zunnan Xu、Shangchen Zhou、Yushi Lan、Kang Liao 等；机构未完整披露；v1，2026-11-27 18:56 UTC（回溯）。
+- **问题与创新：** 视频世界模型擅长外观但隐式状态难指定物体或物理属性。Mundo 用 VLM 从 context views 恢复可编辑、可执行的 scene program，分开几何布局/物理属性与外观；程序计算动作、力、接触后的 proxy state，再引导视频模型生成。
+- **机制／实验与结果：** 自动视觉验证与数值拟合共同修正程序；作者报告在 3D proxy reconstruction 与相机可控视频生成上超过既有方法，摘要未提供指标数值。
+- **关注价值／局限：** 把“可控世界模型”落到可检查的程序状态，可服务操作、模拟与反事实；对象解析/物性拟合错误会级联污染视频，真实接触动力学、长时一致性、程序安全边界和规划收益仍待实证。
 
 ## 趋势总结
 
-- **失败正成为数据和系统更新的路由信号。** 驾驶 data flywheel 与 RoboEvo² 都把失败定位、验证和回写置于训练外层；关键不是多采样，而是避免合成偏差或错误轨迹被递归放大。
-- **长期自治需要量化“记忆是否可行动”。** EQA scene graph、AgenTAP 和海事情报都把压缩表征接到下游判断，但须同时公开证据覆盖、时效、空间误差与可撤销策略。
-- **几何与物理接口回到控制中心。** 曲面触诊和可读世界模型显示，表示若不能把曲率、接触或规则后果交给决策层，就难以只靠离线指标证明其自治价值。
+- **控制经验与视觉外观正在解耦。** Argus 把驾驶技能放进低成本自博弈，再以少量真实视觉对齐；CogACT2 与 Parvulus 则通过坐标/物理监督提升策略表征。下一步应报告真实传感失配、p95 延迟和闭环安全，而不止仿真分数。
+- **慢推理须编译为可验证的快接口。** BeliefAct 的 test action、COMPASS 的 task field、ALV 的执行 grounded action space 都把高层语义变成行动前或行动中的结构化约束；其错误、版本、撤销和急停语义应与成功率并列。
+- **世界模型向显式、可编辑状态回归。** Mundo 的可执行 scene program 与训练期物理 decoder 指向同一需求：预测若要支持自治，必须暴露可被校验、更新并限制权限的状态接口。
 
 ## 时间与证据口径
 
-检索于北京时间 2026-11-30 06:00。官方 GitHub Trending 页面请求超时，故本期**不声称**“stars today/this week”。项目由 GitHub Search（2026-11-23--29 创建）发现，并以 Repository API 复核当前 stars、forks、语言、许可证、创建和更新时间；“增量依据”仅表示创建至查询的累计增长下界。走红原因均为编辑推断，非 GitHub 归因。
+检索于北京时间 2026-12-01 06:00。官方 GitHub Trending 页面本轮请求超时，因此本期**不声称**“stars today/this week”。候选由 GitHub Search（2026-11-25--30 创建）发现，并以 Repository API 复核当前 stars、forks、语言、许可证、创建和更新时间；下表“增量依据”仅是创建至查询时的累计增长下界。与 11-30 报告同名项目的 `+` 值是两次 API 快照差，不等同官方日榜。走红原因是编辑推断；排除了明显复制/疑似灌星、营销或安全用途不适合本期范围的仓库。
 
 | 项目 | 当前 stars | 增量依据 | 语言／类别 |
 | --- | ---: | --- | --- |
-| [llm.asm](https://github.com/alesha-pro/llm.asm) | 3,659 | 11-25 创建至查询累计 | Python/Assembly／极简本地 AI |
-| [opengame](https://github.com/nexu-io/opengame) | 3,497 | 11-25 创建至查询累计 | TypeScript／Agent 游戏制作 |
-| [100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill) | 2,280 | 11-23 创建至查询累计；较 11-29 报告 +557 | JavaScript／工程 Skill |
-| [open-robotics-plugin](https://github.com/eust-w/open-robotics-plugin) | 154 | 11-25 创建至查询累计 | Python／机器人 Skill 包 |
-| [inspect-robots](https://github.com/robodeltas/inspect-robots) | 78 | 11-26 创建至查询累计 | Python／Physical-AI 评测 |
-| [agentdream](https://github.com/mvplab-ai/agentdream) | 24 | 11-24 创建至查询累计 | Python／Agent 记忆维护 |
+| [llm.asm](https://github.com/alesha-pro/llm.asm) | 4,162 | 较 11-30 快照 +503 | Assembly／极简本地 AI |
+| [opengame](https://github.com/nexu-io/opengame) | 4,091 | 较 11-30 快照 +594 | TypeScript／Agent 游戏制作 |
+| [Captae](https://github.com/sol1560/Captae) | 1,515 | 11-26 创建至查询累计 | Rust／本地媒体＋MCP |
+| [inkworks-skill](https://github.com/Moh4696/inkworks-skill) | 690 | 11-25 创建至查询累计 | JavaScript／设计 Skill |
+| [unprompted](https://github.com/mocasus/unprompted) | 464 | 11-29 创建至查询累计 | JavaScript／网页设计质量 Skill |
+| [agent-desktop-fleet](https://github.com/CodeGeek04/agent-desktop-fleet) | 227 | 11-27 创建至查询累计 | Go／Agent 沙箱基础设施 |
+| [ratchet](https://github.com/itsthecsguy/ratchet) | 213 | 11-28 创建至查询累计 | Rust／Skill 规则检查 |
+| [open-robotics-plugin](https://github.com/eust-w/open-robotics-plugin) | 179 | 较 11-30 快照 +25 | Python／机器人 Skill 包 |
 
 ## 精选项目
 
 ### 1. [alesha-pro/llm.asm](https://github.com/alesha-pro/llm.asm)
 
-- **确认信息：** API：3,659 stars、560 forks，主语言 Python、MIT；11-25 创建、11-29 更新。自述包含 Qwen3-0.6B 推理（12KB）、可启动 OS（22KB）和纯 x86-64 NASM Mini-GPT 训练器（32KB），无 C/libc 依赖。
-- **用途／适合人群：** 研究极小运行时、教学或受限环境推理路径的底层开发者。
-- **走红原因（推断）与提醒：** “可运行模型的最小实现”有强演示和学习传播性；大小/性能宣传须自行复现，汇编示例不等于生产推理栈，且应审查权重许可、数值精度与硬件兼容性。
+- **确认信息：** API：4,162 stars、636 forks，主语言 Assembly、MIT；11-25 创建、11-30 更新。自述提供 12KB Qwen3-0.6B inference、22KB 可启动 OS 与 32KB 纯 x86-64 NASM Mini-GPT trainer，无 C/libc 依赖；较昨日 API 快照 **+503**。
+- **用途／适合人群：** 研究受限运行时、模型推理最小依赖或汇编级教学实现的开发者。
+- **走红原因（推断）与提醒：** “模型能跑到多小”兼具技术演示和学习传播性；尺寸/性能主张须独立复现，示例不能直接替代生产服务，还应核查模型权重许可、数值精度与硬件适配。
 
 ### 2. [nexu-io/opengame](https://github.com/nexu-io/opengame)
 
-- **确认信息：** 3,497 stars、538 forks，TypeScript、Apache-2.0；11-25 创建、11-29 更新。项目自述为面向 coding agent 的游戏制作平台，含 100+ 可 remix 游戏及多平台发布目标。
-- **用途／适合人群：** 希望用 Agent 快速搭建、改编并发布 3D/轻量游戏原型的创作者或小团队。
-- **走红原因（推断）与提醒：** 将 Agent、模板和发布渠道打包，缩短从 prompt 到可试玩作品的距离；“viral games”是项目自述，须核对素材/模板版权、平台审核、发布凭据和不受信任代码执行边界。
+- **确认信息：** 4,091 stars、627 forks，TypeScript、Apache-2.0；11-25 创建、11-30 更新。自述为面向 coding agent 的游戏制作平台，含 100+ 可 remix 游戏，目标覆盖 Unity/Unreal 与多个发布渠道；较昨日快照 **+594**。
+- **用途／适合人群：** 要快速原型、改编并发布轻量/3D 游戏的创作者和小团队。
+- **走红原因（推断）与提醒：** 将 Agent、模板与分发出口打包，缩短可试玩作品路径；“100K/viral”等为项目自述，须审查模板和素材许可、账号凭据、渠道规则及不受信任代码执行面。
 
-### 3. [DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill)
+### 3. [sol1560/Captae](https://github.com/sol1560/Captae)
 
-- **确认信息：** 2,280 stars、293 forks，JavaScript、MIT；11-23 创建、11-29 更新。自述把 prompt 转为带形式化验证的生产代码；较昨日 API 快照 **+557** stars（该差值是两次查询间变化，不等同官方日榜）。
-- **用途／适合人群：** 已有规格、测试与审查流程，想把 Agent 产出约束为可检查工程步骤的团队。
-- **走红原因（推断）与提醒：** “可验证交付”契合对不可控生成代码的反弹；Skill 的形式化声明不等于全系统证明，应确认验证属性、可信计算基、依赖与生成代码审计范围。
+- **确认信息：** 1,515 stars、200 forks，Rust、AGPL-3.0；11-26 创建、11-30 更新。自述为跨 macOS/Windows/Linux 的本地媒体下载与资料库，配浏览器扩展和给 AI assistant 的 MCP server。
+- **用途／适合人群：** 希望在本地归档媒体、又要将检索/下载能力受控接入 Agent 的个人或工具开发者。
+- **走红原因（推断）与提醒：** 本地优先媒体工作流与 MCP 接口组合直接贴近 Agent 生产力；下载来源的条款/版权、扩展权限、MCP 暴露范围、文件落盘位置与 AGPL 合规必须先明确。
 
-### 4. [eust-w/open-robotics-plugin](https://github.com/eust-w/open-robotics-plugin)
+### 4. [Moh4696/inkworks-skill](https://github.com/Moh4696/inkworks-skill)
 
-- **确认信息：** 154 stars、1 fork，Python、Apache-2.0；11-25 创建、11-29 更新。自述提供 MuJoCo、感知、规划、sim2real 与 bring-up 的机器人 Agent Skills，并说明改编自 `google-deepmind/robotics-antigravity-plugin`。
-- **用途／适合人群：** 在 Codex/Claude Code 等环境中需要快速组织机器人仿真、感知和部署任务的研究/工程用户。
-- **走红原因（推断）与提醒：** 将具身工程知识包装为可调用步骤，降低工具入口成本；改编来源、实际维护者、硬件命令、ROS/设备网络权限及原项目许可证兼容性须逐项核验。
+- **确认信息：** 690 stars、81 forks，JavaScript、MIT；11-25 创建、11-30 更新。自述为让 Agent 绘制“工程图纸风”交互式 3D how-it-works 页面的一项 Skill。
+- **用途／适合人群：** 需要把产品机制、流程或空间结构做成可交互解释网页的设计/前端团队。
+- **走红原因（推断）与提醒：** 可直接产出视觉可验收工件，且风格定位明确；应评估生成 SVG/WebGL 的性能、无障碍、移动端降级、字体/图标来源和设计系统一致性。
 
-### 5. [robodeltas/inspect-robots](https://github.com/robodeltas/inspect-robots)
+### 5. [mocasus/unprompted](https://github.com/mocasus/unprompted)
 
-- **确认信息：** 78 stars、0 forks，Python、MIT；11-26 创建、11-28 更新。自述是开源 Physical AI evals，可让 LLM/VLA 面向机器人臂、人形机器人及实机/仿真 benchmark 运行。
-- **用途／适合人群：** 比较不同模型、具身与基准的机器人团队，以及希望将报告从单一成功率扩至可重复评测的开发者。
-- **走红原因（推断）与提醒：** 评测层恰好补上 VLA 快速接入但难横评的缺口；仓库仍很新，必须检查支持的环境/硬件、安全停止语义、指标定义和真实执行成本。
+- **确认信息：** 464 stars、3 forks，JavaScript、MIT；11-29 创建、11-30 更新。自述为供 AI coding agent 使用的网页“anti-slop”设计规则、reference tokens 与自动 UI linter。
+- **用途／适合人群：** 想在 Agent 生成页面时固定视觉基线、减少千篇一律 UI 的前端团队。
+- **走红原因（推断）与提醒：** 将审美要求转成 tokens/检查器，适合纳入 CI 或 Agent harness；“好设计”仍有主观与场景性，需检查 lint 规则可配置性、误报，以及品牌/无障碍约束是否能优先。
 
-### 6. [mvplab-ai/agentdream](https://github.com/mvplab-ai/agentdream)
+### 6. [CodeGeek04/agent-desktop-fleet](https://github.com/CodeGeek04/agent-desktop-fleet)
 
-- **确认信息：** 24 stars、4 forks，Python、MIT；11-24 创建、11-29 更新。自述为本地优先的“sleep-time”记忆整理：合并重复记录、依据 transcript 修复过期/错误笔记并提取洞见。
-- **用途／适合人群：** 拥有长会话/多任务 Agent，希望离线维护记忆质量而非无限累积上下文的开发者。
-- **走红原因（推断）与提醒：** 把记忆衰减和纠错做成后台任务，符合长程 Agent 的实际痛点；星量仍小，且自动改写历史可能丢失证据，需采用不可变原始记录、版本差异、ACL 与人工回滚。
+- **确认信息：** 227 stars、22 forks，Go、Apache-2.0；11-27 创建、11-30 更新。自述用 microVM、MCP tools 和 live console 在自有计算机上运行多台轻量、沙箱化 Linux desktop 供 Agent 使用。
+- **用途／适合人群：** 需要并行浏览器/桌面任务、并重视隔离与可视化运维的 Agent 平台工程师。
+- **走红原因（推断）与提醒：** 把多 Agent 的 GUI 执行面与隔离打包为本地基础设施；microVM 配置不自动保证安全，仍应审计网络 egress、挂载、剪贴板、凭据、资源上限和销毁/取证策略。
+
+### 7. [itsthecsguy/ratchet](https://github.com/itsthecsguy/ratchet)
+
+- **确认信息：** 213 stars、7 forks，Rust、MIT；11-28 创建、11-30 更新。项目将 `CLAUDE.md`、`AGENTS.md`、`SKILL.md` 中的 guardrail 转为跨 coding-agent harness 的确定性规则检查。
+- **用途／适合人群：** 希望将 Agent 指令中的可机器判定约束前移到提交/CI 阶段的工程团队。
+- **走红原因（推断）与提醒：** 对“仅靠 prompt 约束不稳定”的痛点给出 lint 式接口；规则覆盖不是安全证明，需评估解析边界、规则逃逸、版本化例外与对实际工具调用的强制程度。
+
+### 8. [eust-w/open-robotics-plugin](https://github.com/eust-w/open-robotics-plugin)
+
+- **确认信息：** 179 stars、0 forks，Python、Apache-2.0；11-25 创建、11-30 更新。自述提供 MuJoCo、感知、规划、sim2real 与 bring-up 的机器人 Agent Skills，并说明改编自 `google-deepmind/robotics-antigravity-plugin`；较昨日快照 **+25**。
+- **用途／适合人群：** 想在 Codex/Claude Code 等环境串联机器人仿真、感知与部署步骤的研究/工程用户。
+- **走红原因（推断）与提醒：** 将跨学科机器人常用流程包装为可调用资产，降低入口成本；来源、维护、许可证兼容和任何 ROS/设备命令的最小权限、急停与干跑机制必须逐项验证。
 
 ## 技术趋势与社区偏好
 
-- **极简可运行与高层工作流同时受欢迎。** llm.asm 把底层依赖压到极限，opengame/Skills 则将复杂能力打包成短路径；两端都需要可复现构建和明确权限面。
-- **Agent 进入“约束—评测—记忆维护”阶段。** 100x-engineer-skill、inspect-robots 与 agentdream 分别面向生成约束、物理执行评测和长期状态清理，热度并不等于安全或质量已被验证。
-- **具身 Skills 的便利性放大操作风险。** 开放机器人插件让仿真/bring-up 更易触发，也更要求设备隔离、命令 allowlist、急停和许可证/来源审计。
+- **Skill 正从提示模板演化为可检查的交付层。** inkworks-skill、unprompted、ratchet 与 robotics plugin 分别覆盖视觉产物、设计规则、确定性 guardrail 和物理工作流；社区偏好可嵌入日常开发的能力包，而不只是 prompt 集合。
+- **Agent 执行面同时下沉到本地资源与上升到可发布工件。** agent-desktop-fleet 提供隔离桌面，Captae 暴露本地媒体 MCP，opengame 直达可玩作品；每一层都需显式的文件、网络、账号与版权边界。
+- **最小可运行实现仍有强号召力。** llm.asm 的持续增长说明开发者仍重视可理解的底层路径；但教育/演示价值不能外推为生产稳定性或安全性。
 
 ## 证据链接
 
 - [GitHub Search API](https://docs.github.com/rest/search/search#search-repositories) 与 [Repository API](https://docs.github.com/rest/repos/repos#get-a-repository)：用于发现并复核 metadata；本期未宣称官方 Trending 日增。
-
 ## 内容标准与归档
 
 每期 arXiv 按问题、创新、机制、实验、价值和局限选篇；GitHub 区分可核验元数据与编辑推断。历史文件位于 [`reports/`](reports/)，跨期判断见 [分类趋势总结](CATEGORY_SUMMARY.md)。
