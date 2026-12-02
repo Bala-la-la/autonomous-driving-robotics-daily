@@ -1,5 +1,14 @@
 # 分类总结
 
+## 2026-12-03 新增判断
+
+- **自动驾驶／自主系统：** LCEM 表明简化训练环境可因轨迹优化式策略结构而迁移，但特权 actor/车道状态和路线预处理仍是结果的一部分。今后应将观测假设、参考线质量、闭环碰撞/接管和现实 ODD 分开报告，避免将仿真迁移分数误读成感知闭环安全。
+- **机器人／具身智能：** WASD、LeanWAM、SpeedWAM 把世界动作模型拆为高层未来编辑、稀疏训练计算和自适应速度三种接口；Relate2Act、PBF 将关系/地形信念显式留存，GigaEvo 则把失败修复写为可执行资产。新判断是：效率提升只有连同编辑误差、状态污染、接触风险、p95 延迟、权限与回滚才构成自治收益。
+- **SLAM／3D／长期自治：** 本期无独立 SLAM 论文改变既有结论；PBF 的本体空间信念补充了“持久状态应带置信度、对齐方式与失效边界”，但不能等同于开放环境地图能力。
+- **GitHub Agent／Skills／基础设施／生产力：** BugHunter、superpowers、stitch-skills、diagram-design 将安全流程、工程方法、规范化能力和可编辑工件一并 Skills 化；Firecrawl、last30days-skill、CLI-Anything、opensre 把它们接到外部知识、软件/CI 行动面。采用门槛已从 prompt 质量转为不可信输入隔离、最小权限、不可变证据、变更审批/回滚和许可治理。
+
+依据：[本期 arXiv](reports/2026-12-03/arxiv.md)／[本期 GitHub](reports/2026-12-03/github-trending.md)。
+
 ## 2026-12-02 新增判断
 
 - **自动驾驶／自主系统：** AMC-Drive 以 action-conditioned 未来关系消解候选冗余，spatialBSF 再把驾驶世界模型 latent 对齐到可干预的道路实体／关系。新趋势不是增加轨迹或解释标签，而是让候选覆盖与表征干预对 at-fault 后果负责；冻结预测器偏差、关系图谱误标、校准和长尾闭环必须同步公开。
