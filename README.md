@@ -1,153 +1,117 @@
 # 自动驾驶、机器人与开源趋势日报
 
-## 最新一期｜2026-12-03
+## 最新一期｜2026-12-04
 
-- [arXiv 独立报告](reports/2026-12-03/arxiv.md)
-- [GitHub Trending 独立报告](reports/2026-12-03/github-trending.md)
+- [arXiv 独立报告](reports/2026-12-04/arxiv.md)
+- [GitHub Trending 独立报告](reports/2026-12-04/github-trending.md)
 - [分类趋势总结](CATEGORY_SUMMARY.md)
 
-# arXiv 自动驾驶、机器人与具身智能晨报｜2026-12-03
+# arXiv 自动驾驶、机器人与具身智能晨报｜2026-12-04
 
 ## 日期与证据口径
 
-检索截至北京时间 2026-12-03 06:00。本期覆盖 arXiv **2026-12-01 UTC 提交的 v1**；并非把上一期的 11-30 批次重标为新稿。题目、作者、日期、机制和数值来自 arXiv 页面/摘要；摘要未完整披露机构时明确不推断，所有数字均为作者报告。
+检索截至北京时间 2026-12-04 06:00。本轮尝试访问 arXiv 抽象页、月度列表与 API（目标为 **2026-12-02 UTC** 的新提交），但连接在 12–30 秒内超时；搜索索引也未返回可逐篇核验的该批条目。为避免把 12-01/11-30 已报道论文冒充新稿，本期**不编造 5–8 篇论文条目**，并将此作为待补证据记录。恢复访问后应优先补写 12-02 UTC v1，并标明补写日期。
 
 ## 自动驾驶／移动自治
 
-### 1. [Can Policy Structure Compensate for Simplified Training Environments in Autonomous Driving?](https://arxiv.org/abs/2612.02001)
-
-- **作者／机构／提交：** 机构未完整披露；v1，2026-12-01 UTC。
-- **问题与创新：** 高保真驾驶仿真覆盖昂贵。论文把连续动作策略写为学习化的交叉熵轨迹优化器（LCEM），只在含直路的轻量模拟器中用模仿学习与 RL 训练，再直接迁移至 CARLA。
-- **机制／实验与结果：** 输入为特权 actor 位置/速度和车道边界；在 Longest6 v2，作者报告无微调迁移获得 **61 driving score、91% route completion**，预处理路线参考线后为 **68、98%**。
-- **关注价值／局限／跟进：** 为“以策略结构换取场景复杂度”给出实证，但特权状态、路线预处理与 CARLA 内评测限制现实外推；应以感知误差、动态长尾、碰撞/接管和真实道路闭环复核。
+本期未取得可逐篇复核的新论文元数据。上一期关于策略结构、特权观测和轻量仿真迁移的结论不作新增证据；请参见 [2026-12-03 独立报告](../2026-12-03/arxiv.md)。
 
 ## 机器人／具身智能
 
-### 2. [WASD: Writing Agents Steer Dreams](https://arxiv.org/abs/2612.02446)
+本期未取得可逐篇复核的新论文元数据。世界动作模型的未来编辑、稀疏算力和执行变速仍只是上一期的观察，不应据此宣称 12-02 出现了新的收敛结论。
 
-- **作者／机构／提交：** Xi Lin、Zhixu Li、Wenqian Zhang、Zhenghao Ni、Dayong Fang、Jiachen Li；机构未完整披露；v1，2026-12-01 UTC。
-- **问题与创新：** 通用 Agent 推理强但控制慢，RFM/WAM 控制快但 OOD 恢复弱。WASD 让 Agent 改写世界动作模型所想象的未来，而非用长语言提示直接干预动作。
-- **机制／实验与结果：** WASD-Zero 在执行前和执行中各读取/编辑一次未来；WASD-Tune 将引导成功 rollout 与少量 Agent 技能数据用于后训练并校准何时启用。LIBERO-Recover 上 OpenWAM **52.2→67.0%**、Cosmos **42.7→61.4%**；Tune 达 **71.8%**，高于 naive post-training 的 **50.1%**，并有真机试验。
-- **关注价值／局限／跟进：** 以低 token 接口将慢推理接入快控制；作者也指出 oracle 引导无法弥补缺失执行技能。应测量未来编辑错误、在线延迟、风险动作拦截和跨任务/本体迁移。
+## 交叉方向（SLAM／3D／长期自治）
 
-### 3. [Relate2Act: A Relationship-Conditioned Policy for Long-Horizon Manipulation](https://arxiv.org/abs/2612.02433)
+本期没有经 arXiv 页面或 API 验证的新增条目，故不以二手标题、搜索片段或推测数值替代原始摘要。恢复时应优先检查持久地图、导航状态估计和多主体协同方向。
 
-- **作者／机构／提交：** Daniel Ekpo、Pranav Puranik、Prateksha Udhayanan、Anubhav Gupta、Pulkit Kumar、Abhinav Shrivastava；机构未完整披露；v1，2026-12-01 UTC。
-- **问题与创新：** 长程操作会因对象角色和阶段改变而失去 grounding。Relate2Act 显式预测当前命令及其源/目标对象，并以关系是否满足来更新进度和对象绑定。
-- **机制／实验与结果：** 关系编码器输出状态，选中对象几何与目标关系条件化 diffusion action decoder；新建 RoboCasa-Relations。作者报告全任务成功 **78.9% vs. 3DDA 46.0%**，新组合 **47.4% vs. 12.1%**，真机 **81.0% vs. 70.0%**。
-- **关注价值／局限／跟进：** 将“下一步是什么”与“哪个物体承担角色”分开，适合审计长程故障；仍需覆盖关系识别错、遮挡/多实例、接触安全和未见关系组合。
+## 趋势总结与跟进
 
-### 4. [GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots](https://arxiv.org/abs/2612.02290)
+- **证据优先于日更完整度。** arXiv 当批元数据不可达时，复用旧稿会污染时间序列；本期保留空缺而非重复报道。
+- **待补验收：** 逐篇确认 v1 日期、作者/机构、方法、实验设置和作者报告数值；只在与已归档选题存在实质差异时更新分类总结。
+- **已验证的相邻期：** 2026-12-03 已覆盖 12-01 UTC 的驾驶 LCEM、WASD、Relate2Act、GigaEvo、LeanWAM、SpeedWAM 与 PBF，不能重标为本期新稿。
 
-- **作者／机构／提交：** Egor Cherepanov 等；机构未完整披露；v1，2026-12-01 UTC。
-- **问题与创新：** 长程控制器开发依赖反复调试且经验难复用。GigaEvo-Robotics 将 coding agent、成对 rollout 的程序改进与 quality-diversity 搜索结合，并把结果蒸馏进持续技能库。
-- **机制／实验与结果：** 子代与父代在相同任务配置运行以暴露回归；库保存可执行 skill、文本洞见和 planner。作者报告 14 个 BEHAVIOR-1K 任务平均 Q-score **0.689**，90 个 MIKASA-Robo-VLA 任务 **98.36%**、RoboMME Original **99.63%**。
-- **关注价值／局限／跟进：** 是失败—修复—资产化的完整工程闭环；应独立审计代码执行权限、搜索预算、失败样本偏差、真机损伤和技能库污染/回滚。
+## 检索入口
 
-### 5. [LeanWAM: Lean Imagination for Efficient World Action Model Training](https://arxiv.org/abs/2612.02077)
+- [arXiv 高级检索](https://arxiv.org/search/advanced)
+- [arXiv API 用户手册](https://info.arxiv.org/help/api/user-manual.html)
 
-- **作者／机构／提交：** Ruonan Yu、Junyi Hu 等；机构未完整披露；v1，2026-12-01 UTC。
-- **问题与创新：** WAM 通常继承视频生成器对未来 token 的全深度计算，训练成本高。LeanWAM 认为未来 token 可读取逐层改善的当前观察表征，无须层层更新。
-- **机制／实验与结果：** 用 boundary-anchored sparse depth routing 在共享 backbone 中做非对称计算，保留未来视频监督；覆盖 joint prediction、inverse dynamics、representation-only 三种耦合及 LIBERO、RoboTwin 2.0/真机任务。作者报告训练计算最多降 **2.04×** 且成功率提高。
-- **关注价值／局限／跟进：** 有利于将 WAM 训练预算用于更多真实/失败数据；“更少想象层”是否损害长尾预测、遮挡恢复、端到端延迟与跨硬件稳定性仍须分项报告。
-
-### 6. [SpeedWAM: Motion-Aware Adaptive Speed Control for Robot Manipulation](https://arxiv.org/abs/2612.02078)
-
-- **作者／机构／提交：** Zihan Guan 等；机构未完整披露；v1，2026-12-01 UTC。
-- **问题与创新：** 模仿 WAM 会继承演示的慢节奏，固定高速又损伤成功率。SpeedWAM 令同一 WAM 学习不同时间间隔下的动作/视频，并在运行中选择速度条件。
-- **机制／实验与结果：** 从不同 speed 条件生成 action chunk，再用当前状态和历史比较候选。作者报告 RoboTwin 任务时间平均 **1.77×** 加速，相较始终最高速成功率高 **6.38** 点；真机为 **1.67×** 加速、成功率高 **21.67** 点。
-- **关注价值／局限／跟进：** 把时序作为策略可调变量而非后处理；应重点测试候选选择的算力时延、接触/力控阶段误加速、紧急减速和 p95 而非均值。
-
-### 7. [Persistent Belief Filtering for Proprioceptive Humanoid Locomotion over Structured Terrain](https://arxiv.org/abs/2612.02168)
-
-- **作者／机构／提交：** Lee Seokju 等；机构未完整披露；v1，2026-12-01 UTC。
-- **问题与创新：** 无外感知的人形可用短期本体历史推测地形，却难跨步保存空间对齐的估计。PBF 递归融合当前短窗估计和累积地形 belief，并估计其形状一致性置信度。
-- **机制／实验与结果：** belief 与 confidence 直接输入步态策略；仿真提升楼梯攀爬和地形重建，真机覆盖楼梯和斜坡，并含消融。摘要未给出具体数值，不能补写为已证实增益。
-- **关注价值／局限／跟进：** 对视觉失效或低成本本体提供持久状态接口；结构规则地形以外的松软/动态表面、漂移累积、跌倒代价和视觉融合仍待检验。
-
-## 趋势总结
-
-- **世界模型正被拆成可编辑、可省算和可变速的控制接口。** WASD、LeanWAM、SpeedWAM 分别处理高层修正、训练计算和执行节奏，评估应同步给出干预错误、p95 延迟和接触安全。
-- **长期自治开始把关系、失败和信念作为一等状态。** Relate2Act、GigaEvo 与 PBF 的价值在于状态可更新、经验可复用；关键风险转为状态污染、错误绑定和不可逆试错。
-- **驾驶的“简化训练”收益取决于接口假设。** LCEM 的迁移结果值得追踪，但不应把特权观测和 CARLA 分数误读为传感闭环或真实道路安全。
-
-# GitHub 开源趋势晨报｜2026-12-03
+# GitHub 开源趋势晨报｜2026-12-04
 
 ## 时间与证据口径
 
-检索截至北京时间 2026-12-03 06:00。下列“日增”来自 GitHub Trending **Today** 页面，非 REST API 字段；当前 stars、forks、语言、许可证和描述由 GitHub Repository API 复核。Trending 页面和 API 的抓取时点不同，不能把两者相减当作精确增量。走红原因均为编辑推断，不代表安全或生产采用背书。
+检索截至北京时间 2026-12-04 06:00。下列“日增”来自 [GitHub Trending Today](https://github.com/trending) 页面，非 REST API 字段；stars、forks、语言和简介为同页抓取时可见值。抓取时点不同，不将日增与当前 star 相减。走红原因均为编辑推断，不代表安全、维护质量或生产采用背书。
 
 | 项目 | 当前 stars | Trending 当日星增 | 语言／类别 |
 | --- | ---: | ---: | --- |
-| [Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | 33,057 | +1,593 | Python／安全 Skills |
-| [superpowers](https://github.com/obra/superpowers) | 331,362 | +975 | Shell／Agent 工程方法 |
-| [CLI-Anything](https://github.com/HKUDS/CLI-Anything) | 69,918 | +578 | Python／Agent-native CLI |
-| [Firecrawl](https://github.com/firecrawl/firecrawl) | 215,320 | +842 | TypeScript／网页知识基础设施 |
-| [diagram-design](https://github.com/cathrynlavery/diagram-design) | 77,831 | +807 | HTML／可编辑图表 Skill |
-| [last30days-skill](https://github.com/mvanhorn/last30days-skill) | 79,515 | +691 | Python／跨源研究 Skill |
-| [stitch-skills](https://github.com/google-labs-code/stitch-skills) | 15,663 | +399 | TypeScript／设计 Agent Skills |
-| [opensre](https://github.com/Tracer-Cloud/opensre) | 17,569 | +303 | Python／CI/CD 可靠性 Agent |
+| [superpowers](https://github.com/obra/superpowers) | 332,077 | +906 | Shell／Agent 工程方法 |
+| [CLI-Anything](https://github.com/HKUDS/CLI-Anything) | 70,383 | +588 | Python／Agent-native CLI |
+| [Firecrawl](https://github.com/firecrawl/firecrawl) | 216,060 | +969 | TypeScript／网页知识基础设施 |
+| [diagram-design](https://github.com/cathrynlavery/diagram-design) | 78,424 | +761 | HTML／可编辑图表 Skill |
+| [last30days-skill](https://github.com/mvanhorn/last30days-skill) | 80,081 | +687 | Python／跨源研究 Skill |
+| [stitch-skills](https://github.com/google-labs-code/stitch-skills) | 16,032 | +493 | TypeScript／设计 Agent Skills |
+| [opensre](https://github.com/Tracer-Cloud/opensre) | 17,923 | +366 | Python／CI/CD 可靠性 Agent |
+| [AFFiNE](https://github.com/toeverything/AFFiNE) | 82,031 | +448 | TypeScript／本地优先知识工作 |
 
 ## 精选项目
 
-### 1. [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter)
+### 1. [obra/superpowers](https://github.com/obra/superpowers)
 
-- **确认信息：** 33,057 stars、3,303 forks，Python、MIT；Trending Today **+1,593**。仓库自述为 bug hunting/red-team 的 Claude Code Skill 包，含 85 Skills、16 slash commands 与漏洞报告模式。
-- **用途／适合人群：** 需要把安全审查流程系统化的应用安全和平台团队。
-- **走红原因（推断）与提醒：** 将公开漏洞知识封装为可调度步骤；使用前须隔离目标范围、网络/凭据、扫描速率和输出留存，且不可将 Skill 结果替代人工授权测试。
+- **确认信息：** Trending Today 显示 332,077 stars、29,707 forks、Shell，日增 **+906**；项目定位为 Agentic Skills 框架及软件开发方法。
+- **用途／适合人群：** 希望把规格、计划、测试和复核接入 coding agent 的个人或团队。
+- **走红原因（推断）与提醒：** 将工程流程封装为可安装入口；仍须审查命令、副作用、规则来源、版本固定和审批边界。
 
-### 2. [obra/superpowers](https://github.com/obra/superpowers)
+### 2. [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything)
 
-- **确认信息：** 331,362 stars、29,652 forks，Shell、MIT；Trending Today **+975**；定位为 Agentic Skills 框架与软件开发方法。
-- **用途／适合人群：** 希望把规格、计划、TDD、复核接入 coding agent 的个人/团队。
-- **走红原因（推断）与提醒：** 工程仪式被做成可安装路径，降低重复协作成本；应审核执行命令、模板来源、规则绕过、版本固定与审批边界。
+- **确认信息：** 70,383 stars、6,604 forks、Python，Trending Today **+588**；自述为使软件 Agent-native 的 CLI 工具。
+- **用途／适合人群：** 需将 GUI／专业软件能力暴露给脚本或 Agent 的开发者。
+- **走红原因（推断）与提醒：** Agent 对真实软件操作面需求持续上升；需设置参数 allowlist、路径边界、子进程/网络隔离及破坏性操作确认。
 
-### 3. [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything)
+### 3. [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)
 
-- **确认信息：** 69,918 stars、6,558 forks，Python、Apache-2.0；Trending Today **+578**。项目目标是让软件具备 Agent 可操作 CLI。
-- **用途／适合人群：** 要把 GUI/专业软件流程转为脚本和 Agent 工具合同的开发者。
-- **走红原因（推断）与提醒：** 抓住 Agent 难进入真实软件操作面的瓶颈；必须用参数 allowlist、路径限制、子进程/网络控制及 destructive action 确认来约束生成接口。
+- **确认信息：** 216,060 stars、11,524 forks、TypeScript，Trending Today **+969**；仓库称其连接 Agent 与 web/资料库。
+- **用途／适合人群：** 做检索、抓取、RAG 或研究型 Agent 的团队。
+- **走红原因（推断）与提醒：** 外部输入质量已是 Agent 可靠性的主瓶颈；须处理 robots/条款、版权、提示注入、凭据和 AGPL 义务。
 
-### 4. [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl)
+### 4. [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design)
 
-- **确认信息：** 215,320 stars、11,480 forks，TypeScript、AGPL-3.0；Trending Today **+842**。自述为将 web 与资料库接入 Agent 的知识基础设施。
-- **用途／适合人群：** 搜索、抓取、RAG 与研究型 Agent 团队。
-- **走红原因（推断）与提醒：** 生产 Agent 更缺可靠外部输入而非单次模型调用；应处理 robots/条款、版权、提示注入、抓取凭据、留存和 AGPL 义务。
+- **确认信息：** 78,424 stars、5,452 forks、HTML，Trending Today **+761**；提供 54 类面向 coding agent 的 self-contained HTML/SVG 图表设计。
+- **用途／适合人群：** 想让 Agent 交付可编辑技术图、流程图和设计资产的团队。
+- **走红原因（推断）与提醒：** 可编辑交付物比纯文本建议更易接入工作流；应复核 SVG/HTML 脚本、可访问性、品牌资产和版权来源。
 
-### 5. [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design)
+### 5. [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill)
 
-- **确认信息：** 77,831 stars、5,423 forks，HTML、MIT；Trending Today **+807**。提供面向多种 coding agent 的 54 类 self-contained HTML/SVG 图表设计。
-- **用途／适合人群：** 希望由 Agent 产出可编辑技术图、流程图和设计交付物的团队。
-- **走红原因（推断）与提醒：** “能编辑的成品”比纯文字建议更容易融入工作流；仍需审查品牌资产、SVG/HTML 内嵌脚本、可访问性及来源版权。
+- **确认信息：** 80,081 stars、7,373 forks、Python，Trending Today **+687**；项目自述为跨 Reddit、X、YouTube、HN、Polymarket 等来源的研究 Skill。
+- **用途／适合人群：** 需多源时效调研并保留回查线索的分析人员。
+- **走红原因（推断）与提醒：** 研究步骤可复用降低了信息搜集门槛；输出必须保留原始来源、时间窗、冲突证据，并防网页提示注入和事实拼接。
 
-### 6. [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill)
+### 6. [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills)
 
-- **确认信息：** 79,515 stars、7,252 forks，Python、MIT；Trending Today **+691**。自述从 Reddit、X、YouTube、HN、Polymarket 与 web 调研并综合摘要。
-- **用途／适合人群：** 需要多源时效研究和可回查线索的分析人员。
-- **走红原因（推断）与提醒：** 迎合“把检索变成可复用工作流”的需求；输出应保留原始来源、时间窗和冲突证据，并防范网页提示注入、平台条款与事实拼接。
+- **确认信息：** 16,032 stars、1,846 forks、TypeScript，Trending Today **+493**；为 Stitch MCP 提供遵循 Agent Skills 开放标准的 Skills 库。
+- **用途／适合人群：** 使用设计／界面 MCP 并希望跨 coding agent 复用能力的开发者。
+- **走红原因（推断）与提醒：** 标准化分发正在取代私有 prompt 配方；应逐项审核远程调用、文件写入、遥测和模型/素材许可。
 
-### 7. [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills)
+### 7. [Tracer-Cloud/opensre](https://github.com/Tracer-Cloud/opensre)
 
-- **确认信息：** 15,663 stars、1,854 forks，TypeScript、Apache-2.0；Trending Today **+399**。这是为 Stitch MCP 设计、遵循 Agent Skills 开放标准的 Skills 库。
-- **用途／适合人群：** 使用设计/界面 MCP 并希望跨 coding agent 复用能力的开发者。
-- **走红原因（推断）与提醒：** 标准化 Skill 分发降低跨工具迁移成本；仍要按 Skill 逐项审计远程调用、文件写入、遥测、模型/素材许可与供应链版本。
+- **确认信息：** 17,923 stars、2,415 forks、Python，Trending Today **+366**；自述为 CI/CD 可靠性开源 Agent。
+- **用途／适合人群：** 希望将构建、部署故障诊断接入可审计自动化的 SRE/平台团队。
+- **走红原因（推断）与提醒：** Agent 从编写代码延伸至反馈和恢复环；应最小化 token/密钥、隔离不可信日志、限制写操作，并设置审批和回滚。
 
-### 8. [Tracer-Cloud/opensre](https://github.com/Tracer-Cloud/opensre)
+### 8. [toeverything/AFFiNE](https://github.com/toeverything/AFFiNE)
 
-- **确认信息：** 17,569 stars、2,392 forks，Python、Apache-2.0；Trending Today **+303**。自述为开源 CI/CD 可靠性 Agent。
-- **用途／适合人群：** 需要把构建/部署故障诊断接入可审计自动化的 SRE 与开发效能团队。
-- **走红原因（推断）与提醒：** 将 agent 从编码扩展到 CI/CD 反馈环；接入前应最小化 token/密钥、限制写操作、隔离不可信日志提示、设置变更审批及回滚。
+- **确认信息：** 82,031 stars、6,151 forks、TypeScript，Trending Today **+448**；自述为隐私优先、可定制的知识库，覆盖计划、整理与创作。
+- **用途／适合人群：** 需要开放格式、本地优先知识工作台的个人或团队。
+- **走红原因（推断）与提醒：** AI 工具之外，用户也在寻找可掌控的长期知识底座；部署前应明确同步端、访问控制、导出备份、插件权限和数据驻留。
 
 ## 技术趋势与社区偏好
 
-- **Skills 从提示集合升级为受治理的执行与交付单元。** superpowers、BugHunter、stitch-skills 和 diagram-design 覆盖工程流程、安全、设计工件；安装便利不替代权限、版本、许可证与证据审计。
-- **Agent 的瓶颈继续外移到输入与操作面。** Firecrawl、last30days-skill 解决外部信息，CLI-Anything 和 opensre 进入软件/CI 执行；因此网页注入、凭据、写权限、外部副作用和回滚是共同验收项。
-- **热度偏好“立即接入工作流”的组件。** 今日高增项目大多给出直接可调用的接口或模板；star 增长只说明关注度，不说明成熟度、维护质量或适用性。
+- **Skills 正成为软件交付的标准包装。** superpowers、stitch-skills、diagram-design 和 last30days-skill 覆盖工程、设计与研究，真正的分水岭是可审计的权限、版本和证据而非安装速度。
+- **Agent 的输入与操作面并行扩张。** Firecrawl 解决外部信息，CLI-Anything 和 opensre 进入软件与 CI 执行，要求把网页注入、密钥、写权限和回滚作为默认验收项。
+- **本地/开放知识底座仍受欢迎。** AFFiNE 的增长显示生产力需求并不只指向 Agent 本身，还指向用户可拥有、可迁移的内容状态。
 
 ## 证据链接
 
-- [GitHub Trending Today](https://github.com/trending)：本期日增依据。
-- [GitHub Repository API 文档](https://docs.github.com/rest/repos/repos#get-a-repository)：当前 metadata 复核依据。
+- [GitHub Trending Today](https://github.com/trending)：本期日增、可见 stars/forks、语言与简介依据。
+- [GitHub Repository API 文档](https://docs.github.com/rest/repos/repos#get-a-repository)：后续应以 API 复核抓取时点的元数据。
 
 # 分类总结
 
