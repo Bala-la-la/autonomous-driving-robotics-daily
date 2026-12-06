@@ -1,104 +1,124 @@
 # 自动驾驶、机器人与开源趋势日报
 
-## 最新一期｜2026-12-06
+## 最新一期｜2026-12-07
 
-- [arXiv 独立报告](reports/2026-12-06/arxiv.md)
-- [GitHub Trending 独立报告](reports/2026-12-06/github-trending.md)
+- [arXiv 独立报告](reports/2026-12-07/arxiv.md)
+- [GitHub Trending 独立报告](reports/2026-12-07/github-trending.md)
 - [分类趋势总结](CATEGORY_SUMMARY.md)
 
-以下直接展示本期报告正文。
+以下直接展示本期两份报告正文。
 
-# arXiv 自动驾驶、机器人与具身智能晨报｜2026-12-06
+# arXiv 自动驾驶、机器人与具身智能晨报｜2026-12-07
 
 ## 日期与证据口径
 
-检索截至北京时间 2026-12-06 06:00。原计划覆盖 **2026-12-04 UTC** 的新提交，并按题目、作者、摘要和实验数据精选 5–8 篇。`export.arxiv.org` API、`arxiv.org` 检索页和月度检索在本轮均超时；因此未取得可以逐篇核验的当日元数据。为避免把 12-03 已报道论文重标为新稿，也避免根据搜索摘要臆造作者、机制或数字，本期不补写未经核验的论文条目。
+检索截至北京时间 2026-12-07 06:00。本期优先覆盖 **2026-12-04 UTC** 的新提交；若不足，应在 12-01 至 12-03 UTC 回溯并显式标注日期。实际执行中，`export.arxiv.org` API 在 20 秒请求窗口内超时，`arxiv.org` 搜索端点此前亦持续不可用，因而无法取得可逐篇核验的题目、作者、v1 日期、摘要和作者报告指标。
+
+为避免把 [2026-12-03 UTC 已报道批次](reports/2026-12-05/arxiv.md)冒充新稿，或根据非原始搜索片段臆造作者、机构、机制和实验数字，本期**不刊列未经核验的 5–8 篇论文**。这是一项证据完整性限制，不代表这些方向没有新工作。
 
 ## 自动驾驶／移动自治
 
-本轮无可核验的新条目。最近一次可核验的 12-03 UTC 批次已在 [2026-12-05 报告](reports/2026-12-05/arxiv.md) 完整收录，不重复计入本期。
+本轮无可核验新条目。恢复后优先筛查 `cs.RO`、`cs.AI`、`cs.CV`、`eess.SY` 中 autonomous driving、planning、perception、multi-agent driving 和 navigation，并以 arXiv 页面显示的 v1 日期为准。
 
 ## 机器人／具身智能
 
-本轮无可核验的新条目。待 API 恢复后，应优先筛查 12-04 UTC 的 `cs.RO`、`cs.AI`、`cs.CV` 中 robot learning、manipulation、navigation 与 embodied AI，并仅在确认 v1 日期后补入。
+本轮无可核验新条目。恢复后优先筛查 robot learning、VLA、manipulation、humanoid、embodied AI 与 imitation/RL；每篇须补齐作者／机构、问题、方法结构、评测设置、作者报告数字及真机或仿真边界。
 
 ## 交叉方向（SLAM／3D／世界模型）
 
-本轮无可核验的新条目。后续补检会单列 3D/SLAM、世界模型和规划论文，不能将检索失败解释为该方向没有新工作。
+本轮无可核验新条目。后续补检将单列 SLAM、3D reconstruction、world model、长期记忆与多传感器定位，不能把检索故障解释为研究空白。
 
-## 趋势判断
+## 趋势总结与待办
 
-- 本期没有新增论文证据，故不改变跨期的技术判断。
-- **待跟进：** 恢复后优先补齐 12-04 UTC 批次，逐篇确认提交日期、版本、作者／机构、摘要中的方法与作者报告数字；若没有足够新稿，明确标注回溯日期和选择原因。
+- 没有新增原始论文证据，故不修改跨期技术判断。
+- 下一次原始源恢复时，先补核 **2026-12-04 UTC**；若当日材料不足，再按日期倒序补 12-03 至 12-01，并显式标注回溯日期。
+- 写入门槛：原始 arXiv 链接、v1 日期、作者／机构、摘要中能支持的机制与数字；摘要未披露的信息一律标为未披露。
 
 ## 检索入口与异常
 
-- [arXiv API](https://export.arxiv.org/api/query?search_query=cat%3Acs.RO%20OR%20cat%3Acs.CV&start=0&max_results=100&sortBy=submittedDate&sortOrder=descending)：本轮连接超时。
-- [arXiv 高级检索](https://arxiv.org/search/advanced)：本轮连接超时。
+- [arXiv API](https://export.arxiv.org/api/query?search_query=cat%3Acs.RO%20OR%20cat%3Acs.CV&start=0&max_results=100&sortBy=submittedDate&sortOrder=descending)：本轮请求在 20 秒后超时。
+- [arXiv 高级检索](https://arxiv.org/search/advanced)：作为恢复后的逐篇复核入口。
 
-# GitHub 开源趋势晨报｜2026-12-06
+# GitHub 开源趋势晨报｜2026-12-07
 
 ## 时间与证据口径
 
-检索截至北京时间 2026-12-06 06:00。以下“今日增星”来自 GitHub `Trending / daily` 页面同一时点的显示，当前 stars、语言、许可证和项目简介来自 GitHub Repository API 快照；二者时点可能略有差异。项目走红原因均为编辑推断，不把它当作平台归因或质量证明。
+检索截至北京时间 2026-12-07 06:00。GitHub 官方 Trending 没有历史日榜 API；以下“日榜增星”取自 [2026-12-06 的公开 Trending 镜像](https://githubtrending.today/archive/2026-12-06/)／归档快照，当前 stars、fork、语言、许可证与简介来自 2026-12-07 的 GitHub Repository API。两类数据的采集时点不同，不能将其相减视为严格 24 小时增量。项目走红原因均为编辑推断。
 
-| 项目 | 当前 stars | Trending 今日增星 | 语言／类别 |
+| 项目 | 当前 stars | 日榜增星依据 | 语言／类别 |
 | --- | ---: | ---: | --- |
-| [awesome-design-md](https://github.com/VoltAgent/awesome-design-md) | 134,678 | +1,682 | 未声明／设计系统与 Agent 工件 |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | 340,416 | +1,117 | Shell／工程 Skills |
-| [openui](https://github.com/thesysdev/openui) | 18,115 | +969 | TypeScript／生成式 UI |
-| [Niko1221/Strata](https://github.com/Niko1221/Strata) | 见 Trending 页面 | +787 | 未核验／开发工具 |
-| [Infisical](https://github.com/Infisical/infisical) | 31,900 | +513 | TypeScript／密钥与 Agent 安全 |
-| [chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | 60,944 | +346 | TypeScript／浏览器调试 MCP |
-| [cursor/plugins](https://github.com/cursor/plugins) | 21,878 | +276 | TypeScript／Agent 插件规范 |
-| [unsloth](https://github.com/unslothai/unsloth) | 81,164 | +175 | Python／本地训练与推理 |
+| [Strata](https://github.com/Niko1221/Strata) | 53,638 | +804（12-06） | C++／跨硬件本地推理 |
+| [OpenWorker](https://github.com/andrewyng/openworker) | 21,306 | +423（12-06） | Python／Agent 工作流 |
+| [VoiceStudio](https://github.com/debpalash/VoiceStudio) | 124,424 | +756（12-06） | Python／本地语音生产 |
+| [icm-architect](https://github.com/RinDig/icm-architect) | 7,177 | +2,810（第三方 12-05 速度榜） | Python／Agent Skill |
+| [forma](https://github.com/wrong-nebula/forma) | 11,112 | +2,100（第三方 12-05 速度榜） | Rust／Agent 3D 基础设施 |
+| [mcpfs](https://github.com/openai/mcpfs) | 2,504 | +1,600（第三方 12-05 速度榜） | Rust／MCP 文件系统工具 |
+| [xerj](https://github.com/xerj-org/xerj) | 25,114 | 12-05 速度榜入选，数值未独立复核 | Rust／检索与 Agent 记忆 |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | 137,925 | +173（12-06） | C++／本地推理 |
 
-> `Strata` 的今日增星来自官方 Trending 页面；本轮未将其纳入下述精选，以免在 API 元数据未复核时推断用途和许可。
+> 前三者和 `llama.cpp` 的增星来自 12-06 日榜归档；`icm-architect`、`forma`、`mcpfs`、`xerj` 来自第三方 12-05 star-velocity 榜，因来源不同而单列，不与官方 Trending 等同。
 
 ## 精选项目
 
-### [awesome-design-md](https://github.com/VoltAgent/awesome-design-md)｜134,678 stars，+1,682
+### 1. [Niko1221/Strata](https://github.com/Niko1221/Strata)
 
-MIT；仓库汇集品牌设计系统的 `DESIGN.md` 分析，供 coding agent 生成匹配 UI。适合将视觉规范版本化交给前端 Agent 的团队。走红原因（推断）是它把设计上下文变成可复制工件；但品牌资产、版权、无障碍与安全审查仍需独立把关。
+- **确认信息：** 53,638 stars、6,189 forks，C++、MIT；12-06 日榜归档为 **+804**。项目自述为面向 Intel、AMD、NVIDIA 与 Apple 硬件的一键式大模型推理引擎。
+- **用途／适合人群：** 需要跨 GPU/CPU/Apple Silicon 部署本地模型的个人、实验室和小团队。
+- **走红原因（推断）／提醒：** 把硬件碎片化隐藏到一个本地运行面，是边缘推理持续受关注的原因。引入前仍应压测量化精度、驱动兼容、模型来源、LAN 暴露和显存/内存上限。
 
-### [mattpocock/skills](https://github.com/mattpocock/skills)｜340,416 stars，+1,117
+### 2. [andrewyng/openworker](https://github.com/andrewyng/openworker)
 
-Shell、MIT；自述为来自 `.agents` 目录的工程 Skills。适合固化重复工程流程；引入前应审计命令、副作用、依赖、网络/凭据范围与许可证兼容性。
+- **确认信息：** 21,306 stars、3,120 forks，Python、MIT；12-06 日榜归档为 **+423**。仓库 API 简介为空，故不超出名称与仓库元数据推断具体能力。
+- **用途／适合人群：** 关注开放式 Agent worker／工作流编排实现的开发者；使用前应先阅读 README、执行入口和许可证文本。
+- **走红原因（推断）／提醒：** “worker” 这一面向真实任务的抽象持续吸引 Agent 开发者；它不构成可直接上生产的安全、稳定性或维护质量证据。
 
-### [openui](https://github.com/thesysdev/openui)｜18,115 stars，+969
+### 3. [debpalash/VoiceStudio](https://github.com/debpalash/VoiceStudio)
 
-TypeScript、MIT；生成式 UI 的开放标准，topics 包括 agent、React 与 AG-UI。适合为 Agent 输出构建可交互、可测试 UI 的团队；需评估 schema 演进、数据暴露、组件注入和可访问性回归。
+- **确认信息：** 124,424 stars、13,973 forks，Python、AGPL-3.0；12-06 日榜归档为 **+756**。项目自述为本地语音克隆、设计、配音、转写与有声书工具。
+- **用途／适合人群：** 希望在本地完成语音制作与多语种转写/配音的创作者、研究者和应用团队。
+- **走红原因（推断）／提醒：** 一体化本地媒体生产降低了工具切换成本；要先处理声纹授权、合成内容标识、模型/数据许可、AGPL 网络服务义务和输出审核。
 
-### [Infisical](https://github.com/Infisical/infisical)｜31,900 stars，+513
+### 4. [RinDig/icm-architect](https://github.com/RinDig/icm-architect)
 
-TypeScript，API 标记 `NOASSERTION`；覆盖 secrets、证书和 AI Agent 安全。适合将 Agent 凭据、服务身份和审计纳入统一治理；生产接入前核验许可证、轮换、最小权限、脱敏与隔离。
+- **确认信息：** 7,177 stars、634 forks，Python、MIT；第三方 12-05 速度榜报 **+2,810**。项目自述为将流程、想法或问题组织为 ICM workspace 的 Agent Skill。
+- **用途／适合人群：** 想把复杂任务拆为可版本化目录与上下文结构的 Agent 用户。
+- **走红原因（推断）／提醒：** 将文件树作为工作流/记忆架构迎合了可见、可编辑上下文的需求；Skill 内的文件写入、模板来源和 shell 调用需要逐项审计。
 
-### [chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp)｜60,944 stars，+346
+### 5. [wrong-nebula/forma](https://github.com/wrong-nebula/forma)
 
-TypeScript、Apache-2.0；面向 coding agent 的 Chrome DevTools MCP。适合 Agent 调试 Web 应用；须限制站点、登录态、下载、表单提交和 DevTools 敏感数据外泄。
+- **确认信息：** 11,112 stars、894 forks，Rust、GPL-3.0；第三方 12-05 速度榜报 **+2,100**。项目是面向 AI Agent 的 1.2 MB 纯 Rust headless Blender 重写，提供 B-rep、CLI 与 MCP server。
+- **用途／适合人群：** 需要让 Agent 生成、检查或自动化 3D 几何而不启动完整 GUI 的开发者。
+- **走红原因（推断）／提醒：** 可脚本化的轻量几何内核把 Agent 从文字扩展到可检验工件；应验证几何鲁棒性、文件解析攻击面、单位/坐标约定、GPL 合规和制造前人工复核。
 
-### [cursor/plugins](https://github.com/cursor/plugins)｜21,878 stars，+276
+### 6. [openai/mcpfs](https://github.com/openai/mcpfs)
 
-TypeScript；Cursor 插件规范及官方插件，API 未声明许可证。适合研究插件分发与扩展接口；应审查插件权限、供应链和升级策略。
+- **确认信息：** 2,504 stars、135 forks，Rust、Apache-2.0；第三方 12-05 速度榜报 **+1,600**。项目简介为 MCP Filesystem Tools。
+- **用途／适合人群：** 构建需受控读写工作区的 MCP/Agent 开发者。
+- **走红原因（推断）／提醒：** 文件系统仍是最常用也最危险的 Agent 行动面；应限定根目录、符号链接策略、允许操作、审计日志、确认机制与撤销路径，不能因 MCP 标准化而默认安全。
 
-### [unsloth](https://github.com/unslothai/unsloth)｜81,164 stars，+175
+### 7. [xerj-org/xerj](https://github.com/xerj-org/xerj)
 
-Python、Apache-2.0；本地运行/训练 LLM 与 diffusion 模型的 UI，覆盖 GGUF、MLX 等。适合本地实验、微调和推理；应确认权重/数据许可、资源、供应链、网络行为和 benchmark 复现性。
+- **确认信息：** 25,114 stars、1,396 forks，Rust、Apache-2.0；第三方 12-05 速度榜收录，未独立核验具体日增量。项目自述为单二进制 BM25、向量与混合检索/MCP 服务，可索引代码、文档、日志、JSONL/CSV 与 PDF。
+- **用途／适合人群：** 需要在本地或自托管环境中为 Agent 建立可检索代码/文档记忆的团队。
+- **走红原因（推断）／提醒：** 将检索、兼容 API 和 Agent memory 收进单一部署单元，降低了 RAG 原型门槛；索引范围、ACL、删除传播、敏感日志/PDF、嵌入模型与召回评测需要独立治理。
 
-### [omlx](https://github.com/jundot/omlx)｜24,444 stars，+75
+### 8. [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp)
 
-Python、Apache-2.0；带 continuous batching 与 SSD cache 的 Apple Silicon LLM 推理服务器，提供 macOS 菜单栏和 OpenAI API。适合本地共享推理；应压测并发、缓存、模型完整性、LAN 暴露和资源上限。
+- **确认信息：** 137,925 stars、26,735 forks，C++、MIT；12-06 日榜归档为 **+173**。项目定位为 C/C++ LLM inference。
+- **用途／适合人群：** 需要在多种消费级硬件上实验量化模型、本地推理或嵌入式集成的开发者。
+- **走红原因（推断）／提醒：** 基础、轻量且长期维护的本地推理栈仍是生态底座；性能比较应固定模型、量化、上下文、硬件和采样参数，并审计权重许可与服务暴露。
 
 ## 技术趋势与社区偏好
 
-- **Skills、设计规范和界面协议正在同样成为 Agent 输入资产。** 它们需要版本、审查、评测与回滚，而不只是收藏。
-- **真实执行面扩大，权限治理前移。** 浏览器 MCP、插件接口与密钥平台要求对登录态、秘密、外部输入和写操作实行最小权限、审计与撤销。
-- **本地部署持续受欢迎。** 可控成本和数据边界很重要，但本地不自动等于安全或可复现。
+- **Agent 从“调用模型”转向“操作有形状态”。** `mcpfs`、`icm-architect`、`forma` 和 `xerj` 分别接入文件、工作区、几何和长期索引；能力越接近真实状态，目录边界、来源、审批、审计与回滚越应成为默认设计。
+- **本地优先覆盖文本、语音与异构硬件。** `Strata`、`VoiceStudio`、`llama.cpp` 显示成本、隐私与设备控制仍是开源社区的强偏好，但本地部署并不会自动解决版权、声纹授权、供应链和资源隔离。
+- **star 速度是关注信号，不是质量证据。** 本期混用了日榜归档与第三方速度榜，已显式区分；采用前仍应核验维护活跃度、许可证、威胁模型、真实基准与可复现构建。
 
 ## 证据链接
 
-- [GitHub Trending（daily）](https://github.com/trending?since=daily)：今日增星依据。
-- [GitHub Repository API](https://api.github.com/repos/VoltAgent/awesome-design-md)：当前元数据依据；其他项目使用对应 `/repos/{owner}/{repo}` 端点。
+- [GitHub Trending 12-06 归档](https://githubtrending.today/archive/2026-12-06/)：日榜增星依据。
+- [12-05 速度榜](https://gittrend.io/)：`icm-architect`、`forma`、`mcpfs`、`xerj` 的第三方增量依据。
+- [GitHub Repository API](https://api.github.com/repos/Niko1221/Strata)：当前元数据依据；其余项目使用对应 `/repos/{owner}/{repo}` 端点。
 
 ## 分类趋势、历史归档与内容标准
 
