@@ -1,144 +1,120 @@
 # 自动驾驶、机器人与开源趋势日报
 
-## 最新一期｜2026-12-09
+## 最新一期｜2026-12-10
 
-- [arXiv 独立报告](reports/2026-12-09/arxiv.md)
-- [GitHub Trending 独立报告](reports/2026-12-09/github-trending.md)
+- [arXiv 独立报告](reports/2026-12-10/arxiv.md)
+- [GitHub Trending 独立报告](reports/2026-12-10/github-trending.md)
 - [分类趋势总结](CATEGORY_SUMMARY.md)
 
-以下直接展示本期两份报告正文。
+以下直接展示本期报告正文；独立链接保留作归档入口。
 
-# arXiv 自动驾驶、机器人与具身智能晨报｜2026-12-09
+# arXiv 自动驾驶、机器人与具身智能晨报｜2026-12-10
 
 ## 日期与证据口径
 
-检索截至北京时间 2026-12-09；最新可索引批次为 **2026-12-08 UTC**，自动驾驶部分补入未报道的 **12-07 UTC** 论文。arXiv API 本轮 30 秒超时；逐篇以可访问 arXiv 链接、BibTeX（编号、作者、分类）和摘要核验。机构未披露即不推断，实验数字仅引摘要明确内容。
+检索截至北京时间 2026-12-10。最新可核验完整批次为 **2026-12-07--08 UTC**，并非当天投稿；逐篇以 arXiv Atom API v1 日期、作者、分类和摘要核验，机构未披露不推断，实验数字仅取摘要。
 
 ## 自动驾驶／移动自治
 
-### [NaviDrive: Navigation Reasoning with Intent-Specific Experts for End-to-End Autonomous Driving](https://arxiv.org/abs/2612.07032)
+### [Glance to Update, One Pass to Decide: Real-Time Vision-Language-Action Models for Autonomous Driving](https://arxiv.org/abs/2612.12009)
 
-- **作者／时间：** Jungho Kim、Jiyong Oh、Seunghoon Yu 等；机构未披露；cs.RO，2026-12-07。
-- **问题、创新与机制：** `IntentGuide` 由标准定义路线与传感输入预测导航元动作，随后由意图专属专家规划轨迹，分离提前选道等路线推理与控制。
-- **实验／价值／局限：** 摘要未给数字；应复核闭环碰撞、到达率、时延。意图使失败可诊断，但路线质量、意图误判和专家切换抖动是新失效面。
-
-### [Formal Verification of Neural ODE for Safety Evaluation in Autonomous Vehicles](https://arxiv.org/abs/2612.06821)
-
-- **作者／时间：** Abdelrahman Sayed Sayed；机构未披露；cs.RO，2026-12-07。
-- **问题、创新与机制：** 用数学工具验证 Neural ODE 对一个扰动输入集合的行为，而非只测试单一图像。
-- **实验／价值／局限：** 摘要无覆盖范围、运行时间或闭环数字。扰动集、传感模型、ODE 近似与预算约束证明，仍须和真实 ODD、接管／碰撞指标并列。
+- **作者／时间：** Arash Akbari、Nirav Savaliya、Vikrant Nagpure、Haruya Ishikawa、Yuki Kizumi、Yanzhi Wang、Nakul Agarwal；机构未披露；cs.RO/cs.AI/cs.CV/cs.LG，v1 2026-12-07。
+- **问题／创新／机制：** `GlanceDrive` 以 delta token 压缩相机变化，在 Look、Glance、Hold 间选择；`One-Pass Decide` 单次前向评候选决策语。实时 AlpaSim 在推理延迟时按旧计划推进车辆。
+- **实验／价值／局限：** 平均计算加速：Alpamayo 1.5 为 9.3--10.1×、FlashDrive 2.0--2.2×、Qwen-Drive-1.0 为 6.1--8.6×；4.5× 更低步延迟下保持相近离线闭环质量，实时下慢基线退化。须验证观察模式误选、极端事件与真车 p95 延迟。
 
 ## 机器人／具身智能
 
-### [RoboEden: Learning Reusable Robot Skills from Scene Observations through Self-Tasked Practice](https://arxiv.org/abs/2612.08837)
+### [Rehearse, Then Act: Safe, Constrained Long-Horizon Manipulation with a Digital Twin](https://arxiv.org/abs/2612.12095)
 
-- **作者／时间：** Wenjing Tang、Jintian Cai、Yuan Liu、Jingwen Shang、Cewu Lu、Panpan Cai；机构未披露；cs.RO，2026-12-08。
-- **问题、创新与机制：** 面对未知家庭任务中反复 VLM 推理昂贵、真机练习不安全，先由场景视频重建可交互数字场景、想象长程任务，再自任务化练习取得可复用技能。
-- **实验／价值／局限：** 摘要未给量化结果；须核验重建误差、迁移成功率、成本和安全事件。视频覆盖和模拟—现实一致性决定能否安全复用。
+- **作者／时间：** Jaeyoun Choi、H. M. Sabbir Ahmad、Mingxin Yu、Ruixiao Yang、Anjali Parashar、Chuchu Fan；机构未披露；cs.RO，v1 2026-12-07。
+- **问题／创新／机制：** 数字孪生逐步 rehearsal VLM 程序，检查物体落点、后续可抓放与期限；拒绝时在并行副本以代价引导搜索替代序列。
+- **实验／价值／局限：** 空间任务 13.3%→93.3%，时间任务按时成功 44.4%→94.4%；五个真机布局修复后均成功；SafeLIBERO 联合成功安全率 98.3%。孪生误差、遮挡、搜索预算及真机规模待扩展。
 
-### [Social Harness: Continual Self-Improvement for Robot Social Intelligence](https://arxiv.org/abs/2612.08766)
+### [Safety-Aware Diffusion Policies via Denoising-Time CBF Filtering for Robotic Manipulation](https://arxiv.org/abs/2612.12245)
 
-- **作者／时间：** Dong Won Lee、Hae Won Park、Chaitanya Ahuja、Yoon Kim、Paul Pu Liang、Jon Ferguson、Louis-Philippe Morency、Cynthia Breazeal；机构未披露；cs.RO，2026-12-08。
-- **问题、创新与机制：** 将真实社交交互作为监督，持续改进机器人 harness，代替开发者手工发现、诊断、修补部署故障。
-- **实验／价值／局限：** 摘要片段未给成功率或用户研究规模；需有用户同意、隐私、错误反馈隔离、审批与可回滚日志。
+- **作者／时间：** Huayang Cui、Jianing Zhao、Ruijia Liu、Qifeng Yuan、Mingyang Feng、Xiang Yin；机构未披露；cs.RO，v1 2026-12-08。
+- **问题／创新／机制：** 将 action chunk 在 diffusion 去噪中间步投影至离散 CBF 约束后回灌，短前缀执行并重规划，能绕开障碍而非只在输出端停车。
+- **实验／价值／局限：** 300 次/方法试验中联合成功安全率 42.7%，较最佳受约束 diffusion 高 25.4 个百分点、较路径保持滤波高 32.4 个百分点；有 UR3 绕障展示。需检验 CBF 失配、感知延迟、接触任务。
 
-### [How Far Is an IK Solution from the Closest Reachable Pose? Certified Optimality Gaps in Inverse Kinematics](https://arxiv.org/abs/2612.08832)
+### [Kinex: One Self-Improving Agent for Every Robot](https://arxiv.org/abs/2612.12448)
 
-- **作者／时间：** Haizhou Ge、Mengshuo Wang、Lei Han、Lu Shi、Guyue Zhou、Ruqi Huang；机构未披露；cs.RO，2026-12-08。
-- **问题、创新与机制：** 用区间分支定界、只依赖前向运动学的下界和可独立检查的搜索树，分离目标不可达距离与求解器额外残差。
-- **实验／价值／局限：** 摘要给出 0.1 mm 界、单核认证 202 个不可达案例中的 188 个；不覆盖标定、碰撞、柔顺接触或动态执行误差。
+- **作者／时间：** Chenxiao Gao、Rushi Qiang、Haitong Ma、Yizhou Zhao、Huijie Tang、Yuyang Zhang、Lening Li、Na Li、Bo Dai；机构未披露；cs.RO/cs.AI/cs.LG，v1 2026-12-08。
+- **问题／创新／机制：** ROS 2 `Device`、asyncio/统一世界时钟 `Execution`、渐进披露 `Skill` 三层；蒸馏无 LLM `Code-as-Policy` 和可复用 `Code-as-Skill`。
+- **实验／价值／局限：** RoboDojo 零样本 77.4%、API 成本最多低 4.8×，Skill 后 79.8%；RoboCasa 41%→82%；真机墙钟低 32%、API 成本低 49%。应审计代码写入、ROS 权限和跨机器人安全。
 
-## 交叉方向（多智能体导航／SLAM 与空间状态）
+## 交叉方向（SLAM／多智能体导航）
 
-### [SwarmEQA: Multi-UAV Embodied Question Answering](https://arxiv.org/abs/2612.08833)
+### [One-VIO: Intrinsics and Extrinsics Calibration-Free Learned Visual-Inertial Odometry for Any Lens](https://arxiv.org/abs/2612.12068)
 
-- **作者／时间：** Maojia Wu、Bairong Zhang、Hangzheng Yu、Qingle Wu 等；机构未披露；cs.CV，2026-12-08。
-- **问题、创新与机制：** 为超越单智能体、室内、被动多视角 EQA，以 `SurveyCorps` 和共享任务实例比较多无人机主动取证的答案质量与 mission makespan。
-- **实验／价值／局限：** 47 个 AirSim 场景、2,192 个人工标注任务、13,152 个 episode、1–6 架机；尚未覆盖真实通信延迟、感知失配、法规和空域安全。
+- **作者／时间：** Luca Di Giammarino、Emanuele Giacomini 等；机构未披露；cs.CV/cs.RO，v1 2026-12-07。
+- **问题／创新／机制：** 从未知内外参启动，统一模型覆盖 180° 以上镜头；万余镜头先验处理焦距/畸变，陀螺仪约束焦距，惯性后端估外参与时偏。
+- **实验／价值／局限：** 七数据集上有标定时多数精度与最佳相当；无标定时保留序列超过最佳对手两倍。摘要未给 ATE/RPE、算力及动态场景证据。
 
-### [LIVIO: A High-Precision Lidar-Visual-Inertial Odometry via Filtering and Optimization](https://arxiv.org/abs/2612.08831)
+### [FireNav: A Physics-Grounded Benchmark for Cooperative Multi-Agent Navigation in Dynamic Indoor Fire Environments](https://arxiv.org/abs/2612.12106)
 
-- **作者／时间：** Bo Dong、Xu Chang；机构未披露；cs.RO，2026-12-08。
-- **问题、创新与机制：** LiDAR-IMU iterated error-state Kalman filter 与中点积分负责状态／协方差传播，visual-inertial 非线性优化负责约束精化。
-- **实验／价值／局限：** 摘要未给 ATE/RPE、频率或数据集数字；仍应审查时钟同步、外参漂移、动态物体与回环。
+- **作者／时间：** Shengding Liu、Bangguo Yu、Jie Ma、Ming Cao、Yi Zhu、Qiben Yan；机构未披露；cs.RO，v1 2026-12-07。
+- **问题／创新／机制：** FireWorld 从静态 3D 场景构造可配置火情，耦合多模态传感；FireNav 提供危险估计、协同风险规划和 36 场景 1,623 episode。
+- **实验／价值／局限：** 火情使普通导航 SR/SPL 降 39.1%/31.2%；方法使 SR/SPL 增 49.5%/31.6%，AHE/SHER 降 13.2%/11.2%，两台四足机器人演示。危险物理、通信失效与真实消防约束仍须验证。
 
 ## 趋势总结
 
-- 导航意图、数字场景、IK 证书和共享协同任务都在将隐变量变成可验收接口。
-- 持续改进从模型能力转向部署治理：同意、失败隔离、审批与回滚决定经验能否安全复用。
-- 空间自治要同时评估定位精度、信息价值、mission makespan、尾延迟与通信／时钟误差。
+- 实时等待、程序可行性、安全约束、标定和危险暴露正成为可测、可拒绝接口。
+- rehearsal、CBF 和自改进 Skill 把生成—验证—沉淀连成闭环，物理模型、权限、版本与回滚须可审计。
 
-## 来源与异常
-
-- [Embodied AI Radar 2026-12-08 feed](https://hu-zlatan.github.io/embodied-ai-radar/feed/2026-12-08.html)；[自动驾驶论文索引](https://hu-zlatan.github.io/embodied-ai-radar/robots/vehicle.html)。
-- [arXiv API](https://export.arxiv.org/api/query) 本轮超时，故未作为证据。
-
-# GitHub 开源趋势晨报｜2026-12-09
+# GitHub 开源趋势晨报｜2026-12-10
 
 ## 时间与证据口径
 
-检索截至北京时间 2026-12-09。入榜／增星来自 **12-08 UTC** 的 [GitHub Trending 镜像](https://githubtrending.today/)与 [TopGit](https://topgit.dev/trending/daily)，属第三方快照；当前 stars、fork、语言、许可证和简介用 GitHub API 复核。累计 star 不能跨时间点相减为 24 小时增量；走红原因均为推断。
+截至北京时间 2026-12-10。下列入榜、stars、日增取 **2026-12-09 UTC** 的[第三方 Trending 归档](https://github.com/jastfan/github-trending/blob/main/archives/2026-12/2026-12-09.md)，不是实时 API 计数；走红原因均为推断。
 
-| 项目 | 当前 stars | Trending／第三方增量 | 语言／类别 |
+| 项目 | 快照 stars | 第三方日增 | 语言／类别 |
 | --- | ---: | ---: | --- |
-| [OpenCLI](https://github.com/jackwener/OpenCLI) | 32,724 | +576／日榜 | JavaScript／浏览器 Agent CLI |
-| [chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | 62,197 | +432／日榜 | TypeScript／浏览器调试 MCP |
-| [anthropics/skills](https://github.com/anthropics/skills) | 205,884 | +712／日榜 | Python／Agent Skills |
-| [sculta](https://github.com/wrong-nebula/sculta) | 13,867 | 约 +2,500／日榜 | Rust／Agent 3D 工具 |
-| [FreeHand](https://github.com/microsoft/FreeHand) | 8,052 | 新入榜；未核实增量 | Python／Agent harness |
-| [Strata](https://github.com/Niko1221/Strata) | 57,675 | 约 +1,900／日榜 | C++／本地推理 |
-| [magnitude](https://github.com/magnitudedev/magnitude) | 12,957 | 约 +1,200／日榜 | Rust／分层本地推理 |
+| [chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp) | 62,565 | +577 | TypeScript／浏览器调试 MCP |
+| [magnitude](https://github.com/magnitudedev/magnitude) | 13,964 | +1,585 | Rust／本地推理 |
+| [hindsight](https://github.com/hindsightai/hindsight) | 66,931 | +1,563 | Python／Agent 记忆 |
+| [ruflo](https://github.com/ruvnet/ruflo) | 83,619 | +470 | TypeScript／多 Agent harness |
+| [context-mode](https://github.com/mksglu/context-mode) | 35,209 | +117 | JavaScript／上下文基础设施 |
+| [unsloth](https://github.com/unslothai/unsloth) | 82,674 | +344 | Python／本地训练/运行 |
 
 ## 精选项目
 
-### [OpenCLI](https://github.com/jackwener/OpenCLI)
+### [ChromeDevTools/chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp)
 
-- **确认信息：** 32,724 stars、3,294 forks，JavaScript、Apache-2.0，+576；通过 170+ 站点适配器和浏览器原语，让 Agent 操作已登录 Chrome／网站。
-- **用途／推断／提醒：** 适合把网页工作流接入 Claude Code、Cursor、MCP；登录态网页变 CLI 是热度原因，但 cookie、支付／发帖、页面注入与适配器供应链必须有确认与审计。
+- **确认信息：** 62,565 stars、+577，TypeScript，面向 coding agent 的 Chrome DevTools。
+- **用途／推断／适合人群：** 面向前端/全栈的运行时、网络、页面调试；**推断**热度来自补齐执行闭环。生产 profile、调试端口、Cookie 和响应体必须隔离。
 
-### [chrome-devtools-mcp](https://github.com/ChromeDevTools/chrome-devtools-mcp)
+### [magnitudedev/magnitude](https://github.com/magnitudedev/magnitude)
 
-- **确认信息：** 62,197 stars、5,247 forks，TypeScript、Apache-2.0，+432；为 coding agents 提供 Chrome DevTools。
-- **用途／推断／提醒：** 适合前端运行时与网络调试；浏览器可观测性补足 Agent 执行闭环，但生产 profile、调试端口、敏感响应与不可信页面应隔离。
+- **确认信息：** 13,964 stars、+1,585，Rust，模型分布到 GPU、RAM、SSD 的消费设备本地推理。
+- **用途／推断／适合人群：** 适合显存受限本地部署；**推断**增长反映分层推理需求。应测试换页 p95、SSD 缓存、权重许可与能耗。
 
-### [anthropics/skills](https://github.com/anthropics/skills)
+### [hindsightai/hindsight](https://github.com/hindsightai/hindsight)
 
-- **确认信息：** 205,884 stars、24,120 forks，Python、`NOASSERTION`，+712；公开 Agent Skills 集合。
-- **用途／推断／提醒：** 用于沉淀可复用流程与工具约束；能力资产化受欢迎，但应审查脚本、网络／文件权限、版本固定，`NOASSERTION` 不能视作已授权许可。
+- **确认信息：** 66,931 stars、+1,563，Python；项目定位为可学习的 Agent Memory。
+- **用途／推断／适合人群：** 长期任务与个性化 Agent；**推断**吸引力在于记忆随反馈演化。写入来源、删除传播、ACL、污染隔离与离线评测是前置条件。
 
-### [sculta](https://github.com/wrong-nebula/sculta)
+### [ruvnet/ruflo](https://github.com/ruvnet/ruflo)
 
-- **确认信息：** 13,867 stars、1,138 forks，Rust、GPL-3.0，日榜约 +2,500；1.2 MB 纯 Rust B-rep 3D 引擎，含 CLI、MCP。
-- **用途／推断／提醒：** 适合让 Agent 处理参数化几何／CAD；轻量 headless Blender 替代有吸引力，但需核验尺寸、容差、导出与人工制造审批，并评估 GPL 分发影响。
+- **确认信息：** 83,619 stars、+470，TypeScript；多主体协同、工作流、记忆及 coding-agent 集成 harness。
+- **用途／推断／适合人群：** 多 Agent 编排实验；**推断**统一 harness 降低串接门槛。应设置预算、取消语义、工具 allowlist、审计日志。
 
-### [FreeHand](https://github.com/microsoft/FreeHand)
+### [mksglu/context-mode](https://github.com/mksglu/context-mode)
 
-- **确认信息：** 8,052 stars、553 forks，Python、MIT；新入榜，未取得可靠日增星。极简 harness 保留 bash 工具、短提示、Agent 上下文管理及成本／时间计量。
-- **用途／推断／提醒：** 适合研究低脚手架 frontier Agent；少编排不等于安全，shell allowlist、目录、密钥、预算和可中断性不可省略。
+- **确认信息：** 35,209 stars、+117，JavaScript；sandbox/SQLite FTS5 将工具输出移出 Agent 上下文。
+- **用途／推断／适合人群：** 适合有工具噪声/窗口限制的编码工作流；**推断**上下文成为昂贵共享资源。须验收检索遗漏、索引泄露、沙箱根和删除一致性。
 
-### [Strata](https://github.com/Niko1221/Strata)
+### [unslothai/unsloth](https://github.com/unslothai/unsloth)
 
-- **确认信息：** 57,675 stars、6,679 forks，C++、MIT，日榜约 +1,900；声明覆盖 Intel、AMD、NVIDIA、Apple 的本地模型推理。
-- **用途／推断／提醒：** 面向跨硬件本地部署；固定模型、量化、驱动、内存／SSD、p95 延迟、监听地址和权重许可，不能只比 token/s。
-
-### [magnitude](https://github.com/magnitudedev/magnitude)
-
-- **确认信息：** 12,957 stars、1,090 forks，Rust、Apache-2.0，日榜约 +1,200；把模型分布到 GPU、RAM、SSD，支持主流消费硬件。
-- **用途／推断／提醒：** 适合显存紧张的本地大模型；应测换页／SSD 抖动、尾延迟、缓存残留、恢复与存储寿命。
+- **确认信息：** 82,674 stars、+344，Python；支持 GGUF、MLX 等格式的本地训练/运行 UI。
+- **用途／推断／适合人群：** 面向本地训练、量化、推理研究者与独立开发者；**推断**模型选择及端侧运行仍受关注。核验权重许可、下载来源、驱动、遥测和复现实验配置。
 
 ## 技术趋势与社区偏好
 
-- Agent 行动面从代码扩展到已登录网页和几何工件，确认、最小权限、日志与回滚须按资源类型实施。
-- Skills 的能力资产化与 FreeHand 的极简 harness 并行；评价应包括权限、成本、可复现和人工接管。
-- 本地推理进入内存层级竞争：异构硬件与 GPU/RAM/SSD 分层之外，尾延迟、数据留存和能耗决定生产可用性。
-
-## 证据链接
-
-- [GitHub Trending 日榜镜像](https://githubtrending.today/)／[TopGit 日榜](https://topgit.dev/trending/daily)：入榜与第三方增星依据。
-- [GitHub Repository API：OpenCLI](https://api.github.com/repos/jackwener/OpenCLI)：当前元数据入口；其他项目使用对应 `/repos/{owner}/{repo}`。
+- 热点贯穿 Agent 的执行证据（DevTools）—状态（memory/context）—编排（harness）。
+- 本地推理正从“能跑”走向 GPU/RAM/SSD 分层；尾延迟、缓存留存和许可与性能同等重要。
+- 热度不证明安全或生产采用；浏览器、文件、记忆和多 Agent 写入能力均先过最小权限与可撤销审计。
 
 ## 分类趋势、历史归档与内容标准
 
-- [跨期分类总结](CATEGORY_SUMMARY.md)：自动驾驶、机器人／具身智能、SLAM/3D/长期自治、GitHub Agent/Skills/基础设施/生产力。
-- [历史报告目录](reports/)：按 `reports/YYYY-MM-DD/` 归档两份独立报告。
-- 内容标准：arXiv 只写可核验版本、日期、机制和作者报告数字；GitHub 明确分离 Trending 增星、API 快照和编辑推断。来源不可达时记录异常与待补检范围，绝不以旧稿冒充当天新稿。
+- [跨期分类总结](CATEGORY_SUMMARY.md)；[历史报告目录](reports/)。
+- arXiv 仅写可核验版本、日期、机制与作者报告数字；GitHub 明确分离 Trending 快照和编辑推断。来源不可达时记录异常与待补检范围，绝不以旧稿冒充当天新稿。
