@@ -1,144 +1,138 @@
 # 自动驾驶、机器人与开源趋势日报
 
-## 最新一期｜2026-12-16
+## 最新一期｜2026-12-17
 
-- [arXiv 独立报告](reports/2026-12-16/arxiv.md)
-- [GitHub Trending 独立报告](reports/2026-12-16/github-trending.md)
+- [arXiv 独立报告](reports/2026-12-17/arxiv.md)
+- [GitHub Trending 独立报告](reports/2026-12-17/github-trending.md)
 - [分类趋势总结](CATEGORY_SUMMARY.md)
 
 以下直接展示本期两份报告正文；独立链接保留作归档入口。
 
-# arXiv 自动驾驶、机器人与具身智能晨报｜2026-12-16
+# arXiv 自动驾驶、机器人与具身智能晨报｜2026-12-17
 
 ## 日期与证据口径
 
-检索截至北京时间 2026-12-16。arXiv `cs.RO` 最新可索引完整批次为 **2026-12-14 UTC**；以下均为该日 v1，**不是 12-16 当天投稿**。标题、作者、日期、摘要和数值均逐篇以 [arXiv Atom API](https://export.arxiv.org/api/query?search_query=cat%3Acs.RO%26sortBy=submittedDate%26sortOrder=descending%26max_results=80)核验；API 未稳定给出机构，故不臆测作者单位。
+检索截至北京时间 2026-12-17。arXiv `cs.RO` 最新完整可索引批次为 **2026-12-15 UTC**；以下均为该日 v1，**不是 12-17 当天投稿**。标题、作者、日期、摘要及量化结果均逐篇以 [arXiv Atom API](https://export.arxiv.org/api/query?search_query=cat%3Acs.RO%26sortBy=submittedDate%26sortOrder=descending%26max_results=100)核验。
 
 ## 自动驾驶／移动自治
 
-### [Reins: Agentic Autonomous Driving](https://arxiv.org/abs/2612.22840)
+### [Policy-Conditioned Future-Failure Monitoring for Learned Driving Policies in Vulnerable Road User Interactions](https://arxiv.org/abs/2612.24487)
 
-- **作者／时间：** Ellington Kirby、Elias Ramzi、Éloi Zablocki、Monika Wysoczanska、Amaia Cardiel、Andrei Bursuc、Alexandre Boulch；cs.RO，v1：2026-12-14。
-- **问题、创新与机制：** 通用 agent 会写程序却不擅长闭环驾驶。Reins 将相机观测、感知工具调用、控制代码编写和轨迹承诺放进一个 agent harness，以现有闭环基准测试“从传感器到驾驶”的端到端能力，而非另训专用驾驶网络。
-- **实验、价值与局限／跟进：** 作者称 Gemini 4 Neon 在 CARLA 的 Bench2Drive 取得 camera-only 最佳、并在 Fail2Drive 长尾场景领先所有含 LiDAR 的传感器驱动方法；使用特权感知时各 agent 几乎完美，提示控制执行解释是瓶颈。价值在于可直接审计 agent 工具链；但结论限于仿真和特定闭源模型，须公开工具错误、时延、轨迹安全约束、复现实验与真车失效回退。
+- **作者／时间：** Willams de Lima Costa、João Marcelo Xavier Natário Teixeira、Veronica Teichrieb；v1：2026-12-15。
+- **问题、创新与机制：** 从策略 rollout 的 30-step 碰撞／失败标签训练策略条件化监视器，替代将 VRU 风险视为场景固有属性的 TTC／距离规则。
+- **实验、价值与局限／跟进：** ScenarioNet 中 failure/crash PR-AUC 较 Distance/TTC +0.2545/+0.2407；20% 告警预算 recall +0.2547/+0.2809。两 BC 策略标签变化 46.5%/30.5%，且独立刹车损失路线完成；须补干预律、误报代价和真实闭环。
 
-### [KKT-Inspired Learning for Balancing Safety and Progress in Driving Planners](https://arxiv.org/abs/2612.22782)
+### [Modeling Interaction-Aware Driving Behavior using Graph-Based Representations and Multi-Agent Reinforcement Learning](https://arxiv.org/abs/2612.25046)
 
-- **作者／时间：** Lechen Hu、Zhengxian Chen、Maolin Wang、Zhirong Liang、Mingxuan Zhang、Jun Li；cs.RO，v1：2026-12-14。
-- **问题、创新与机制：** 模仿学习把安全和进度混成不可解释的轨迹目标。论文借 KKT 一阶结构把物理安全罚项设计为边界敏感、远场梯度衰减、约束激活有界；进度则从离线打分轨迹中挑选与初始模仿误差相近、质量受限的近优目标，形成不加参数的非对称监督。
-- **实验、价值与局限／跟进：** NAVSIM 轻量 planning head 得到 92.3 PDMS，为所比较单视角 direct planner 最高。它让“安全—不停车”成为可分开检验的学习信号；但 PDMS 不能替代碰撞率、舒适性、罕见交互和闭环 p95 延迟，罚项边界及离线评分偏差也应作敏感性分析。
-
-### [ReWAM: A Unified Framework for Representation-Centric Analysis of World-Action Modeling](https://arxiv.org/abs/2612.22746)
-
-- **作者／时间：** Dongxu Wei、Minqing Huang、Tingguang Zhou、Hangning Zhou、Feiyang Tan、Mu Yang、Peidong Liu；cs.RO，v1：2026-12-14。
-- **问题、创新与机制：** 世界—动作模型的表征选择常和网络设计混杂。ReWAM 在统一架构内比较 VAE、视觉基础特征和驾驶 BEV 等九种表征，按动作恢复、与外观无关的世界—动作一致性、规划逐层评估；训练中让 world-prediction 监督指向动作、推理时仍可只出动作。
-- **实验、价值与局限／跟进：** visual foundation 表征总体占优；navtest 为 91.6 PDMS、navhard 为 39.3 EPDMS，轻量版保留 91.6 PDMS 且 59 ms、比生成未来世界快 3.6 倍。贡献是把“预测视频是否有用”转为行动证据；仍要测试传感器失真、未来表征不确定性、长时闭环和不同交通域。
+- **作者／时间：** Fabian Konstantinidis、Moritz Sackmann、Ulrich Hofmann、Christoph Stiller；v1：2026-12-15。
+- **问题、创新与机制：** 以道路和可变邻车集合的图输入共享 PPO 策略，学习沿路、避碰、舒适加速，并在 INTERACTION 环岛与行为克隆对照。
+- **实验、价值与局限／跟进：** 作者展示密集交通通行；摘要未报碰撞、效率及跨路口泛化。图保留拓扑／交互价值高，仍应测试混合交通、同质化和尾部风险。
 
 ## 机器人／具身智能
 
-### [SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning](https://arxiv.org/abs/2612.22962)
+### [PokeBot: Physics-Ready Digital Twins from a Phone and a Poke](https://arxiv.org/abs/2612.25144)
 
-- **作者／时间：** Sangli Teng、Huixuan Cheng、Andy Yat Ho Liu、Qiayuan Liao、Koushil Sreenath；cs.RO，v1：2026-12-14。
-- **问题、创新与机制：** 人形全身动作既要跟踪多样人类运动又要在动态环境中安全。SuperSafe 联合学习安全 tracking policy 与候选前向不变集证书：内层以可微世界模型训练按安全预算条件化的策略，外层双层优化选择应牺牲多少跟踪性能。
-- **实验、价值与局限／跟进：** 作者展示单一策略在实体人形机器人跟踪高敏捷动作且维持安全。其价值是把安全裕度从后置过滤提升为可调控制目标；但摘要未量化碰撞、扰动和证书保守度，须验证世界模型失配、接触、传感延迟及不变集在真机上的覆盖。
+- **作者／时间：** Yuze Cai、Zehao Wen、Justin Ely、Tuhin Basu、Yash Jangir、Homanga Bharadhwaj 等；v1：2026-12-15。
+- **问题、创新与机制：** 用约 20 美元力探头的人类推击和手机 LiDAR RGB-D，为视觉重建补充摩擦、质量等系统辨识证据，产出 real2sim2real 资产。
+- **实验、价值与局限／跟进：** 35 个物体／关节件、404 次留出推击的预测误差较 VLM 物性猜测降 58–72%，三种本体 129 次真机 rollout。仍须检验人工采样偏差、物性时变、软体多接触和标定。
 
-### [AtomHarness: Atomic-Level Harnessing for Efficient Agentic Robots](https://arxiv.org/abs/2612.22959)
+### [RoboRSIBench: Benchmarking Recursive Self-Improvement in Embodied Agents](https://arxiv.org/abs/2612.25122)
 
-- **作者／时间：** Wenrui Bao、Anh Dao、Chetan Choudhary、Huanrui Yang、Di Wu、Yuzhang Shang；cs.RO，v1：2026-12-14。
-- **问题、创新与机制：** 每一步都调用 LLM 的操作 agent 昂贵且慢。AtomHarness 把任务拆成有可检查效果的短动作 atom；LLM 只做任务级规划和失败恢复，atom 按类型交给解析 primitive 或冻结 VLA，从而把“推理”与“精控”分离。
-- **实验、价值与局限／跟进：** 无记忆、无微调条件下，冻结 π0.5 在 LIBERO-PRO +48.0 点、RoboTwin 2.0 +15.8 点；LIBERO-PRO 上以 1/7 LLM 调用、约 80 倍更少输入 token 匹配 Harness VLA。适合将高层决策做成可观察状态机；但 atom 边界、检查器漏检、恢复权限和未见接触任务仍需真机审计。
+- **作者／时间：** Weiye Hu、Baijun Chen、Zhangzheng Tu、Chen Jing、Zeming Yang、Zihuan Peng 等；v1：2026-12-15。
+- **问题、创新与机制：** 30 个动态任务组成三层技能 DAG；6,000 控制步 Playground 练习后冻结版本快照，再单次 Exam，区分迁移增长与轨迹记忆。
+- **实验、价值与局限／跟进：** 比较 EmbodiedEvo、RPent 的 zero-shot、直接练习、DAG transfer。把自改进转为可审计证据链；仍为仿真，需验证真机伤害、回滚和自改代码权限。
 
-### [Don't Retrain, Re-Frame: Kinematic Re-Anchoring as a Geometric Interface for Spatial Generalization of Frozen VLAs](https://arxiv.org/abs/2612.22954)
+### [Grounding Dexterous World Action Models in Physical Representations](https://arxiv.org/abs/2612.24998)
 
-- **作者／时间：** Wenxuan Hu、Zhiguo Zeng；cs.RO，v1：2026-12-14。
-- **问题、创新与机制：** 少量示范微调的 VLA 在物体移位时失效。方法一次性传入抓取物、目标及相对示范位姿的 offset，将观测映入训练坐标系、经运动学把动作映回，并在搬运中把锚从物体交接到目标；冻结 VLA、无需训练。
-- **实验、价值与局限／跟进：** LIBERO-PRO 的 7–28 cm 平移中，state-reading π0.5 从 335/750 至 713/750；真实图像的可部署感知为 706/750，额外逐步延迟低于 1%。5 mm offset 误差无可测损失。它提供优先于逐步大模型规划的低时延几何接口；但依赖 mask／位姿、单固定视角假设，遮挡、标定漂移和动态接触下的回退尚待证明。
+- **作者／时间：** Chaojian Shi、Xulan Qiu、Hangxu Liu、Kaipeng Fang、Xuekun Jiang、Jinghao Yan 等；v1：2026-12-15。
+- **问题、创新与机制：** Sage-DexMan 同时预测视频、手物 3D point flow、手拓扑和动作，以投影、局部运动、正运动学限制像素—接触—关节责任链。
+- **实验、价值与局限／跟进：** 22 个仿真、6 个真实灵巧任务中，较强 VLA/WAM 成功率 +5.6/+16.7 点。仍应测点流／相机误差、遮挡、触觉缺失和恢复。
+
+### [HWM-0 Technical Report: Scaling Robot Learning through Unified World Modeling](https://arxiv.org/abs/2612.24933)
+
+- **作者／时间：** Xinjiang Wang、Xia Chen、Zhihao Sun、Taojun Ding、Wenhao Hu、Tingyang Xiao 等；v1：2026-12-15。
+- **问题、创新与机制：** 将任务语义、视觉动力学和共享 task-space 动作统一建模，利用逾 10 万小时人类、机器人、仿真经验。
+- **实验、价值与局限／跟进：** 作者称单 checkpoint 覆盖五个基准并展示真实泛化；摘要无具体分数。需核查数据许可／配比、动作接口、成本与公平基线。
 
 ## 交叉方向（SLAM／3D／长期自治）
 
-### [DEMO: Deep patch proposal network and multi-factor optimization for event-inertial odometry](https://arxiv.org/abs/2612.22628)
+### [CROSS 2: Multi-Session Mapping with Change-Robust Relocalization](https://arxiv.org/abs/2612.23926)
 
-- **作者／时间：** Fuling Lin、Weipeng Guan、Peiyu Chen、Yi Zhou、Peng Lu；cs.RO，v1：2026-12-14。
-- **问题、创新与机制：** 高速／高动态范围下 event 的稀疏性使关联不稳。DEMO 用深度 patch proposal network 与 CasNMS 选取高置信、覆盖均衡的 event patch，再通过可微 bundle adjustment 把学习前端与可接 IMU 等约束的因子图后端连接。
-- **实验、价值与局限／跟进：** 在 UZH-FPV 和 Stereo-HKU 的位姿误差分别较既有基准降 75% 与 67%，并报告真实数据 SOTA。它将长期一致性放在可添加约束的图优化中；应继续报告快速光照变化、时间同步、在线算力、回环和视觉退化时的置信度／重定位行为。
+- **作者／时间：** Jiaming Wang、Jizhuo Chen、Zhiwei Xue、Volodymyr Shcherbyna、Linh Kästner、Harold Soh；v1：2026-12-15。
+- **问题、创新与机制：** 保留多个 `SE(3)` 假设，VGGT-X 提议跨 session 配准；仅在尺度恢复、统计和时序运动验证后写入拓扑地图。
+- **实验、价值与局限／跟进：** ROVER 跨 14 个月夜间重定位 95–96%（特征 76%、CROSS 53%、其他至多 33%）；四足 1.5 km、207 次为 96–99.5%。需继续测动态变化、失效传感、尾延迟、隔离／撤销。
 
 ## 趋势总结
 
-- 本批工作把 agent/VLA 的能力拆回可验证接口：Reins 的工具与代码、AtomHarness 的 atom、re-anchoring 的坐标变换，以及 ReWAM 的行动一致性。系统验收不能只报总成功率，应保存每一接口的输入、版本、检查结果与回退。
-- 安全与实时性正在从“附加模块”进入训练和执行结构：KKT 分离安全／进度，SuperSafe 以预算控制约束，ReWAM 在不生成未来世界时保持规划，AtomHarness 减少 LLM 调用。下一步应以闭环 tail latency、事故近失和保守失败共同检验。
-- 空间状态仍是长期自治的瓶颈：坐标锚定和 event-inertial 因子图都显示表示／坐标／时序的错误会直接进入动作；需为地图、外参和转换建立来源、置信度、失效检测与可逆更新。
+- 驾驶风险、RSI 经验、物性与地图均应转为带策略／版本／力／时序验证的可审计状态。
+- 机器人模型正以接触点流、运动学和共享动作接口约束动作责任；真机伤害、p95 时延和回退须共同验收。
 
-## 来源与异常
-
-- [arXiv Atom API](https://export.arxiv.org/api/query?search_query=cat%3Acs.RO%26sortBy=submittedDate%26sortOrder=descending%26max_results=80)；本次 12-14 UTC 新批次已可索引，未复用 12-13 的 12-10 批次论文。
-
-# GitHub 开源趋势晨报｜2026-12-16
+# GitHub 开源趋势晨报｜2026-12-17
 
 ## 时间与证据口径
 
-检索截至北京时间 2026-12-16。日增来自本次 [GitHub Trending 日榜](https://github.com/trending?since=daily)页面快照；当前 stars、语言、许可证和描述来自随后 [GitHub REST API](https://api.github.com/)快照。两种采样时点不同，**不能以当前累计 stars 倒推日增**；“走红原因”为编辑推断，和确认信息分开。纳入过去 24 小时日榜项目，并以 [第三方 12-15 归档](https://github.com/jastfan/github-trending)补充一日内可复核快照；排除成人内容、攻击性红队自动化与疑似灌星候选。
+官方 Trending 本轮请求超时，未伪称实时日榜。入榜／日增采用 [第三方 2026-12-16 UTC 归档](https://github.com/jastfan/github-trending/blob/main/archives/2026-12/2026-12-16.md)；当前信息采用 [GitHub REST API](https://api.github.com/)逐仓库快照，不能以累计 stars 倒推日增。
 
-| 项目 | 当前 stars（API） | Trending 日增 | 语言／类别 |
+| 项目 | 当前 stars | 归档日增 | 类别 |
 | --- | ---: | ---: | --- |
-| [hyperframes](https://github.com/heygen-com/hyperframes) | 106,552 | +3,188（当日日榜） | TypeScript／AI 视频编辑与渲染 |
-| [context-mode](https://github.com/mksglu/context-mode) | 41,105 | +970（当日日榜） | JavaScript／Agent 上下文基础设施 |
-| [hermes-agent](https://github.com/NousResearch/hermes-agent) | 272,952 | +671（当日日榜） | Python／个人 Agent |
-| [horizon](https://github.com/horizon-rust/horizon) | 13,890 | +1,215（当日日榜） | Rust／高性能游戏工程 |
-| [skills](https://github.com/openai/skills) | 30,205 | +95（12-15 归档） | Python／Agent Skills 目录 |
-| [llmfit](https://github.com/AlexsJones/llmfit) | 41,133 | +547（12-15 归档） | Rust／本地模型选型 |
-| [genoffice](https://github.com/genspark-ai/genoffice) | 14,979 | +187（12-15 TypeScript 榜） | TypeScript／本地 AI 办公套件 |
+| [openai/plugins](https://github.com/openai/plugins) | 10,000 | +621 | JavaScript／插件目录 |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | 349,498 | +1,313 | Shell／工程 Skills |
+| [Zaneris/passenger](https://github.com/Zaneris/passenger) | 1,855 | +521 | C#／Agent-native IDE |
+| [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | 3,344 | +6 | Python／推理插件 |
+| [commaai/openpilot](https://github.com/commaai/openpilot) | 64,831 | +314 | Python／驾驶辅助 |
+| [aquasecurity/trivy](https://github.com/aquasecurity/trivy) | 40,451 | +77 | Go／供应链安全 |
+| [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo) | 28,514 | +52 | TypeScript／评测安全 |
+| [wshobson/agents](https://github.com/wshobson/agents) | 43,833 | +203 | Python／能力包 |
 
 ## 精选项目
 
-### [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)
+### [openai/plugins](https://github.com/openai/plugins)
 
-- **确认信息：** 106,552 stars（API）、日榜 +3,188，TypeScript、Apache-2.0；开源 AI 视频编辑器，可用 Claude Code、Codex 或 Studio 写 HTML 并渲染 MP4。
-- **用途／推断／适合人群：** 面向将视频制作接入代码／agent 流程的创作和产品团队。**推断：** 工件型 agent 的吸引力在于结果可预览、可复改且能进入既有渲染链。应核验素材版权、模型调用成本、渲染隔离、项目文件可复现性和上传内容留存。
+- **确认信息：** 10,000 stars、JavaScript、`NOASSERTION`；归档 +621，官方描述为 OpenAI Plugins。
+- **用途／推断／适合人群：** 插件集成开发者。连接器仍是 agent 分发入口；须审核维护状态、数据／网络／密钥权限和许可证。
 
-### [mksglu/context-mode](https://github.com/mksglu/context-mode)
+### [mattpocock/skills](https://github.com/mattpocock/skills)
 
-- **确认信息：** 41,105 stars、日榜 +970，JavaScript、`NOASSERTION`；以 sandbox 与 SQLite FTS5 把工具输出移出 coding-agent context，项目声明可减少 99% context bytes、零遥测，并支持多种 coding harness。
-- **用途／推断／适合人群：** 适合工具日志庞大的本地编码 agent 用户。**推断：** 上下文压缩正由提示技巧成为独立运行层；采用前应压测召回遗漏、索引 ACL、删除一致性、sandbox 根目录、网络行为，并单独确认许可证。
+- **确认信息：** 349,498 stars、Shell、MIT；归档 +1,313，来自 `.agents` 的工程 Skills。
+- **用途／推断／适合人群：** coding-agent 工程团队。可复制步骤受欢迎；须检查脚本副作用、文件根、外部调用和版本复现。
 
-### [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent)
+### [Zaneris/passenger](https://github.com/Zaneris/passenger)
 
-- **确认信息：** 272,952 stars、日榜 +671，Python、`NOASSERTION`；官方描述为可随用户成长的 agent。
-- **用途／推断／适合人群：** 面向试验长期任务、记忆和工具组合的个人开发者。**推断：** 高热度继续说明用户关注跨会话状态而非单轮问答；先定义记忆写入证据、导出／删除、工具权限、成本上限和可中断性，勿将自然语言记忆当事实库。
+- **确认信息：** 1,855 stars、C#、MIT；归档 +521；跨平台 .NET IDE 含 Roslyn、调试／性能工具和 MCP server。
+- **用途／推断／适合人群：** .NET agent 工具团队。真实工程观测有价值，也扩大进程／工作区权限；应隔离根目录、审计调用。
 
-### [horizon-rust/horizon](https://github.com/horizon-rust/horizon)
+### [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend)
 
-- **确认信息：** 13,890 stars、日榜 +1,215，Rust、`NOASSERTION`；项目为 Rust 重写的 Minecraft 26.3。
-- **用途／推断／适合人群：** 对实时系统、游戏网络与 Rust 工程感兴趣的开发者可研究其实现。**推断：** 日榜仍奖励具有明确、可体验产物的高性能重写；使用或分发前需核对上游 IP、兼容性、服务器安全和许可证来源。
+- **确认信息：** 3,344 stars、Python、Apache-2.0；归档 +6；Ascend 的 vLLM 硬件插件。
+- **用途／推断／适合人群：** Ascend 推理团队。应测吞吐、内存、算子覆盖、驱动矩阵、降级及模型许可。
 
-### [openai/skills](https://github.com/openai/skills)
+### [commaai/openpilot](https://github.com/commaai/openpilot)
 
-- **确认信息：** 30,205 stars、12-15 归档 +95，Python、`NOASSERTION`；官方描述为 Codex 的 Skills Catalog。
-- **用途／推断／适合人群：** 适合为 agent 接入结构化工作流的开发者和平台团队。**推断：** Skills 正成为可移植的能力包，但“可安装”不等于可信：每项应审核脚本、外部连接、文件范围、密钥需求、版本锁定及许可证。
+- **确认信息：** 64,831 stars、Python、MIT；归档 +314；自述支持 300+ 车型的驾驶辅助 robotics OS。
+- **用途／推断／适合人群：** 车端研究者。完整栈有传播力，但不等于安全／合规背书；按车型、硬件、法规、人工监督评估。
 
-### [AlexsJones/llmfit](https://github.com/AlexsJones/llmfit)
+### [aquasecurity/trivy](https://github.com/aquasecurity/trivy)
 
-- **确认信息：** 41,133 stars、12-15 归档 +547，Rust、MIT；一个命令在大量模型与提供商中找出适合本机硬件的选择。
-- **用途／推断／适合人群：** 适合本地推理、边缘部署和成本敏感的个人／团队。**推断：** 模型选择正前移到硬件与运行时约束；选型应复核量化质量、显存计算口径、下载来源、许可、功耗和实际吞吐，而非只按兼容性。
+- **确认信息：** 40,451 stars、Go、Apache-2.0；归档 +77；扫描漏洞、错误配置、秘密与 SBOM。
+- **用途／推断／适合人群：** CI/CD 安全团队。固定数据库时点、保护扫描日志、处理例外，修复审批与 agent 写入权限分开。
 
-### [genspark-ai/genoffice](https://github.com/genspark-ai/genoffice)
+### [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo)
 
-- **确认信息：** 14,979 stars、12-15 TypeScript 榜 +187，TypeScript、Apache-2.0；本地 Docs、Sheets、Slides、PDF、Markdown、HTML 编辑器，带 AI agent、`genoffice` CLI 和 agent skill，支持自带模型密钥。
-- **用途／推断／适合人群：** 适合需要让 agent 生成真实 Office 工件的知识工作和内部工具团队。**推断：** “可编辑、可交付文件”比聊天文本更接近业务终点；需测试格式兼容、宏／嵌入内容安全、密钥存储、敏感文档隔离和文档级审计。
+- **确认信息：** 28,514 stars、TypeScript、MIT；归档 +52；提供 prompt、agent、RAG 评测及安全扫描、CLI/CI。
+- **用途／推断／适合人群：** LLM 产品团队。测试集须版本化、脱敏、标来源；攻击测试需授权和凭据隔离。
+
+### [wshobson/agents](https://github.com/wshobson/agents)
+
+- **确认信息：** 43,833 stars、Python、MIT；归档 +203；用 Markdown 和生成／校验／evals 适配多 harness。
+- **用途／推断／适合人群：** 多入口 agent 平台。格式可移植不等于权限／行为等价；逐 harness 测试权限、注入、版本与供应链。
 
 ## 技术趋势与社区偏好
 
-- 日榜的共同点是把 agent 输出变成**可操作工件**：hyperframes 输出视频，genoffice 输出 Office 文件，skills 输出可安装流程，context-mode 管理产生工件前的上下文。
-- 社区同时偏好长期状态与本地控制：hermes-agent 的持续记忆、llmfit 的硬件选型、context-mode 的本地索引都降低对单次云端 prompt 的依赖；相应也必须把删除、可迁移性、指标口径和许可证治理前置。
-- 高增量的 hyperframes、horizon 表明纯基础设施之外，能够立即体验和展示的产品级开源仍有强传播力。对团队采纳而言，许可证、供应链、IP、数据边界和可复现构建是与 star 增长同等重要的信号。
-
-## 证据链接
-
-- [GitHub Trending（日榜）](https://github.com/trending?since=daily)：当日入榜与 “stars today” 快照；官方无历史增量 API。
-- [GitHub REST API](https://api.github.com/)：当前 stars、语言、许可证、描述快照。
-- [github-trending 12-15 归档](https://github.com/jastfan/github-trending/tree/main/archives/2026-12)：为“最近 24 小时至 7 天”中 12-15 的 `skills`、`llmfit` 和 `genoffice` 增量提供第三方归档口径。
+- 流程能力包、IDE 观测、评测、安全与连接器组成工程化 agent 执行面；硬件适配、供应链扫描和车端栈仍是运行底座。
+- 每个能力包、MCP、插件和测试工具都可能扩大文件、网络、进程、密钥边界；采用需要可复现构建、许可证、最小权限、人工审批和回滚。
 
 ## 历史归档与内容标准
 
 - [全部报告归档](reports/)
 - [跨期分类总结](CATEGORY_SUMMARY.md)
-- 每期 arXiv 报告注明论文实际提交/更新时间及回溯口径；GitHub 报告分离 Trending 增量与 API 当前 stars，并将事实和编辑判断区分。
+- 每期均分离论文实际日期、Trending 增量、API 累计 stars，以及确认信息和编辑判断。
