@@ -1,144 +1,231 @@
 # 自动驾驶、机器人与开源趋势日报
 
-## 最新一期｜2026-12-18
+## 最新一期｜2026-12-23
 
-- [arXiv 独立报告](reports/2026-12-18/arxiv.md)
-- [GitHub Trending 独立报告](reports/2026-12-18/github-trending.md)
+- [arXiv 独立报告](reports/2026-12-23/arxiv.md)
+- [GitHub Trending 独立报告](reports/2026-12-23/github-trending.md)
 - [分类趋势总结](CATEGORY_SUMMARY.md)
 
-以下直接展示本期两份报告正文；独立链接保留作归档入口。
+以下直接展示本期两份报告正文。
 
-# arXiv 自动驾驶、机器人与具身智能晨报｜2026-12-18
+# arXiv 自动驾驶、机器人与具身智能晨报｜2026-12-23
 
 ## 日期与证据口径
 
-检索截至北京时间 2026-12-18。arXiv `cs.RO` 最新完整可索引批次为 **2026-12-16 UTC**；以下均为该日 v1，**不是 12-18 当天投稿**。标题、作者、时间、摘要与下列数字来自 [arXiv Atom API](https://export.arxiv.org/api/query?search_query=cat%3Acs.RO%26sortBy=submittedDate%26sortOrder=descending%26max_results=80) 的逐篇记录；未可靠取得机构信息，故不臆测单位。
+检索截至北京时间 2026-12-23 早间。以下论文均为 **2026-12-21 UTC 提交的 v1**，并非 12 月 23 日新投稿；属于最近批次回溯。标题、作者、时间、机制及结果依据 [arXiv Atom API](https://export.arxiv.org/api/query?search_query=cat%3Acs.RO&sortBy=submittedDate&sortOrder=descending&max_results=60) 的记录与摘要，未核实的机构不作推测。实验数字均为作者报告，尚需独立复现。
 
-## 自动驾驶／移动自治
+## 自动驾驶
 
-### [Sampling-Based Motion Replanning for End-to-End Autonomous Driving](https://arxiv.org/abs/2612.26754)
+### [AutoRSI: Recursive Self-Improvement for End-to-End Autonomous Driving](https://arxiv.org/abs/2612.34776)
 
-- **作者／时间：** Yuhong Jiang、Junzhi Zhang、Shijie Zhao、Xinhan Li、Chengkun He、Ruihai Ma；cs.RO，v1：2026-12-16。
-- **问题、创新与机制：** 端到端驾驶常在一次前向中回归／挑选轨迹，难以在执行前做连续控制细化。该方法不重训原规划器：以预测轨迹 warm start，在加速度和前轮转角上采样时间相关、对称扰动；用运动学自行车模型并行 rollout，以缓存场景特征的冻结神经评分器评价，保留每轮 MPPI 候选并与初始轨迹共同终选。
-- **实验、关注价值、局限／跟进：** 在 NAVSIM-v1 全部 12,146 个 navtest 场景、12 个规划器上均有提升，DrivoR PDMS 从 94.65 到 95.27。它提供可插拔的连续动作后处理，但仍是离线 NAVSIM 与冻结 scorer；需报告实时预算、碰撞／违规分项、模型失配、候选是否钻 scorer 漏洞及真实车闭环结果。
+- **作者／时间：** Jiwei Yang、Zhengxian Chen、Pengyi Xiao、Chaosheng Huang、Jun Li；2026-12-21 UTC，v1。
+- **问题与机制：** 如何不采集新驾驶数据而利用已有规划经验？未来运动编码器从当前观测构造未来运动表征，检索相似历史经验；经过仿真验证的轨迹引导新方案搜索，递归分数校正器学习降低候选评分偏差。每轮在原训练场景上重新规划，将更优轨迹写入记忆，并用选择错误训练下一轮校正器。
+- **实验与价值：** NAVSIM 上四轮更新后，三个规划器的 NAVTEST 平均 PDMS 均超过 96，最高 96.3 PDMS、92.4 EPDMS。经验检索与评分校正使重复使用场景有明确机制。
+- **局限／跟进：** 结果来自基准仿真，需检查同场景反复优化带来的过拟合、记忆污染、评分偏差和未见交通场景的闭环安全，以及真实车辆迁移。
+
+### [Driving-LRM: 4D Large Reconstruction Model for Driving Scenes](https://arxiv.org/abs/2612.35513)
+
+- **作者／时间：** Junge Zhang、Yanqi Jia、Runze Liao、Xiangbo Gao、Zhengzhong Tu、Jiachen Li；2026-12-21 UTC，v1。
+- **问题与机制：** 驾驶视频观测稀疏、运动复杂，使仿真重建难以同时保持外观与时空一致性。模型采用时空 BEV 解码器，将多视角 token 提升为各时刻体素体，通过多尺度时间交叉注意力和帧内空间交叉注意力细化局部查询，前馈重建动态 3D 表示。
+- **实验与价值：** 摘要报告能从真实视频生成时间连贯的 3D 场景，为驾驶仿真提供基础；摘要未给出可核对的量化结果，故不补造指标。
+- **局限／跟进：** 需查看完整实验中的动态物体、遮挡、新视角误差、渲染速度及与下游规划性能的关系；视觉逼真不等于交通行为真实。
 
 ## 机器人／具身智能
 
-### [Cardea: Learning How Much Robot Policies Should Rely on Imagination](https://arxiv.org/abs/2612.27229)
+### [Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots](https://arxiv.org/abs/2612.35514)
 
-- **作者／时间：** Xiuyu Yang、Haoyu Zhen、Yuncong Yang、Junyi Cao、Xueyang Yu、Chuang Gan；cs.RO，v1：2026-12-16。
-- **问题、创新与机制：** world-action model 的未来想象有时帮助、有时误导；永远使用或从不使用都不是通解。Cardea 在冻结联合视频—动作模型上以轻量 gate 缩放动作 token 对 imagined future 的注意力，两个端点严格复现固定策略；只在端点训练动作，再以任务成功学习逐 action chunk 的 gate。
-- **实验、关注价值、局限／跟进：** RoboTwin 2.0 七个难任务成功率 63.8%，高于最佳端点 59.7% 和三档固定 gate oracle 61.3%；真实机器人为 45%，高于 25.0%／30.0%。价值是将“何时信任想象”显式化；但 gate 的训练信号、错判代价、推理延迟与分布外视觉误差仍需逐状态剖析。
+- **作者／时间：** Runpei Dong、Xialin He、Saurabh Gupta、C. Karen Liu；2026-12-21 UTC，v1。
+- **问题与机制：** 高自由度动作代码可能在物理执行时偏离运动学参考。SIMON 以语言规格生成 50 Hz 全身运动程序，用里程计感知的 HERO-S 跟踪器做物理验证，诊断参考与实际的差异，并将验证过的反思、工具与技能写入可迁移上下文，无需更新模型权重。
+- **实验与价值：** 作者报告单次会话在 1,856 个仿真场景解决 98.4%，迁移上下文使首次操作成功率从 34.7% 升至 77.3%；生成数据用于 sim-to-real 的真实试验为 53/60。它展示可执行代码、物理验证与经验复用如何闭环。
+- **局限／跟进：** 依赖特定低层跟踪器与验证环境；需比较算力、在线尝试成本、失效恢复和未经见过硬件上的安全性，不能把仿真百分比等同于真实部署表现。
 
-### [MOSAIC: Benchmarking Late-Bound Robotic Manipulation](https://arxiv.org/abs/2612.27226)
+### [DexWLA: Scaling Embodied Foundation Models for Agentic Dexterous Manipulation](https://arxiv.org/abs/2612.35449)
 
-- **作者／时间：** Tingyi Yang、Yinghua Zhou、Hao Gu、Hao Dong、Maulik Bhatt、Thang Vu、Charles Ochoa、Rowan McAllister、Igor Vasiljevic、Vitor Guizilini、Junjie Ye、Yue Wang；cs.RO，v1：2026-12-16。
-- **问题、创新与机制：** 机器人先经历环境、后收到任务时，完整历史既耗显存又会干扰；提前压缩又可能丢失日后才相关的细节。MOSAIC 为同一历史／起始状态配不同后发指令，并标出真正相关事件；ReWAM 保留细视觉片段、在推理时稀疏检索少量 task-relevant chunks，含 Native、Sup、Agent 三基线及受控干预以分离“没找到证据”和“不会用证据”。
-- **实验、关注价值、局限／跟进：** 论文显示简单任务可吃全历史，时间、关系、轨迹任务更受益于选择性回忆，长历史下稀疏访问使延迟近似不随长度增长。它为 agent 记忆评测补上可归因标签；仍需检验检索漏召回、记忆污染／删除、真实长时任务的尾延迟和不同传感器历史。
+- **作者／时间：** Sharpa 团队，Shuai Chen、Yiming Chen、Yiyang Chen 等；2026-12-21 UTC，v1。
+- **问题与机制：** 通用视觉语言模型直接控制灵巧手计算昂贵且易开环。DexWLA 将语义推理与反应式物理控制分层：低层融合不同粒度的语言／视觉指令、第一人称视频和遥操作触觉数据，并建模多模态物理信息；agent harness 以多模态提示与 critic 连接高层、支持中断和恢复。
+- **实验与价值：** 作者报告 32,000 小时视频预训练，真实 Sharpa North 平台 25 Hz、10 项任务零样本成功率 65%；拼图干扰实验完成率 92.1%，对照 Code as Policy 为 55.6%。这为慢语义决策与快接触控制提供接口。
+- **局限／跟进：** 数值依赖特定硬件、任务和数据；应核验成功率分母、接触力与磨损、跨手型迁移、延迟分布及外部扰动强度。
 
-### [You Only Denoise Once: L1 Fine-Tuning for One-Step Action Prediction in World Action Models](https://arxiv.org/abs/2612.27170)
+### [DR-JEPA: Dead Reckoning with JEPA World Models for Long-Horizon Manipulation under Unreliable Vision](https://arxiv.org/abs/2612.35193)
 
-- **作者／时间：** Haodong Li、Shaoteng Liu、Wei Huang、Tianyu Wang、Chongjian Ge、Shuai Yang、Chenzhi Liu、Zanyi Wang、Xi Chen、Xiaojuan Qi、Yukang Chen、Zhe Lin、Manmohan Chandraker；cs.RO，v1：2026-12-16。
-- **问题、创新与机制：** 迭代动作去噪已成 WAM 推理瓶颈，直接改单步会明显掉成功率。L1FT 仅以示范 action chunk 的 L1 损失监督一步去噪，保留原模型架构、任务条件和非动作目标，不加 teacher distillation 或 critic；将 FastWAM、ImageWAM、FasterWAM 的多步策略转换为单次预测。
-- **实验、关注价值、局限／跟进：** 在 LIBERO、RoboTwin 2.0 上达到或超过原多步策略；RoboTwin 上比原生单步分别高 22.2、57.4、24.6 个点，较原多步快 3.3–4.3 倍（不计 I/O 的硬件加速为 15.6–24.4 倍），并给出真实动态抓取。速度收益有吸引力，但应公开 I/O、p95、未见接触及不同 chunk 长度下的稳定性，避免只以平均吞吐掩盖闭环失误。
+- **作者／时间：** Yonghao Wang、Yunpeng Zhang、Dalong Du、Shuai Shen、Yang Li；2026-12-21 UTC，v1。
+- **问题与机制：** 摄像头丢帧或延迟时，依赖最新图像的操作策略会失去状态。30M 参数的 JEPA 联合学习正向与逆向动力学，在共享潜空间中分解语言任务并生成动作；执行时用动作推进 belief state，再由新观测纠正，不需模仿专家动作或在线搜索。
+- **实验与价值：** 作者报告单模型覆盖 LIBERO 四套共 40 项任务，每 50 步仅一帧时平均成功率 75.7%；LIBERO-VPro 过期视频流条件下为 58.9%。它明确给出观测缺失时的状态传播路径。
+- **局限／跟进：** 当前报告以仿真为主；需测长时间漂移、误动作累积、观测恢复后的纠偏、接触变化及真机相机故障。
 
-### [Act to See: Evolving Articulated Memory for Vision-Language Manipulation](https://arxiv.org/abs/2612.27082)
+## 交叉方向：导航与长期空间记忆
 
-- **作者／时间：** Yifeng Liu、Yuzhen Chen、Bingyang Wang、Chengqi Li、Jingyi Lu、Han Li、Yuelei Li、Mazeyu Ji、KC Zhou、Mengyu Wang、Fangneng Zhan；cs.RO，v1：2026-12-16。
-- **问题、创新与机制：** 物体外观不足以确定铰接运动，短探测的运动学证据又需长期保留。Act2See 将几何与关节参数写为显式 URDF，并与任务进度、交互结果分开存储；VLM planner 决定继续 probe、操作或停止，RGB-D 与 TCP 轨迹更新关节估计，配准深度更新部件几何，再用该结构指导直线／圆弧动作。
-- **实验、关注价值、局限／跟进：** 固定真实机器人设置中，抽屉 5/5、门 4/5 达到定性视觉成功。它使具身记忆可检查、可更新；但样本小且成功判据偏定性，需在遮挡、结构变化、估计错写、URDF 版本回滚和安全探索成本上扩展验证。
+### [ConfluxNav: Unifying RL Specialists via On-Policy Distillation for Generalist Embodied Navigation](https://arxiv.org/abs/2612.34907)
 
-## 交叉方向（SLAM／3D／长期自治）
+- **作者／时间：** Aocheng Luo、Shaoan Wang、Shihan Kong、Xiheng Yu、Yifei Wang、Xingyu Chen、Dongyue Li、Weixin Wang、Tingxiang Fan、Junzhi Yu；2026-12-21 UTC，v1。
+- **问题与机制：** 指令导航、目标导航和视觉跟踪直接联合强化学习会损失单任务能力。方法先分别训练 RL 专家，再让多个教师在学生自己产生的轨迹上监督，蒸馏成共享通用策略。
+- **实验与价值：** 三类基准中，监督微调平均成功率 63.3%，专家 76.0%，4B 通才 75.8%，较多任务 RL 高 1.6 个百分点；作者还报告四足与人形机器人迁移。它为跨任务共享提供有量化对照的训练路径。
+- **局限／跟进：** 应比较专家训练总成本、学生遇到教师未覆盖状态的表现，以及真实场景中的安全接管和泛化。
 
-### [Conformal Prediction for Reliable Visual Place Recognition](https://arxiv.org/abs/2612.26890)
+### [RewriteSLAM: Rewriting Visual Memory for a Changing World](https://arxiv.org/abs/2612.34614)
 
-- **作者／时间：** Amanuel S. Gebreyesus、Amr Alkhatib、Stephanie Lowry；cs.RO，v1：2026-12-16。
-- **问题、创新与机制：** VPR 的 top-k 匹配常过度自信，错位会传入导航。论文将 conformal prediction 用于五种 VPR 方法，输出随不确定性变化大小的匹配集合，并以用户设定置信水平保证真匹配被集合覆盖；再与阈值化和传统最近邻比较覆盖率及集合特征。
-- **实验、关注价值、局限／跟进：** 在五个基准上评测五种 VPR，作者报告不确定性集合优于单阈值／固定 top-k 的可靠性处理。它为“是否允许重定位驱动行动”提供统计 gate；保证依赖校准分布，仍须报告季节变化、动态遮挡、相关样本、计算延迟与集合过大时的拒绝／恢复策略。
-
-### [LORE: Streaming 3D Reconstruction with Local Recurrent Memory](https://arxiv.org/abs/2612.26849)
-
-- **作者／时间：** Haolong Li、Joerg Stueckler；cs.RO，v1：2026-12-16。
-- **问题、创新与机制：** 流式几何模型若把无限历史压进固定状态，长轨迹容易漂移。LORE 用局部几何监督将 recurrent state 训练为 observer-centric working memory：随相机移动重锚近处几何，并逐步忘却离开视野的区域，而非加入专门内存管理器或复杂更新规则。
-- **实验、关注价值、局限／跟进：** 作者报告其长时预测精度高于先前 recurrent 方法。它把有限状态明确为“局部工作记忆”而非全局真值；摘要未给出误差、内存、速度或重访指标，后续需与全局地图结合，测回环、动态环境、遗忘误触发和跨 session 恢复。
+- **作者／时间：** Chang Sun、Yijun Yuan、Zhijian Fang、Weibang Wang、Weicheng Zheng、Junhao Huang、Minghui Qin、Yicheng Yao、Hang Zhao；2026-12-21 UTC，v1。
+- **问题与机制：** 环境变化后稀疏新观测只覆盖旧地图的一部分，直接保留会留下陈旧几何，直接删除又丢掉有效结构。RewriteSLAM 在冻结图像编码器和 SLAM 主干的前提下，以新观测与相对位姿原位更新历史视图特征，不持续累积冗余关键帧；更新后的记忆继续服务定位和建图。
+- **实验与价值：** 作者报告新前景与暴露背景均可更新，在变化区域重建和重访重定位上优于完整关键帧累积，且视图数和内存更少；摘要未给出量化幅度。这使长期地图的修改成为一等操作。
+- **局限／跟进：** 需量化位姿错误传播、动态物体误写、长期多次重写和版本回滚，以及实际延迟和内存曲线。
 
 ## 趋势总结
 
-- 新一批的核心是**选择性使用内部状态**：Cardea 选择何时信任想象，MOSAIC 选择何段历史，LORE 选择何种局部几何留下，VPR 则选择何时不给单点定位答案。
-- 速度和可执行性被推到同一验收面：L1FT 压缩动作去噪，MPPI 重规划补连续控制，二者都必须同时公开 p95、约束违规和错误回退，不能只报成功率／平均耗时。
-- 显式、版本化的世界状态继续成为具身接口：Act2See 的 URDF 和记忆更新可审计，但也要求对错误写入、来源、版本和撤销建模。
+- 自我改进越来越依赖可验证的外部经验：AutoRSI 把轨迹与评分纠错放进递归循环，SIMON 则验证运动代码并迁移经验；验证器偏差与经验版本成为共同瓶颈。
+- 具身系统强调慢语义与快物理控制之间的状态接口：DexWLA 分层执行，DR-JEPA 在视觉缺失时传播状态，ConfluxNav 则用学生轨迹吸收专家能力。
+- 空间表示从一次重建走向可维护状态：Driving-LRM 聚焦时空一致的仿真表示，RewriteSLAM 关注环境变化时原位更新；都需要衡量下游闭环与错误恢复。
 
-## 来源与异常
+---
 
-- [arXiv Atom API](https://export.arxiv.org/api/query?search_query=cat%3Acs.RO%26sortBy=submittedDate%26sortOrder=descending%26max_results=80)：本期只选 2026-12-16 UTC 新 v1，未重用 12-15 报道条目。
+# GitHub Trending 开源趋势晨报｜2026-12-23
 
+## 日期与口径
 
-# GitHub 开源趋势晨报｜2026-12-18
+北京时间 2026-12-23 早间查看 [GitHub Trending 日榜](https://github.com/trending?since=daily)；以下 star 总数及“today”增量均为页面同一快照，GitHub 未在页面精确说明窗口边界，不能当作严格滚动 24 小时。项目用途依据榜单描述；走红原因均为推断，星标不代表质量或安全背书。
 
-## 时间与证据口径
+### [NVIDIA/NOCA](https://github.com/NVIDIA/NOCA)
 
-检索截至北京时间 2026-12-18。入榜和 `stars today` 来自 [jastfan/github-trending 的 2026-12-17 UTC 归档](https://github.com/jastfan/github-trending/blob/main/archives/2026-12/2026-12-17.md)，是**第三方约 24 小时快照，不是 GitHub 官方历史 API**；当前 stars、语言、许可证和描述来自本轮 [GitHub REST API](https://api.github.com/) 逐仓库快照。两类数据的时点不同，绝不以当前累计 star 倒推日增；“走红原因”为编辑推断。
+- **确认：** Python，8,344 stars，榜单 today +2,494；计算机操作 agent 与 CLI，可在隔离目标机上执行桌面、浏览器和终端工作流。
+- **用途／人群：** 面向研究计算机操作和自动化工作流的开发者。**推断：** 可直接操作常见界面的 agent 与隔离执行环境满足端到端自动化需求，可能推动关注。
 
-| 项目 | 当前 stars（API） | 归档日增 | 语言／类别 |
-| --- | ---: | ---: | --- |
-| [openai/plugins](https://github.com/openai/plugins) | 11,148 | +1,238 | JavaScript／插件目录 |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | 350,759 | +1,341 | Shell／工程 Skills |
-| [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills) | 5,900 | +242 | Python／Gemini Skills |
-| [obra/superpowers](https://github.com/obra/superpowers) | 339,742 | +576 | Shell／agent 方法与 Skills |
-| [commaai/openpilot](https://github.com/commaai/openpilot) | 65,254 | +264 | Python／驾驶辅助软件栈 |
-| [aquasecurity/trivy](https://github.com/aquasecurity/trivy) | 40,786 | +366 | Go／供应链与云安全 |
-| [Zaneris/passenger](https://github.com/Zaneris/passenger) | 2,143 | +388 | C#／Agent-native IDE |
-| [truefoundry/trueforge](https://github.com/truefoundry/trueforge) | 7,232 | +263 | TypeScript／agent runtime |
+### [google/GNM](https://github.com/google/GNM)
 
-## 精选项目
+- **确认：** Python，8,112 stars，today +2,300；参数化人体模型与感知栈的开放生态，首项为 GNM Head。
+- **用途／人群：** 适合人体建模、视觉感知及数字人研究者。**推断：** 可复用的人体表示有助于视觉和机器人共享数据接口，吸引跨领域关注；具体许可和模型使用条件应查看仓库。
 
-### [openai/plugins](https://github.com/openai/plugins)
+### [deepseek-ai/3FS](https://github.com/deepseek-ai/3FS)
 
-- **确认信息：** API 快照 11,148 stars、JavaScript、许可证 `NOASSERTION`；第三方归档的当日增量为 +1,238，描述为 OpenAI Plugins。
-- **用途／推断／适合人群：** 面向研究或维护插件集成的开发者。**推断：** 连接器的分发需求仍在快速增长；使用前须逐插件核查维护状态、网络／数据访问、密钥范围和许可，组织名与 star 都不是安全背书。
+- **确认：** C++，12,072 stars，today +568；面向 AI 训练与推理工作负载的高性能分布式文件系统。
+- **用途／人群：** 适合存储、训练平台和基础设施工程师。**推断：** 大规模训练的数据吞吐与并发瓶颈，让底层存储实现受到关注；部署前需实测自身负载和故障恢复。
 
-### [mattpocock/skills](https://github.com/mattpocock/skills)
+### [google/skills](https://github.com/google/skills)
 
-- **确认信息：** 350,759 stars、Shell、MIT；归档 +1,341。项目自述为来自 `.agents` 目录的“Skills for Real Engineers”。
-- **用途／推断／适合人群：** 适合希望把工程步骤封装给 coding agent 的个人和团队。**推断：** 可复制工作流是本轮最强信号之一；应逐项审计脚本副作用、文件根、外部调用与版本锁定，在干净环境重放后再接入生产。
+- **确认：** Python，26,668 stars，today +109；面向 Google 产品与技术的 Agent Skills。
+- **用途／人群：** 适合在 Google 技术栈构建 agent 工作流的开发者。**推断：** 可分发的任务能力正在成为开发者入口；接入时应审阅具体技能的工具权限与版本。
 
-### [google-gemini/gemini-skills](https://github.com/google-gemini/gemini-skills)
+### [alibaba/open-code-review](https://github.com/alibaba/open-code-review)
 
-- **确认信息：** 5,900 stars、Python、Apache-2.0；归档 +242；描述为 Gemini API、SDK 和模型／agent 交互的 Skills。
-- **用途／推断／适合人群：** 适合基于 Gemini 生态封装任务模板的开发者。**推断：** 模型供应商也正将可安装能力包作为开发者接口；跨模型移植前须重新验证 API 行为、工具权限、数据驻留和版本兼容，不能默认 Skill 语义通用。
+- **确认：** Go，59,938 stars，today +55；结合确定性流水线与 LLM agent 的代码审查工具，支持多语言规则及 OpenAI、Anthropic 兼容接口。
+- **用途／人群：** 适合希望在代码审查中结合规则和模型的工程团队。**推断：** 将成熟规则与生成式审查组合，契合减少误报和集成现有 CI 的需求；规则覆盖及实际误报率需自行验证。
 
-### [obra/superpowers](https://github.com/obra/superpowers)
+### [1jehuang/jcode](https://github.com/1jehuang/jcode)
 
-- **确认信息：** 339,742 stars、Shell、MIT；归档 +576；描述为 agentic skills framework 与软件开发方法论。
-- **用途／推断／适合人群：** 适合需要流程约束、测试和交付纪律的 coding-agent 团队。**推断：** 社区热度偏向将“如何做工程”资产化；但命令执行、依赖安装和改写范围要由 harness 逐项约束并保留人工审批／撤销。
+- **确认：** Rust，23,703 stars，today +336；为多 agent 开发工作流设计的高性能 coding agent harness。
+- **用途／人群：** 适合评估命令行编码 agent 和多 agent 协作的开发者。**推断：** 随 agent 工作负载变大，运行时性能与协作管理成为吸引点；比较时需记录模型、并发、成本和任务集。
 
-### [commaai/openpilot](https://github.com/commaai/openpilot)
+### [fastrepl/anarlog](https://github.com/fastrepl/anarlog)
 
-- **确认信息：** 65,254 stars、Python、MIT；归档 +264；项目称其为支持 300+ 车型驾驶辅助升级的 robotics operating system。
-- **用途／推断／适合人群：** 对车端感知、控制和开源驾驶辅助感兴趣的研究／工程团队可作研究参考。**推断：** 完整可运行车端栈的传播力持续存在；这不是道路安全或合规背书，必须按支持车型、硬件版本、地区法规和人工监督要求独立评估。
+- **确认：** Rust，13,168 stars，today +803；本地优先的 AI 会议笔记工具，项目描述提及本地 SQLite、用户自带模型密钥及无需会议机器人。
+- **用途／人群：** 适合评估本地会议记录与自持模型接入的个人或团队。**推断：** 本地存储和低摩擦会议体验可能推动热度；数据是否发送外部取决于实际配置。
 
-### [aquasecurity/trivy](https://github.com/aquasecurity/trivy)
+### [earendil-works/pi](https://github.com/earendil-works/pi)
 
-- **确认信息：** 40,786 stars、Go、Apache-2.0；归档 +366。可扫描容器、Kubernetes、代码仓、云环境中的漏洞、错误配置、秘密和 SBOM。
-- **用途／推断／适合人群：** 适合平台／安全团队接入 CI/CD。**推断：** agent 扩张依赖与执行面后，传统供应链检查正在回到工作流前端；需固定漏洞库时点、保护扫描日志中的秘密，并让例外／修复审批独立于 agent 写权限。
-
-### [Zaneris/passenger](https://github.com/Zaneris/passenger)
-
-- **确认信息：** 2,143 stars、C#、MIT；归档 +388。该跨平台 .NET IDE 包含 step-back debugging、Hot Reload、CPU／内存 profiler、数据库和 XAML 工具，并为 AI coding agent 提供工具。
-- **用途／推断／适合人群：** 适合 .NET 工程师试验让 agent 使用真实 IDE 语义、调试和性能观测。**推断：** agent-native IDE 的吸引力来自更接近真实工程状态；风险也扩大到工作区、调试器、进程与数据库，应隔离目标、审计工具调用并限制凭据。
-
-### [truefoundry/trueforge](https://github.com/truefoundry/trueforge)
-
-- **确认信息：** 7,232 stars、TypeScript、MIT；归档 +263；描述为将 LLM 转化为工作 agent 的开源 runtime layer。
-- **用途／推断／适合人群：** 适合搭建或评估 agent harness 的平台团队。**推断：** 热度显示关注点从单次对话转到可运行的控制面；上线前应固定模型／工具版本、设置成本和取消上限、为网络／文件／进程配置最小权限，并保留可回放审计日志。
+- **确认：** TypeScript，128,479 stars，today +310；包含统一 LLM API、agent loop、终端界面和 coding agent CLI 的工具包。
+- **用途／人群：** 适合想搭建或定制终端 agent 的开发者。**推断：** 社区偏好能组合模型接口和执行循环的轻量基础工具；应评估工具执行范围、凭据隔离与日志。
 
 ## 技术趋势与社区偏好
 
-- 归档榜首由 `skills`、`plugins`、`superpowers` 和 `gemini-skills` 占据：社区正在把提示与经验压缩成可安装、可复用的能力包，同时也放大了供应链和跨 harness 行为差异。
-- `passenger` 和 `trueforge` 表明能力包正下沉到 IDE 观测与运行时控制面；`trivy` 的增长则说明安全检查必须跟随该执行面前移。
-- `openpilot` 继续提醒：完整、可运行的真实系统有很强传播性，但“可下载”不等于安全可部署。所有项目的共同准入项仍是许可证、可复现构建、最小权限、审计与人工回滚。
+- 热门项目覆盖计算机操作、编码运行时和能力包：社区关注 agent 如何在真实工具中执行任务，而不仅是聊天接口。
+- AI 工作负载也带动分布式存储、人体感知等底层项目；增长来自榜单观察，不能单凭 star 推断采用规模。
+- 本地会议工具与混合式代码审查体现对可控数据流、现有开发工作流集成的兴趣；以上原因均为推断。
 
-## 证据链接与异常
+## 历史归档
 
-- [第三方 Trending 12-17 归档](https://github.com/jastfan/github-trending/blob/main/archives/2026-12/2026-12-17.md)：入榜和日增唯一依据；不是官方历史接口。
-- [GitHub REST API](https://api.github.com/)：本轮当前 stars、语言、许可证和项目描述依据。
+- 2026-12-18：[arXiv](reports/2026-12-18/arxiv.md)｜[GitHub Trending](reports/2026-12-18/github-trending.md)
+- 2026-12-17：[arXiv](reports/2026-12-17/arxiv.md)｜[GitHub Trending](reports/2026-12-17/github-trending.md)
+- 2026-12-16：[arXiv](reports/2026-12-16/arxiv.md)｜[GitHub Trending](reports/2026-12-16/github-trending.md)
+- 2026-12-13：[arXiv](reports/2026-12-13/arxiv.md)｜[GitHub Trending](reports/2026-12-13/github-trending.md)
+- 2026-12-12：[arXiv](reports/2026-12-12/arxiv.md)｜[GitHub Trending](reports/2026-12-12/github-trending.md)
+- 2026-12-11：[arXiv](reports/2026-12-11/arxiv.md)｜[GitHub Trending](reports/2026-12-11/github-trending.md)
+- 2026-12-10：[arXiv](reports/2026-12-10/arxiv.md)｜[GitHub Trending](reports/2026-12-10/github-trending.md)
+- 2026-12-09：[arXiv](reports/2026-12-09/arxiv.md)｜[GitHub Trending](reports/2026-12-09/github-trending.md)
+- 2026-12-08：[arXiv](reports/2026-12-08/arxiv.md)｜[GitHub Trending](reports/2026-12-08/github-trending.md)
+- 2026-12-07：[arXiv](reports/2026-12-07/arxiv.md)｜[GitHub Trending](reports/2026-12-07/github-trending.md)
+- 2026-12-06：[arXiv](reports/2026-12-06/arxiv.md)｜[GitHub Trending](reports/2026-12-06/github-trending.md)
+- 2026-12-05：[arXiv](reports/2026-12-05/arxiv.md)｜[GitHub Trending](reports/2026-12-05/github-trending.md)
+- 2026-12-04：[arXiv](reports/2026-12-04/arxiv.md)｜[GitHub Trending](reports/2026-12-04/github-trending.md)
+- 2026-12-03：[arXiv](reports/2026-12-03/arxiv.md)｜[GitHub Trending](reports/2026-12-03/github-trending.md)
+- 2026-12-02：[arXiv](reports/2026-12-02/arxiv.md)｜[GitHub Trending](reports/2026-12-02/github-trending.md)
+- 2026-12-01：[arXiv](reports/2026-12-01/arxiv.md)｜[GitHub Trending](reports/2026-12-01/github-trending.md)
+- 2026-11-30：[arXiv](reports/2026-11-30/arxiv.md)｜[GitHub Trending](reports/2026-11-30/github-trending.md)
+- 2026-11-29：[arXiv](reports/2026-11-29/arxiv.md)｜[GitHub Trending](reports/2026-11-29/github-trending.md)
+- 2026-11-28：[arXiv](reports/2026-11-28/arxiv.md)｜[GitHub Trending](reports/2026-11-28/github-trending.md)
+- 2026-11-27：[arXiv](reports/2026-11-27/arxiv.md)｜[GitHub Trending](reports/2026-11-27/github-trending.md)
+- 2026-11-26：[arXiv](reports/2026-11-26/arxiv.md)｜[GitHub Trending](reports/2026-11-26/github-trending.md)
+- 2026-11-25：[arXiv](reports/2026-11-25/arxiv.md)｜[GitHub Trending](reports/2026-11-25/github-trending.md)
+- 2026-11-24：[arXiv](reports/2026-11-24/arxiv.md)｜[GitHub Trending](reports/2026-11-24/github-trending.md)
+- 2026-11-23：[arXiv](reports/2026-11-23/arxiv.md)｜[GitHub Trending](reports/2026-11-23/github-trending.md)
+- 2026-11-22：[arXiv](reports/2026-11-22/arxiv.md)｜[GitHub Trending](reports/2026-11-22/github-trending.md)
+- 2026-11-21：[arXiv](reports/2026-11-21/arxiv.md)｜[GitHub Trending](reports/2026-11-21/github-trending.md)
+- 2026-11-19：[arXiv](reports/2026-11-19/arxiv.md)｜[GitHub Trending](reports/2026-11-19/github-trending.md)
+- 2026-11-18：[arXiv](reports/2026-11-18/arxiv.md)｜[GitHub Trending](reports/2026-11-18/github-trending.md)
+- 2026-11-17：[arXiv](reports/2026-11-17/arxiv.md)｜[GitHub Trending](reports/2026-11-17/github-trending.md)
+- 2026-11-16：[arXiv](reports/2026-11-16/arxiv.md)｜[GitHub Trending](reports/2026-11-16/github-trending.md)
+- 2026-11-15：[arXiv](reports/2026-11-15/arxiv.md)｜[GitHub Trending](reports/2026-11-15/github-trending.md)
+- 2026-11-14：[arXiv](reports/2026-11-14/arxiv.md)｜[GitHub Trending](reports/2026-11-14/github-trending.md)
+- 2026-11-13：[arXiv](reports/2026-11-13/arxiv.md)｜[GitHub Trending](reports/2026-11-13/github-trending.md)
+- 2026-11-12：[arXiv](reports/2026-11-12/arxiv.md)｜[GitHub Trending](reports/2026-11-12/github-trending.md)
+- 2026-11-11：[arXiv](reports/2026-11-11/arxiv.md)｜[GitHub Trending](reports/2026-11-11/github-trending.md)
+- 2026-11-10：[arXiv](reports/2026-11-10/arxiv.md)｜[GitHub Trending](reports/2026-11-10/github-trending.md)
+- 2026-10-27：[arXiv](reports/2026-10-27/arxiv.md)｜[GitHub Trending](reports/2026-10-27/github-trending.md)
+- 2026-10-26：[arXiv](reports/2026-10-26/arxiv.md)｜[GitHub Trending](reports/2026-10-26/github-trending.md)
+- 2026-10-25：[arXiv](reports/2026-10-25/arxiv.md)｜[GitHub Trending](reports/2026-10-25/github-trending.md)
+- 2026-10-24：[arXiv](reports/2026-10-24/arxiv.md)｜[GitHub Trending](reports/2026-10-24/github-trending.md)
+- 2026-10-23：[arXiv](reports/2026-10-23/arxiv.md)｜[GitHub Trending](reports/2026-10-23/github-trending.md)
+- 2026-10-22：[arXiv](reports/2026-10-22/arxiv.md)｜[GitHub Trending](reports/2026-10-22/github-trending.md)
+- 2026-10-21：[arXiv](reports/2026-10-21/arxiv.md)｜[GitHub Trending](reports/2026-10-21/github-trending.md)
+- 2026-10-20：[arXiv](reports/2026-10-20/arxiv.md)｜[GitHub Trending](reports/2026-10-20/github-trending.md)
+- 2026-10-19：[arXiv](reports/2026-10-19/arxiv.md)｜[GitHub Trending](reports/2026-10-19/github-trending.md)
+- 2026-10-18：[arXiv](reports/2026-10-18/arxiv.md)｜[GitHub Trending](reports/2026-10-18/github-trending.md)
+- 2026-10-17：[arXiv](reports/2026-10-17/arxiv.md)｜[GitHub Trending](reports/2026-10-17/github-trending.md)
+- 2026-10-16：[arXiv](reports/2026-10-16/arxiv.md)｜[GitHub Trending](reports/2026-10-16/github-trending.md)
+- 2026-10-15：[arXiv](reports/2026-10-15/arxiv.md)｜[GitHub Trending](reports/2026-10-15/github-trending.md)
+- 2026-10-14：[arXiv](reports/2026-10-14/arxiv.md)｜[GitHub Trending](reports/2026-10-14/github-trending.md)
+- 2026-10-13：[arXiv](reports/2026-10-13/arxiv.md)｜[GitHub Trending](reports/2026-10-13/github-trending.md)
+- 2026-10-12：[arXiv](reports/2026-10-12/arxiv.md)｜[GitHub Trending](reports/2026-10-12/github-trending.md)
+- 2026-10-11：[arXiv](reports/2026-10-11/arxiv.md)｜[GitHub Trending](reports/2026-10-11/github-trending.md)
+- 2026-10-10：[arXiv](reports/2026-10-10/arxiv.md)｜[GitHub Trending](reports/2026-10-10/github-trending.md)
+- 2026-10-09：[arXiv](reports/2026-10-09/arxiv.md)｜[GitHub Trending](reports/2026-10-09/github-trending.md)
+- 2026-10-08：[arXiv](reports/2026-10-08/arxiv.md)｜[GitHub Trending](reports/2026-10-08/github-trending.md)
+- 2026-09-26：[arXiv](reports/2026-09-26/arxiv.md)｜[GitHub Trending](reports/2026-09-26/github-trending.md)
+- 2026-09-25：[arXiv](reports/2026-09-25/arxiv.md)｜[GitHub Trending](reports/2026-09-25/github-trending.md)
+- 2026-09-24：[arXiv](reports/2026-09-24/arxiv.md)｜[GitHub Trending](reports/2026-09-24/github-trending.md)
+- 2026-09-23：[arXiv](reports/2026-09-23/arxiv.md)｜[GitHub Trending](reports/2026-09-23/github-trending.md)
+- 2026-09-20：[arXiv](reports/2026-09-20/arxiv.md)｜[GitHub Trending](reports/2026-09-20/github-trending.md)
+- 2026-09-18：[arXiv](reports/2026-09-18/arxiv.md)｜[GitHub Trending](reports/2026-09-18/github-trending.md)
+- 2026-09-17：[arXiv](reports/2026-09-17/arxiv.md)｜[GitHub Trending](reports/2026-09-17/github-trending.md)
+- 2026-09-16：[arXiv](reports/2026-09-16/arxiv.md)｜[GitHub Trending](reports/2026-09-16/github-trending.md)
+- 2026-09-14：[arXiv](reports/2026-09-14/arxiv.md)｜[GitHub Trending](reports/2026-09-14/github-trending.md)
+- 2026-09-13：[arXiv](reports/2026-09-13/arxiv.md)｜[GitHub Trending](reports/2026-09-13/github-trending.md)
+- 2026-08-30：[arXiv](reports/2026-08-30/arxiv.md)｜[GitHub Trending](reports/2026-08-30/github-trending.md)
+- 2026-08-29：[arXiv](reports/2026-08-29/arxiv.md)｜[GitHub Trending](reports/2026-08-29/github-trending.md)
+- 2026-08-27：[arXiv](reports/2026-08-27/arxiv.md)｜[GitHub Trending](reports/2026-08-27/github-trending.md)
+- 2026-08-26：[arXiv](reports/2026-08-26/arxiv.md)｜[GitHub Trending](reports/2026-08-26/github-trending.md)
+- 2026-08-25：[arXiv](reports/2026-08-25/arxiv.md)｜[GitHub Trending](reports/2026-08-25/github-trending.md)
+- 2026-08-24：[arXiv](reports/2026-08-24/arxiv.md)｜[GitHub Trending](reports/2026-08-24/github-trending.md)
+- 2026-08-23：[arXiv](reports/2026-08-23/arxiv.md)｜[GitHub Trending](reports/2026-08-23/github-trending.md)
+- 2026-08-22：[arXiv](reports/2026-08-22/arxiv.md)｜[GitHub Trending](reports/2026-08-22/github-trending.md)
+- 2026-08-21：[arXiv](reports/2026-08-21/arxiv.md)｜[GitHub Trending](reports/2026-08-21/github-trending.md)
+- 2026-08-20：[arXiv](reports/2026-08-20/arxiv.md)｜[GitHub Trending](reports/2026-08-20/github-trending.md)
+- 2026-08-19：[arXiv](reports/2026-08-19/arxiv.md)｜[GitHub Trending](reports/2026-08-19/github-trending.md)
+- 2026-08-18：[arXiv](reports/2026-08-18/arxiv.md)｜[GitHub Trending](reports/2026-08-18/github-trending.md)
+- 2026-08-17：[arXiv](reports/2026-08-17/arxiv.md)｜[GitHub Trending](reports/2026-08-17/github-trending.md)
+- 2026-08-16：[arXiv](reports/2026-08-16/arxiv.md)｜[GitHub Trending](reports/2026-08-16/github-trending.md)
+- 2026-08-15：[arXiv](reports/2026-08-15/arxiv.md)｜[GitHub Trending](reports/2026-08-15/github-trending.md)
+- 2026-08-14：[arXiv](reports/2026-08-14/arxiv.md)｜[GitHub Trending](reports/2026-08-14/github-trending.md)
+- 2026-08-13：[arXiv](reports/2026-08-13/arxiv.md)｜[GitHub Trending](reports/2026-08-13/github-trending.md)
+- 2026-08-12：[arXiv](reports/2026-08-12/arxiv.md)｜[GitHub Trending](reports/2026-08-12/github-trending.md)
+- 2026-08-11：[arXiv](reports/2026-08-11/arxiv.md)｜[GitHub Trending](reports/2026-08-11/github-trending.md)
+- 2026-08-10：[arXiv](reports/2026-08-10/arxiv.md)｜[GitHub Trending](reports/2026-08-10/github-trending.md)
+- 2026-08-09：[arXiv](reports/2026-08-09/arxiv.md)｜[GitHub Trending](reports/2026-08-09/github-trending.md)
+- 2026-08-03：[arXiv](reports/2026-08-03/arxiv.md)｜[GitHub Trending](reports/2026-08-03/github-trending.md)
+- 2026-08-02：[arXiv](reports/2026-08-02/arxiv.md)｜[GitHub Trending](reports/2026-08-02/github-trending.md)
+- 2026-08-01：[arXiv](reports/2026-08-01/arxiv.md)｜[GitHub Trending](reports/2026-08-01/github-trending.md)
+- 2026-07-31：[arXiv](reports/2026-07-31/arxiv.md)｜[GitHub Trending](reports/2026-07-31/github-trending.md)
+- 2026-07-30：[arXiv](reports/2026-07-30/arxiv.md)｜[GitHub Trending](reports/2026-07-30/github-trending.md)
+- 2026-07-29：[arXiv](reports/2026-07-29/arxiv.md)｜[GitHub Trending](reports/2026-07-29/github-trending.md)
+- 2026-07-28：[arXiv](reports/2026-07-28/arxiv.md)｜[GitHub Trending](reports/2026-07-28/github-trending.md)
+
+## 内容标准
+
+论文注明来源、时间、方法、实验及局限；项目注明榜单口径、star 快照、用途，并区分事实与推断。跨期判断见分类总结。
