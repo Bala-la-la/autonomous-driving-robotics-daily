@@ -1,141 +1,151 @@
 # 自动驾驶、机器人与开源趋势日报
 
-## 最新一期｜2026-12-24
+## 最新一期｜2026-12-25
 
-- [arXiv 独立报告](reports/2026-12-24/arxiv.md)
-- [GitHub Trending 独立报告](reports/2026-12-24/github-trending.md)
+- [arXiv 独立报告](reports/2026-12-25/arxiv.md)
+- [GitHub Trending 独立报告](reports/2026-12-25/github-trending.md)
 - [分类趋势总结](CATEGORY_SUMMARY.md)
 
 以下直接展示本期两份报告正文。
 
-# arXiv 自动驾驶、机器人与具身智能晨报｜2026-12-24
+# arXiv 自动驾驶、机器人与具身智能晨报｜2026-12-25
 
 ## 日期与证据口径
 
-检索截至北京时间 2026-12-24 早间。以下均为 **2026-12-22 UTC 提交的 v1**，不是 12 月 24 日新投稿；依据 [arXiv cs.RO 原始 Atom 清单](https://export.arxiv.org/api/query?search_query=cat%3Acs.RO&sortBy=submittedDate&sortOrder=descending&max_results=60) 的作者摘要整理。实验数字均为作者报告，机构未核实的不猜测。
+截至北京时间 2026-12-25 早间，以下论文均为 **2026-12-23 UTC 提交的 v1**，并非 12 月 25 日投稿；依据 [arXiv cs.RO 原始 Atom 清单](https://export.arxiv.org/api/query?search_query=cat%3Acs.RO&sortBy=submittedDate&sortOrder=descending&max_results=60) 与作者摘要整理。实验数字为作者报告；机构未核实时不推测。
 
 ## 自动驾驶
 
-### [Frontier Models are Strong Closed-Loop Drivers](https://arxiv.org/abs/2612.37685)
+### [AutoSandbox: Driving Logs as Sandboxes for Efficient Reinforcement Learning of End-to-End Driving](https://arxiv.org/abs/2612.38555)
 
-- **作者／时间：** Liangyu Zhong、Joachim Sicking、Yi Wang、Fabian Hueger、Hanno Gottschalk；2026-12-22 UTC，v1。
-- **问题、创新与机制：** 通用视觉语言模型未经驾驶微调能否闭环驾驶？作者用自然语言接口把视觉与导航指令转成目标速度和几何路径，以独立驾驶 agent 而非专用驾驶架构评估；并以反事实轨迹分析纵向决策。
-- **实验与价值：** CARLA 的 Bench2Drive、Fail2Drive 上，作者称通用模型与专用 SimLingo 的闭环表现相当，对新场景和相机配置变化更稳健；碰撞规避优势主要来自纵向决策，但在障碍和路口容易久等。摘要无具体指标。显式驾驶指令和参与者感知推理有所改善。
-- **局限／跟进：** 仿真结论不能直接推及道路；需核对推理延迟、算力、干预率及保守等待与碰撞之间的权衡。
+- **作者／时间：** Zhidong Wang、Qihang Huang、Yangang Ren、Zirui Li、Zhan Chen、Han Yu、Chen Lv；2026-12-23 UTC，v1。
+- **问题与机制：** 模仿驾驶日志存在分布偏移和专家错误，而大规模闭环强化学习昂贵。方法把标注日志编译为含响应式交通、可验证奖励和可重置状态的任务，在特征空间渲染观测；DMR-PPO 从关键时刻之前重启，并只将特权标注交给 critic，作者还给出重启偏差界。
+- **实验与价值：** Bench2Drive 上，从预训练纯感知骨干开始、不使用模仿训练的策略在 24 GPU 小时内达到 75.9% 成功率和 90.4 驾驶分；TransFuser++ 经 RL 后训练由 84.2 提升至 89.8。案例显示策略可避免部分专家错误，展示日志从模仿样本变成闭环训练环境的潜力。
+- **局限／跟进：** 指标来自仿真与作者特定设置；需检查日志标注和环境构建成本、交通行为保真度及真实道路迁移。
 
-### [CooperTrace: Cooperative Multi-Modal End-to-End Motion Prediction via V2X Communication](https://arxiv.org/abs/2612.37560)
+### [CPS-Aware Robustness Evaluation of Camera Perception in Autonomous Driving](https://arxiv.org/abs/2612.39590)
 
-- **作者／时间：** Bo Wu、Dylan Wong、Jerry Li、Jiachen Li、Hang Qiu；2026-12-22 UTC，v1。
-- **问题、创新与机制：** 多车协作预测如何兼顾多模态、定位历史和通信限制？每个参与方融合激光雷达与相机，通过注意力聚合其他车的特征，并用跟踪器生成的协作历史训练预测器；统一评价协议将漏检对象计入。
-- **实验与价值：** 仿真及真实协作数据中，作者报告相对所比方法最高降低 67% 的 minADE@5s、提高 173% MOTA；每伙伴每帧特征从 18 MB 压至 13.5 KB 时 BEV 检测 mAP 下降 1.5 点，并测试传感器退化和延迟。价值在于将漏检与通信成本纳入联合评价。
-- **局限／跟进：** 最优数字依赖基线和设置；需核验真实网络丢包、标定误差、多车规模和闭环驾驶收益。
+- **作者／时间：** Cheng Chen、Xiangwei Zhou、Xugui Zhou；2026-12-23 UTC，v1。
+- **问题与机制：** 感知误差对规划控制的影响随方向、距离和环境变化，单一平均精度可能掩盖风险。论文按距离区间、带符号距离偏差、车道预测时域及天气与攻击交互残差，比较交通标志、前车距离和车道预测在不同攻击及四类防御下的表现。
+- **实验与价值：** 真实驾驶数据和天气可控仿真中，APGD 下近距离距离 MAE 为整体值 3.7 倍；雾与 APGD 或 CAP 联合造成的距离误差超过相加基线，预处理或恢复还可能引入系统偏差。价值是为下游控制测试定位残余误差，而非只报告防御平均增益。
+- **局限／跟进：** 该研究以所选任务与攻击为范围，摘要未证明闭环安全收益；需验证控制器、其他传感器及真实天气中的影响。
 
 ## 机器人／具身智能
 
-### [Keep-In-Touch (KIT): Preserving Task-Critical Contact in Humanoid Loco-Manipulation Using Generated Human Video](https://arxiv.org/abs/2612.37691)
+### [Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses](https://arxiv.org/abs/2612.39744)
 
-- **作者／时间：** Hojune Kim、Vishal Subbiah、Kota Kondo、Evonne Johnson、Timothy Chen、Mac Schwager；2026-12-22 UTC，v1。
-- **问题、创新与机制：** 生成视频经三维重建和动作重定向后容易丢失抓握接触。KIT 显式表示人体与物体、地面的接触时间和位置，以同一接触信息约束人体重建、灵巧手重定向及可微机器人／多物体世界模型中的策略学习。
-- **实验与价值：** 三项多物体任务各用一段生成视频，成功率 83.8%–92.5%，并在 Unitree G1 展示；行李箱任务两种参考均达到 98.1% 送达率，但复现示范抓握分别为 92.5% 与 17.2%。消融去掉接触监督后均下降。接触保真可揭露单纯任务成功率掩盖的问题。
-- **局限／跟进：** 真机展示不等同于大规模真机成功率；应核验视频生成失败率、接触估计误差、硬件安全与跨物体泛化。
+- **作者／时间：** Lennart Röstel、Johannes Pitz、Leon Sievers、Berthold Bäuml；2026-12-23 UTC，v1。
+- **问题与机制：** 未知初始物体姿态时，仅靠关节位置和力矩完成手内重定向。系统联合训练学习型粒子滤波状态估计器和以完整粒子信念为条件的强化学习策略；离策略 actor-critic 利用特权信息，flow-matching 粒子滤波器使用单步目标。策略从任务奖励中学会主动寻找可消歧接触。
+- **实验与价值：** 作者报告仿真成功率 92%，零样本迁移到力矩控制人形手机器人后在挑战物体上达到 76%–95%。它把估计不确定性直接交给动作策略，使主动触摸成为任务行为。
+- **局限／跟进：** 需查明物体数量、试验次数、掉落处理与硬件标定；零样本迁移不代表任意形状都可泛化。
 
-### [PER: Learning Active Perception for Bimanual Manipulation via Role and Viewpoint Prediction](https://arxiv.org/abs/2612.37531)
+### [TacSpace: Kinematic Hand-Cloud Querying with Spatial Tactile-Geometric Fusion for Contact-Rich Dexterous Manipulation](https://arxiv.org/abs/2612.39639)
 
-- **作者／时间：** Wenjiang Xu、Yanan Hao、Pengfei Yi、Yingjie Ma、Wanting Li；2026-12-22 UTC，v1。
-- **问题、创新与机制：** 双臂操作中远处头部相机分辨率不足，腕部相机又可能遮挡。PER 的感知专家预测每只手的操作／观察角色及相对操作夹爪的五维视点；动作专家以这些逐步预测为条件联合生成双臂轨迹，必要时允许双臂共同操作。
-- **实验与价值：** 作者报告仿真及真实实验的平均成功率均为所比较方法最高，角色和视点消融支持设计；摘要未提供可核对的具体数值。其价值是把观察动作纳入操作策略而非固定相机位置。
-- **局限／跟进：** 观察臂占用可能妨碍协作；需检查任务分布、腕部碰撞、视点延迟和更复杂遮挡。
+- **作者／时间：** Xingting Li、Yifan Han、Yue Yuan、Wei Hou、Han Liu、Congsheng Xu、Chuqiao Lyu、Shoujie Li、Wenbo Ding；2026-12-23 UTC，v1。
+- **问题与机制：** 单视角遮挡与全局融合难以对应指尖力和局部物体表面。TacSpace 通过正运动学把手表面采样到基座坐标系中的 RGB-D 场景云及三轴触觉云，以手部锚点查询局部视觉触觉特征，再经门控残差注入 flow-matching 动作生成，并结合语言与机器人状态。
+- **实验与价值：** 六项真实接触任务中，多任务策略平均成功率 77.8%，比最强基线高 13.4 个百分点；作者还报告零样本和少样本分布外变化及消融结果。空间对齐使接触信号能服务于具体手指附近的几何决策。
+- **局限／跟进：** 需核验触觉硬件依赖、跨手型和传感器标定误差，平均成功率不能替代逐任务失败分析。
 
-### [ForceSteer: Force-Guided Noise and Compliance Steering for Real-World VLA Reinforcement Learning](https://arxiv.org/abs/2612.37085)
+### [OpenXNav: A Generalist Physical Agent for Any Open-World Navigation](https://arxiv.org/abs/2612.39195)
 
-- **作者／时间：** Yuxuan Xiao、Changtong Chen、Yao Li 等；2026-12-22 UTC，v1。
-- **问题、创新与机制：** 视觉引导的动作噪声探索难以感知细微接触，低频动作块也难实时响应力变化。ForceSteer 把近期力／力矩与视觉、本体状态共同用于动作噪声初始化，将高维噪声自回归分块，并用高频力反馈调整柔顺控制；奖励惩罚过大或波动的力及突变动作。
-- **实验与价值：** 多项真实接触操作中作者报告成功率优于对照且装配峰值作用力更低；摘要未给量化数值。其创新是同时作用于探索、奖励与执行时的接触反馈。
-- **局限／跟进：** 需核查传感器校准、采样成本、力阈值和跨硬件迁移，低峰值也不自动保证安全。
+- **作者／时间：** Han Zheng、Zhe Chen、Yijian Li、Guli Zhang、Kaixuan Wang、Xiaozhi Chen、Shaojie Shen、Ming Yang、Tong Qin；2026-12-23 UTC，v1。
+- **问题与机制：** 开放环境导航任务难以预先枚举。系统以全景图像与位姿历史为上下文，让基础模型选择需要的信息，查询数字地图并通过像素目标引导运动，无需预设任务类别或显式子任务分解。
+- **实验与价值：** 16 次实地试验共 5.270 公里，包括日图夜行、自读场地图、楼梯与电梯、公交及 1.723 公里室内外送餐。展示语义泛化与数字工具、物理控制接口的组合。
+- **局限／跟进：** 作者对通用性的表述超出有限场地证据；摘要未给逐项成功率、干预次数和人群安全数据，需查成本、延迟和失败恢复。
 
-## 交叉方向：感知与长期地图
+## 交叉方向：多智能体与空间感知
 
-### [MORSE: Moving-Object Segmentation and Metric Localization via Radar-Visual Bundle Adjustment](https://arxiv.org/abs/2612.37628)
+### [Symmetry Need Not Be Broken: Cyclic Precedence in Decentralized Multi-Agent Planning](https://arxiv.org/abs/2612.38773)
 
-- **作者／时间：** Astik Srivastava、Avinash Sharma、Madhava Krishna；2026-12-22 UTC，v1。
-- **问题、创新与机制：** 光照退化、雨雾及运动物体会干扰定位和建图。实时流水线联合雷达、双目及可选 IMU；用雷达多普勒独立估计自车度量速度，依次估计自车和物体速度，并利用速度约束在线修正双目尺度标定误差。
-- **实验与价值：** 四个涵盖公路、城市、山区及昼夜雨天的数据集上，作者报告高速定位误差较双目 ORB-SLAM3 降低 3.7 倍，夜间较双目惯性 ORB-SLAM3 降低 17 倍；高速 120–200 米处 84% 的运动物体速度估计正确。展示了雷达速度对尺度和动态场景的双重价值。
-- **局限／跟进：** 数字对应不同数据集和基线，不可相互直接比较；需核查雷达稀疏、多径、同步误差及端到端延迟。
+- **作者／时间：** Zhihao Lin、Anh-Tu Nguyen、Hui Zhang、Yoshinobu Kawahara；2026-12-23 UTC，v1。
+- **问题与机制：** 无信号路口的对称冲突通常靠车级优先级打破对称。作者改为对每个冲突点确定先后，允许形成循环优先关系；同层级的分布式 level-k 规划器以安全锚定的 level-0 预测该循环。
+- **实验与价值：** 作者报告八车对称起点无碰撞、通信或平局打破通过；强制全局顺序造成 45%–91% 更多延迟。在七个真实路口的连续交通及 CARLA 闭环中，所有运行无碰撞或锁死且通行量高于 SUMO 路口规则。该结果提示局部冲突点顺序与全局车辆排序并不等价。
+- **局限／跟进：** 结果依赖所设模型和实验场景；需检查感知误差、非合作驾驶者、通信缺失以外的不确定性及真实道路验证。
 
-### [Certified Evidence Reuse for 3D Scene Memory Under SLAM Pose Revisions](https://arxiv.org/abs/2612.36775)
+### [ReDO: Radar Ego-Velocity Estimation by Learning and Refining Doppler Evidence](https://arxiv.org/abs/2612.39250)
 
-- **作者／时间：** Mohamed Gallai、Azaz-Ur-Rehman Nasir、Anwar Elhadad；2026-12-22 UTC，v1。
-- **问题、创新与机制：** 位姿修订后，裁剪过的 log-odds 累积不可直接逆运算，全量重放又很贵。方法在固定表面几何下，用八角投影边界与按需多半径深度摘要认证区域—关键帧贡献是否不变，仅重算其余部分后重放裁剪历史；认证依赖评分器的保守数值包络，条件不满足就重算。
-- **实验与价值：** 50,000 次对抗试验中跳过的 42,823 项贡献与全重放完全一致；TUM RGB-D 和适配 ETH3D 实验未见贡献差异。十种稠密 TUM 配置合计维护时间较优化全重放少 42.17%。这为地图修订提供有条件的精确复用。
-- **局限／跟进：** 证明条件包含固定几何和实现相关的保守边界；不是对任意动态地图的无条件保证。应测试几何更新、长时间位姿变化与实际部署成本。
+- **作者／时间：** Tingwei Chen、Yingqi Wang、Min Xu；2026-12-23 UTC，v1。
+- **问题与机制：** 单芯片毫米波雷达自速度估计受角度分辨率和多普勒混叠制约，端到端网络跨硬件泛化也困难。ReDO 保留精确几何，只学习频谱各单元的可信证据；无参数脊线投票层产生包含混叠的速度后验，再反投影细化航向并分离泄漏。
+- **实验与价值：** Radarize、IQ-1M 和 ColoRadar 上，作者报告相对最优已发表学习基线，中位误差降低 19%–50%，参数少 340–410 倍；八组冻结权重跨数据集迁移中七组取得学习方法最低中位误差。适用于移动机器人与车辆里程计输入的轻量跨设备研究。
+- **局限／跟进：** 跨雷达仍需目标设备标定几何；需检查动态物体密集、极端速度和完整里程计漂移。
 
-## 趋势总结
+## 趋势观察
 
-- 驾驶评价正在把行为与协作细节纳入闭环：通用模型的久等和 V2X 的漏检、压缩损失都不能由单一精度概括。
-- 操作策略把接触、主动视点和力反馈变成显式接口，展示任务成功之外可追踪的物理过程。
-- 感知和长期地图均重视证据可靠性：雷达补足视觉退化，带条件的贡献认证则减少位姿修订后的重复计算。
+驾驶研究把日志转化为可重置闭环环境，同时把感知残差按控制相关条件拆解；机器人操作则将不确定性和局部接触几何显式接入策略。导航从持久物理接口扩展到开放场景工具使用，移动自治的共通挑战仍是真机可靠性、条件变化和失败恢复。
 
 ---
 
-# GitHub Trending 开源趋势晨报｜2026-12-24
+# GitHub Trending 开源趋势晨报｜2026-12-25
 
-## 日期与口径
+## 数据口径
 
-以下数字来自 [Trendoday 对 GitHub Trending 日榜的第三方快照](https://trendoday.com/github/trending/daily)，更新时间 **2026-12-23 17:43 UTC**（北京时间 12 月 24 日 01:43）。星数为该快照总量，并非此刻实时值；增量是页面标注的 today，部分经四舍五入，不与不同时间的总星数相减。用途依据页面项目描述，走红原因均为推测；榜单无法证明真实用户增长或排除所有异常行为。
+截至北京时间 2026-12-25 早间，以下总星数和日增均为第三方 [Hotfork 2026-12-24 日榜快照](https://hotfork.space/) 所显示的近似总数和日榜增量，并非 GitHub 实时 API 或严格滚动 24 小时计数。项目用途依据榜单描述；走红原因均为推测，star 增长本身不能证明质量或排除异常。
 
 ### [NVIDIA/NOCA](https://github.com/NVIDIA/NOCA)
 
-- **快照：** 10,704 stars，今日约 +3,000；Python，computer-use agent。
-- **用途：** 为隔离目标机器上的桌面、浏览器和终端工作流提供 agent 与 CLI。
-- **走红推测／适合：** 隔离执行与通用操作结合可能契合 agent 实验需求；适合研究计算机操作和执行环境的团队。
+- **快照：** Python；约 11k stars，日榜 +2,957；计算机使用 Agent。
+- **用途：** 面向隔离目标机器的桌面、浏览器和终端工作流 Agent 与 CLI。
+- **走红原因（推测）：** 可执行的计算机操作和隔离环境契合 Agent 落地需求。
+- **适合：** 研究桌面自动化和受控执行环境的开发者。
 
 ### [google/GNM](https://github.com/google/GNM)
 
-- **快照：** 8,856 stars，今日约 +1,100；Python，人体建模与感知。
-- **用途：** 参数化人体模型和感知技术的开放生态，首项为 GNM Head。
-- **走红推测／适合：** 可组合的人体表示可能吸引视觉与动画社区；适合人体感知、数字人和具身交互研究者。
-
-### [deepseek-ai/3FS](https://github.com/deepseek-ai/3FS)
-
-- **快照：** 12,464 stars，今日 +494；C++，分布式存储。
-- **用途：** 面向 AI 训练及推理负载的高性能分布式文件系统。
-- **走红推测／适合：** 大规模模型的数据吞吐需求可能推动关注；适合训练平台和基础设施工程师。
-
-### [google/skills](https://github.com/google/skills)
-
-- **快照：** 27,070 stars，今日 +430；Python，agent skills。
-- **用途：** 提供面向 Google 产品与技术的 Agent Skills。
-- **走红推测／适合：** 可复用任务能力的封装与现有产品结合可能降低集成成本；适合构建支持 skills 的开发助手的团队。
+- **快照：** Python；约 9.0k stars，日榜 +2,312；人体建模与感知。
+- **用途：** 参数化人体模型和感知工具生态，首先提供 GNM Head。
+- **走红原因（推测）：** 人体建模组件可用于视觉、动画与空间交互研究。
+- **适合：** 视觉感知、数字人及三维研究人员。
 
 ### [NVIDIA/garak](https://github.com/NVIDIA/garak)
 
-- **快照：** 12,842 stars，今日 +508；Python，模型安全测试。
-- **用途：** 扫描大语言模型的潜在漏洞。
-- **走红推测／适合：** 模型上线前的系统性测试需求可能增加关注；适合模型评估与安全工程团队。
-
-### [alibaba/open-code-review](https://github.com/alibaba/open-code-review)
-
-- **快照：** 60,285 stars，今日 +419；Go，代码审查。
-- **用途：** 结合确定性流水线和 LLM agent 的多语言代码审查，并支持行级评论。
-- **走红推测／适合：** 规则与模型混合可能更容易接入现有审查流程；适合维护多语言仓库的工程团队。
+- **快照：** Python；约 13k stars，日榜 +1,025；模型安全。
+- **用途：** 大语言模型漏洞扫描工具。
+- **走红原因（推测）：** 团队将模型评估扩展至安全行为时需要可重复测试工具。
+- **适合：** 模型评测、安全工程与 AI 平台团队。
 
 ### [fastrepl/anarlog](https://github.com/fastrepl/anarlog)
 
-- **快照：** 13,693 stars，今日 +648；Rust，本地优先生产力。
-- **用途：** 本地优先 AI 会议笔记，页面列出本地 SQLite、用户自带密钥和无需会议机器人。
-- **走红推测／适合：** 隐私与避免会议机器人可能符合团队工作流；适合希望控制会议记录存储的使用者。
+- **快照：** Rust；约 14k stars，日榜 +802；本地优先生产力。
+- **用途：** 本地优先会议 AI 记事工具，榜单描述包括本地 SQLite 和自带模型密钥。
+- **走红原因（推测）：** 用户重视会议数据控制和轻量工作流。
+- **适合：** 需要自主管理会议资料的个人和团队。
+
+### [deepseek-ai/3FS](https://github.com/deepseek-ai/3FS)
+
+- **快照：** C++；约 13k stars，日榜 +568；分布式基础设施。
+- **用途：** 面向 AI 训练与推理负载的高性能分布式文件系统。
+- **走红原因（推测）：** 模型训练数据吞吐和共享存储成本受到持续关注。
+- **适合：** 训练集群、存储系统和基础设施工程师。
 
 ### [earendil-works/pi](https://github.com/earendil-works/pi)
 
-- **快照：** 128,882 stars，今日 +534；TypeScript，agent 开发工具。
-- **用途：** 提供统一模型 API、agent 循环、终端界面和编码 agent CLI。
-- **走红推测／适合：** 多模型接口与终端工作流可组合可能促进采用；适合搭建自定义编码 agent 的开发者。
+- **快照：** TypeScript；约 129k stars，日榜 +526；Agent 开发工具。
+- **用途：** 提供统一 LLM API、Agent 循环、终端界面及编码 Agent CLI 的工具包。
+- **走红原因（推测）：** 可组合的 Agent 运行组件有助于开发者定制工作流。
+- **适合：** 构建或扩展编码 Agent 的工程师。
 
-## 技术趋势与社区偏好
+### [alibaba/open-code-review](https://github.com/alibaba/open-code-review)
 
-榜单同时出现隔离执行、可安装技能、模型安全与代码审查，反映社区关注 agent 从能力封装到运行和评估的工具链；AI 基础设施、人体感知与本地优先笔记则说明高增长并不局限于编码助手。因榜单仅是单时点样本，这些判断是观察与推断，不能代表全部开源社区。
+- **快照：** Go；约 60k stars，日榜 +414；代码审查。
+- **用途：** 将确定性规则流水线与 LLM Agent 结合，提供行级评论及多语言规则。
+- **走红原因（推测）：** 团队希望把自动审查嵌入既有代码流程并保持规则可控。
+- **适合：** 维护大型代码库和审查流水线的团队。
+
+### [n8n-io/n8n](https://github.com/n8n-io/n8n)
+
+- **快照：** TypeScript；约 215k stars，日榜 +139；工作流自动化。
+- **用途：** 支持自托管或云端、可视化编排、自定义代码与 AI 能力的工作流平台；项目采用 fair-code，使用时应核对其许可。
+- **走红原因（推测）：** 现成集成与可视化编排降低自动化接入成本。
+- **适合：** 自动化工程师、运营团队和内部工具构建者。
+
+## 社区趋势
+
+榜单同时包含执行型 Agent、模型安全、可组合开发工具和训练存储，反映社区对实际交付路径的关注；本地会议记录与工作流编排体现数据控制和可接入性需求。榜单是发现样本，不能据此判断整个社区的使用规模或安全性。
+
+---
 
 ## 历史归档
+
+- 2026-12-25：[arXiv](reports/2026-12-25/arxiv.md)｜[GitHub Trending](reports/2026-12-25/github-trending.md)
 
 - 2026-12-24：[arXiv](reports/2026-12-24/arxiv.md)｜[GitHub Trending](reports/2026-12-24/github-trending.md)
 
