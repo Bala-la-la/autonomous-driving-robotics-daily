@@ -1,149 +1,128 @@
 # 自动驾驶、机器人与开源趋势日报
 
-## 最新一期｜2026-12-25
+## 最新一期｜2026-12-26
 
-- [arXiv 独立报告](reports/2026-12-25/arxiv.md)
-- [GitHub Trending 独立报告](reports/2026-12-25/github-trending.md)
+- [arXiv 独立报告](reports/2026-12-26/arxiv.md)
+- [GitHub Trending 独立报告](reports/2026-12-26/github-trending.md)
 - [分类趋势总结](CATEGORY_SUMMARY.md)
 
 以下直接展示本期两份报告正文。
 
-# arXiv 自动驾驶、机器人与具身智能晨报｜2026-12-25
+# arXiv 自动驾驶、机器人与具身智能晨报｜2026-12-26
 
 ## 日期与证据口径
 
-截至北京时间 2026-12-25 早间，以下论文均为 **2026-12-23 UTC 提交的 v1**，并非 12 月 25 日投稿；依据 [arXiv cs.RO 原始 Atom 清单](https://export.arxiv.org/api/query?search_query=cat%3Acs.RO&sortBy=submittedDate&sortOrder=descending&max_results=60) 与作者摘要整理。实验数字为作者报告；机构未核实时不推测。
+截至北京时间 12 月 26 日早间，本期回溯 **2026-12-23—24 UTC 提交的 v1**，并非当天投稿；实验数字均为作者报告，预印本结论有待独立复现。
 
 ## 自动驾驶
 
-### [AutoSandbox: Driving Logs as Sandboxes for Efficient Reinforcement Learning of End-to-End Driving](https://arxiv.org/abs/2612.38555)
+### [Mobility General Intelligence: A Conceptual Exploration](https://arxiv.org/abs/2612.40144)
 
-- **作者／时间：** Zhidong Wang、Qihang Huang、Yangang Ren、Zirui Li、Zhan Chen、Han Yu、Chen Lv；2026-12-23 UTC，v1。
-- **问题与机制：** 模仿驾驶日志存在分布偏移和专家错误，而大规模闭环强化学习昂贵。方法把标注日志编译为含响应式交通、可验证奖励和可重置状态的任务，在特征空间渲染观测；DMR-PPO 从关键时刻之前重启，并只将特权标注交给 critic，作者还给出重启偏差界。
-- **实验与价值：** Bench2Drive 上，从预训练纯感知骨干开始、不使用模仿训练的策略在 24 GPU 小时内达到 75.9% 成功率和 90.4 驾驶分；TransFuser++ 经 RL 后训练由 84.2 提升至 89.8。案例显示策略可避免部分专家错误，展示日志从模仿样本变成闭环训练环境的潜力。
-- **局限／跟进：** 指标来自仿真与作者特定设置；需检查日志标注和环境构建成本、交通行为保真度及真实道路迁移。
+- **作者／时间：** Xingyi He、Zhijie Qiao、Xujie Song、Zhong Cao、Henry X. Liu；密歇根大学；2026-12-24 UTC，v1。
+- **问题与机制：** 不同车辆和无人机通常分别训练，空间、动力学与交互知识难以跨平台复用。论文提出“移动通用智能”概念，通过特定认知能力测试检查驾驶模型，再观察通用 AI agent 学习新移动技能的效率，以考察是否存在跨任务能力。
+- **实验与价值：** 作者报告一些基准表现领先的驾驶模型在简单认知情形下仍失败；通用 agent 的探索提供了跨具身迁移的初步参照。价值是把泛化能力拆成可单独考察的问题。
+- **局限／跟进：** 概念研究和初步观察不能证明已经获得通用智能；需扩大模型、环境及真实车辆实验并量化置信区间。
 
-### [CPS-Aware Robustness Evaluation of Camera Perception in Autonomous Driving](https://arxiv.org/abs/2612.39590)
+### [GoForward: Geometry- and Observation-Grounded Feed-Forward 4D Gaussian Reconstruction for Autonomous Driving](https://arxiv.org/abs/2612.38685)
 
-- **作者／时间：** Cheng Chen、Xiangwei Zhou、Xugui Zhou；2026-12-23 UTC，v1。
-- **问题与机制：** 感知误差对规划控制的影响随方向、距离和环境变化，单一平均精度可能掩盖风险。论文按距离区间、带符号距离偏差、车道预测时域及天气与攻击交互残差，比较交通标志、前车距离和车道预测在不同攻击及四类防御下的表现。
-- **实验与价值：** 真实驾驶数据和天气可控仿真中，APGD 下近距离距离 MAE 为整体值 3.7 倍；雾与 APGD 或 CAP 联合造成的距离误差超过相加基线，预处理或恢复还可能引入系统偏差。价值是为下游控制测试定位残余误差，而非只报告防御平均增益。
-- **局限／跟进：** 该研究以所选任务与攻击为范围，摘要未证明闭环安全收益；需验证控制器、其他传感器及真实天气中的影响。
+- **作者／时间：** Rui Yang、Peng Sun、Pei Liu、Lang Zhang、Mingyue Feng、Yaonong Wang、Jun Ma；2026-12-23 UTC，v1。
+- **问题与机制：** 前馈 4D 高斯重建易产生表面不连贯与高频模糊。GeoHead 用三维基础模型深度先验约束高斯朝向、尺度和透明度；ObsRec 在可靠对应处复用源图像，并用门控残差保留不可靠区域的基础渲染。
+- **实验与价值：** nuScenes 新视角合成 PSNR 为 25.705 dB，作者报告比最强前馈基线高 1.72 dB；零样本 Waymo 为 24.660 dB。几何过滤使源观测复用更可控，可用于驾驶场景重建研究。
+- **局限／跟进：** 所用运动模型依赖 3D 框和恒速假设，难覆盖行人非刚体运动与复杂加速；渲染指标不能直接证明驾驶安全。
 
 ## 机器人／具身智能
 
-### [Belief in Hand: Purely Tactile Object Reorientation from Unknown Initial Poses](https://arxiv.org/abs/2612.39744)
+### [PrintTac: Reproducible Tactile Fingertips for Scalable Robot Learning](https://arxiv.org/abs/2612.39576)
 
-- **作者／时间：** Lennart Röstel、Johannes Pitz、Leon Sievers、Berthold Bäuml；2026-12-23 UTC，v1。
-- **问题与机制：** 未知初始物体姿态时，仅靠关节位置和力矩完成手内重定向。系统联合训练学习型粒子滤波状态估计器和以完整粒子信念为条件的强化学习策略；离策略 actor-critic 利用特权信息，flow-matching 粒子滤波器使用单步目标。策略从任务奖励中学会主动寻找可消歧接触。
-- **实验与价值：** 作者报告仿真成功率 92%，零样本迁移到力矩控制人形手机器人后在挑战物体上达到 76%–95%。它把估计不确定性直接交给动作策略，使主动触摸成为任务行为。
-- **局限／跟进：** 需查明物体数量、试验次数、掉落处理与硬件标定；零样本迁移不代表任意形状都可泛化。
+- **作者／时间：** Haoran Qin、Yunzhi Wu、Minghui Lin、Shu Wang、Anpei Chen；2026-12-23 UTC，v1。
+- **问题与机制：** 触觉硬件成本和不同传感器的域差阻碍数据复用。该指尖以 3D 打印柔性结构和磁传感器替代手工浇铸结构，配合手持 UMI 采集示范，将磁信号送入扩散策略。
+- **实验与价值：** 作者称材料成本低于 35 美元；跨传感器零样本法向力 MAE 为 0.705 N。每任务 10 次的实验中，插头插入从纯视觉 40% 提升至视觉加触觉 90%，擦白板从 30% 至 90%。较一致的低价硬件有利于规模化采集。
+- **局限／跟进：** 样本量小；长期疲劳、磁干扰和不同打印工艺的迁移仍需评估。
 
-### [TacSpace: Kinematic Hand-Cloud Querying with Spatial Tactile-Geometric Fusion for Contact-Rich Dexterous Manipulation](https://arxiv.org/abs/2612.39639)
+### [MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula](https://arxiv.org/abs/2612.39768)
 
-- **作者／时间：** Xingting Li、Yifan Han、Yue Yuan、Wei Hou、Han Liu、Congsheng Xu、Chuqiao Lyu、Shoujie Li、Wenbo Ding；2026-12-23 UTC，v1。
-- **问题与机制：** 单视角遮挡与全局融合难以对应指尖力和局部物体表面。TacSpace 通过正运动学把手表面采样到基座坐标系中的 RGB-D 场景云及三轴触觉云，以手部锚点查询局部视觉触觉特征，再经门控残差注入 flow-matching 动作生成，并结合语言与机器人状态。
-- **实验与价值：** 六项真实接触任务中，多任务策略平均成功率 77.8%，比最强基线高 13.4 个百分点；作者还报告零样本和少样本分布外变化及消融结果。空间对齐使接触信号能服务于具体手指附近的几何决策。
-- **局限／跟进：** 需核验触觉硬件依赖、跨手型和传感器标定误差，平均成功率不能替代逐任务失败分析。
+- **作者／时间：** Yen-Jen Wang、Shuying Deng、Haozhe Jiang、S. Shankar Sastry、Haozhi Qi、Pieter Abbeel；2026-12-23 UTC，v1。
+- **问题与机制：** 全动作库中少量失败片段随随机种子变化，反复物理仿真筛选昂贵。世界模型快速筛库并用 Thompson 采样聚焦反复失败，碰撞几何屏障避免想象轨迹进入模型不可靠的近接触区域。
+- **实验与价值：** 十次单 RTX 5090、各 15 分钟训练中，作者报告 BONES-SEED 的 129,514 片段仿真零失败，若干动作零样本迁移至 Unitree G1。报告的 78.4 倍 GPU 小时差异跨不同硬件，不能解释为同设备加速比。
+- **局限／跟进：** 全覆盖仅针对指定动作库和仿真协议；实机只验证部分动作，跟踪精度、硬件成本与安全边界需继续比较。
 
-### [OpenXNav: A Generalist Physical Agent for Any Open-World Navigation](https://arxiv.org/abs/2612.39195)
+### [VoxWAM: 4D Semantic Occupancy Fields for World-Action Manipulation from Multi-View RGB](https://arxiv.org/abs/2612.40194)
 
-- **作者／时间：** Han Zheng、Zhe Chen、Yijian Li、Guli Zhang、Kaixuan Wang、Xiaozhi Chen、Shaojie Shen、Ming Yang、Tong Qin；2026-12-23 UTC，v1。
-- **问题与机制：** 开放环境导航任务难以预先枚举。系统以全景图像与位姿历史为上下文，让基础模型选择需要的信息，查询数字地图并通过像素目标引导运动，无需预设任务类别或显式子任务分解。
-- **实验与价值：** 16 次实地试验共 5.270 公里，包括日图夜行、自读场地图、楼梯与电梯、公交及 1.723 公里室内外送餐。展示语义泛化与数字工具、物理控制接口的组合。
-- **局限／跟进：** 作者对通用性的表述超出有限场地证据；摘要未给逐项成功率、干预次数和人群安全数据，需查成本、延迟和失败恢复。
+- **作者／时间：** Tianyi Yan、Zijun Wang、Dubing Chen 等；2026-12-24 UTC，v1。
+- **问题与机制：** 视频预测容易消耗容量拟合外观，点轨迹又难监督被移开的空闲空间。方法从多视角 RGB 构建 2 cm 三维语义占据场，同时监督固定位置状态变化与物体位移；动作条件 4D 模型以机器人扫掠体积作为条件，策略读取占据和感知特征。
+- **实验与价值：** 作者使用 RoboTwin、LIBERO 和覆盖五种机器人形态的数据，策略为 0.8B 参数。该表示让空闲区域与遮挡后暴露的结构进入状态，适合研究接触和跨形态预测。
+- **局限／跟进：** 数据和任务设置主要为仿真；应核对真实传感器标定、动态接触预测和实机迁移，不能把模型规模等同于任务成功率。
 
-## 交叉方向：多智能体与空间感知
+## 交叉方向：导航与多机器人
 
-### [Symmetry Need Not Be Broken: Cyclic Precedence in Decentralized Multi-Agent Planning](https://arxiv.org/abs/2612.38773)
+### [SPM-Nav: Persistent Space--Portal Memory for Zero-Shot Object Navigation](https://arxiv.org/abs/2612.39390)
 
-- **作者／时间：** Zhihao Lin、Anh-Tu Nguyen、Hui Zhang、Yoshinobu Kawahara；2026-12-23 UTC，v1。
-- **问题与机制：** 无信号路口的对称冲突通常靠车级优先级打破对称。作者改为对每个冲突点确定先后，允许形成循环优先关系；同层级的分布式 level-k 规划器以安全锚定的 level-0 预测该循环。
-- **实验与价值：** 作者报告八车对称起点无碰撞、通信或平局打破通过；强制全局顺序造成 45%–91% 更多延迟。在七个真实路口的连续交通及 CARLA 闭环中，所有运行无碰撞或锁死且通行量高于 SUMO 路口规则。该结果提示局部冲突点顺序与全局车辆排序并不等价。
-- **局限／跟进：** 结果依赖所设模型和实验场景；需检查感知误差、非合作驾驶者、通信缺失以外的不确定性及真实道路验证。
+- **作者／时间：** Yi Liu、Hongda Zhang、Zhongxue Gan、Chun Ouyang；2026-12-23 UTC，v1。
+- **问题与机制：** 长时搜索中不同视角的正负证据和进度容易碎片化。Space 保存房间级语义、目标证据和搜索历史，Portal 保存经穿行确认的区域连接；自适应搜索按区域状态分配检查预算，由预训练 PointNav 执行目标。
+- **实验与价值：** Habitat 中 HM3D-v1、HM3D-v2、MP3D 成功率分别为 70.6%、83.8%、55.7%；显式记住已搜索区域有助于减少重复探索。
+- **局限／跟进：** HM3D-v2 路径效率 SPL 为 37.6%，低于部分对照；需验证真实环境中区域分割和门户识别错误。
 
-### [ReDO: Radar Ego-Velocity Estimation by Learning and Refining Doppler Evidence](https://arxiv.org/abs/2612.39250)
+### [NeuROAM: A Dataset for Large-Scale, Heterogeneous, Multi-Robot SLAM with Real Communication Measurements](https://arxiv.org/abs/2612.40204)
 
-- **作者／时间：** Tingwei Chen、Yingqi Wang、Min Xu；2026-12-23 UTC，v1。
-- **问题与机制：** 单芯片毫米波雷达自速度估计受角度分辨率和多普勒混叠制约，端到端网络跨硬件泛化也困难。ReDO 保留精确几何，只学习频谱各单元的可信证据；无参数脊线投票层产生包含混叠的速度后验，再反投影细化航向并分离泄漏。
-- **实验与价值：** Radarize、IQ-1M 和 ColoRadar 上，作者报告相对最优已发表学习基线，中位误差降低 19%–50%，参数少 340–410 倍；八组冻结权重跨数据集迁移中七组取得学习方法最低中位误差。适用于移动机器人与车辆里程计输入的轻量跨设备研究。
-- **局限／跟进：** 跨雷达仍需目标设备标定几何；需检查动态物体密集、极端速度和完整里程计漂移。
+- **作者／时间：** Aniket Gupta、Zihao Dong、Ajinkya Bhandare 等；Northeastern University；2026-12-24 UTC，v1。
+- **问题与机制：** 协同 SLAM 同时受跨楼层相似外观、异构视角和间歇通信影响。数据集同步记录五台机器人相机、激光、惯导及实测链路，以共同坐标真值和人工核验重访分离局部定位、关联及通信问题。
+- **实验与价值：** 数据含 67 序列、3.95 小时、12.7 km 和 28 次电梯；八个单机系统均不能可靠跟踪全部完整跨层路线，两个协同系统即使理想通信也因跨楼层错误闭环造成地图变形。实测链路回放进一步减少机器人间重访检测。
+- **局限／跟进：** 数据来自单一校园和有限机器人、链路条件；应测试其他建筑、天气及主动通信策略。
 
-## 趋势观察
+## 趋势
 
-驾驶研究把日志转化为可重置闭环环境，同时把感知残差按控制相关条件拆解；机器人操作则将不确定性和局部接触几何显式接入策略。导航从持久物理接口扩展到开放场景工具使用，移动自治的共通挑战仍是真机可靠性、条件变化和失败恢复。
+本期从占据场、区域搜索记忆到跨机器人链路测量，研究重心正在从单帧预测延伸到可维护、可执行的长期状态。硬件和世界模型分别尝试降低触觉数据采集与动作训练成本；跨设备、跨场景和闭环实机仍是关键验证缺口。
 
 ---
 
-# GitHub Trending 开源趋势晨报｜2026-12-25
+# GitHub Trending 开源趋势晨报｜2026-12-26
 
-## 数据口径
+## 口径
 
-截至北京时间 2026-12-25 早间，以下总星数和日增均为第三方 [Hotfork 2026-12-24 日榜快照](https://hotfork.space/) 所显示的近似总数和日榜增量，并非 GitHub 实时 API 或严格滚动 24 小时计数。项目用途依据榜单描述；走红原因均为推测，star 增长本身不能证明质量或排除异常。
+以下数字是 [jastfan 第三方 Trending 汇总](https://github.com/jastfan/github-trending) 所展示的 **2026-12-25 日榜快照**：总星数为该快照值，增量为榜单标注的当日增长，并非本次实时 API 读数，也不保证严格滚动 24 小时。项目用途与语言来自榜单描述；走红原因均为推断，星数增长本身不能证明项目质量或排除异常行为。
 
-### [NVIDIA/NOCA](https://github.com/NVIDIA/NOCA)
+### [google-gemini/demolab](https://github.com/google-gemini/demolab)
 
-- **快照：** Python；约 11k stars，日榜 +2,957；计算机使用 Agent。
-- **用途：** 面向隔离目标机器的桌面、浏览器和终端工作流 Agent 与 CLI。
-- **走红原因（推测）：** 可执行的计算机操作和隔离环境契合 Agent 落地需求。
-- **适合：** 研究桌面自动化和受控执行环境的开发者。
-
-### [google/GNM](https://github.com/google/GNM)
-
-- **快照：** Python；约 9.0k stars，日榜 +2,312；人体建模与感知。
-- **用途：** 参数化人体模型和感知工具生态，首先提供 GNM Head。
-- **走红原因（推测）：** 人体建模组件可用于视觉、动画与空间交互研究。
-- **适合：** 视觉感知、数字人及三维研究人员。
-
-### [NVIDIA/garak](https://github.com/NVIDIA/garak)
-
-- **快照：** Python；约 13k stars，日榜 +1,025；模型安全。
-- **用途：** 大语言模型漏洞扫描工具。
-- **走红原因（推测）：** 团队将模型评估扩展至安全行为时需要可重复测试工具。
-- **适合：** 模型评测、安全工程与 AI 平台团队。
-
-### [fastrepl/anarlog](https://github.com/fastrepl/anarlog)
-
-- **快照：** Rust；约 14k stars，日榜 +802；本地优先生产力。
-- **用途：** 本地优先会议 AI 记事工具，榜单描述包括本地 SQLite 和自带模型密钥。
-- **走红原因（推测）：** 用户重视会议数据控制和轻量工作流。
-- **适合：** 需要自主管理会议资料的个人和团队。
-
-### [deepseek-ai/3FS](https://github.com/deepseek-ai/3FS)
-
-- **快照：** C++；约 13k stars，日榜 +568；分布式基础设施。
-- **用途：** 面向 AI 训练与推理负载的高性能分布式文件系统。
-- **走红原因（推测）：** 模型训练数据吞吐和共享存储成本受到持续关注。
-- **适合：** 训练集群、存储系统和基础设施工程师。
-
-### [earendil-works/pi](https://github.com/earendil-works/pi)
-
-- **快照：** TypeScript；约 129k stars，日榜 +526；Agent 开发工具。
-- **用途：** 提供统一 LLM API、Agent 循环、终端界面及编码 Agent CLI 的工具包。
-- **走红原因（推测）：** 可组合的 Agent 运行组件有助于开发者定制工作流。
-- **适合：** 构建或扩展编码 Agent 的工程师。
+- **快照：** 10,047 stars，日增 882；JavaScript／Agent Skills。收集用于制作和复现 Gemini 演示的技能、提示词及脚本。
+- **推断与适合人群：** 可复用演示流程可能吸引模型应用开发者；适合构建或复现多模态演示的团队。需检查对具体模型和工具的依赖。
 
 ### [alibaba/open-code-review](https://github.com/alibaba/open-code-review)
 
-- **快照：** Go；约 60k stars，日榜 +414；代码审查。
-- **用途：** 将确定性规则流水线与 LLM Agent 结合，提供行级评论及多语言规则。
-- **走红原因（推测）：** 团队希望把自动审查嵌入既有代码流程并保持规则可控。
-- **适合：** 维护大型代码库和审查流水线的团队。
+- **快照：** 61,195 stars，日增 455；Go／代码审查。项目描述为结合确定性流水线、规则与 LLM agent 的代码审查工具，支持行级评论和兼容接口。
+- **推断与适合人群：** 规则与模型组合回应自动审查的精度和覆盖需求；适合维护多语言代码库的工程团队，采用前应评估误报与数据外发。
 
-### [n8n-io/n8n](https://github.com/n8n-io/n8n)
+### [mlflow/mlflow](https://github.com/mlflow/mlflow)
 
-- **快照：** TypeScript；约 215k stars，日榜 +139；工作流自动化。
-- **用途：** 支持自托管或云端、可视化编排、自定义代码与 AI 能力的工作流平台；项目采用 fair-code，使用时应核对其许可。
-- **走红原因（推测）：** 现成集成与可视化编排降低自动化接入成本。
-- **适合：** 自动化工程师、运营团队和内部工具构建者。
+- **快照：** 30,241 stars，日增 95；Python／AI 工程平台。提供模型和 agent 应用的调试、评估、监控及优化能力。
+- **推断与适合人群：** 团队从演示走向生产后需要可观察性和评估，可能带来持续关注；适合管理模型实验与生产应用的团队。
 
-## 社区趋势
+### [BerriAI/litellm](https://github.com/BerriAI/litellm)
 
-榜单同时包含执行型 Agent、模型安全、可组合开发工具和训练存储，反映社区对实际交付路径的关注；本地会议记录与工作流编排体现数据控制和可接入性需求。榜单是发现样本，不能据此判断整个社区的使用规模或安全性。
+- **快照：** 66,000 stars，日增 267；Python／模型网关。项目提供统一模型 API、成本跟踪、负载均衡、日志和防护功能。
+- **推断与适合人群：** 多模型接入与成本治理需求可能推动采用；适合维护多个模型供应商的应用与平台团队。不同提供商的兼容性仍需测试。
 
----
+### [googlecolab/google-colab-cli](https://github.com/googlecolab/google-colab-cli)
+
+- **快照：** 5,121 stars，日增 111；Python／开发工具。CLI 用于与 Google Colab 运行时交互。
+- **推断与适合人群：** 命令行工作流与远端算力结合可能吸引开发者；适合已有 Colab 工作流且希望脚本化操作的研究者。
+
+### [nv-tlabs/kimodo](https://github.com/nv-tlabs/kimodo)
+
+- **快照：** 4,814 stars，日增 30；Python／动作生成。项目提供面向高质量人类及人形动作生成的运动学动作扩散模型实现。
+- **推断与适合人群：** 动作生成与人形机器人数据需求可能贡献关注；适合动作合成、动画和机器人研究者，需单独检查数据许可和实机可执行性。
+
+### [thesysdev/openui](https://github.com/thesysdev/openui)
+
+- **快照：** 25,799 stars，日增 301；TypeScript／生成式界面。项目描述为生成式 UI 的开放标准。
+- **推断与适合人群：** agent 输出从文本扩展到交互界面的需求可能推动关注；适合探索动态界面协议的前端与 AI 应用开发者。
+
+## 趋势与社区偏好
+
+本期可观察到 agent 的开发链条继续扩展：演示资产、代码审查、统一模型网关和评估监控都获得关注；生成式界面及动作生成则把输出扩展到交互和物理动作。以上是对榜单结构的解释，并不能证明每个项目的涨星由这些原因造成。
 
 ## 历史归档
+
+- 2026-12-26：[arXiv](reports/2026-12-26/arxiv.md)｜[GitHub Trending](reports/2026-12-26/github-trending.md)
 
 - 2026-12-25：[arXiv](reports/2026-12-25/arxiv.md)｜[GitHub Trending](reports/2026-12-25/github-trending.md)
 
