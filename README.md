@@ -1,112 +1,110 @@
 # 自动驾驶、机器人与开源趋势日报
 
-## 最新一期｜2026-12-28
+## 最新一期｜2026-12-29
 
-- [arXiv 独立报告](reports/2026-12-28/arxiv.md)
-- [GitHub Trending 独立报告](reports/2026-12-28/github-trending.md)
+- [arXiv 独立报告](reports/2026-12-29/arxiv.md)
+- [GitHub Trending 独立报告](reports/2026-12-29/github-trending.md)
 - [分类趋势总结](CATEGORY_SUMMARY.md)
 
 以下直接展示本期两份报告正文。
 
-# arXiv 自动驾驶、机器人与具身智能晨报｜2026-12-28
+# arXiv 自动驾驶、机器人与具身智能晨报｜2026-12-29
 
-## 日期与证据口径
-
-本期回溯 **2026-12-24 UTC 提交的 v1**，并非 12 月 28 日新投稿。论文为预印本；数字为作者报告。近期未找到满足去重和证据要求的新自动驾驶论文，本期不强行凑数。
+本期回溯 **2026-12-24 UTC 提交的 v1**：arXiv API 最新可索引 cs.RO 批次仍为该日，并非今日新稿；与仓库历史报告去重。论文均为预印本，结果为作者报告。
 
 ## 自动驾驶
 
-本期暂无符合上述条件的新选题；多智能体导航的通信效率问题可供驾驶协作研究参考，但其室内实验不能直接外推至道路。
+### [Applications of world models in autonomous driving](https://arxiv.org/abs/2612.40879)
+
+- **作者／时间：** Zhengxian Chen、Pengyi Xiao、Boqi Li 等；2026-12-24 UTC v1。
+- **问题与机制：** 综述驾驶世界模型在数据生成、表征、仿真和规划中的不同要求，比较传感器、结构化场景与潜状态表示，以及滚动预测如何累积误差。提出按用途报告“可信滚动预测时域”，并将动作条件响应与递归滚动分别评估。
+- **证据与价值：** 作者整理现有基准中视觉逼真度、轨迹遵循和闭环性能不一致的证据；这是综述与评估建议，并非宣称新方法在某一数据集提升。它有助于避免用漂亮视频代替驾驶反事实可靠性。
+- **局限／跟进：** 可信时域的阈值和跨场景验证仍依赖具体任务，需对安全关键长尾情形验证。
 
 ## 机器人／具身智能
 
-### [ProDigi: Towards Generalized Dexterous Manipulation with Agentic Policies](https://arxiv.org/abs/2612.41434)
+### [WAM Beats VLA on Most Tasks in a Controlled Comparison](https://arxiv.org/abs/2612.41454)
 
-- **作者／时间：** Sooyoung Kim、Nicolas Dickenmann、Sai Haneesh Allu、Daniel Wu、Jack Xu、Ankit Goyal；Proception AI；2026-12-24 UTC v1。
-- **问题与机制：** 通用语言模型控制双臂灵巧手时需同时协调躯干和众多关节。ProDigi 在见到任务之前，用机器人模型、相机标定和运动检查工具自行编写并测试感知、规划和抓取代码；执行时根据图像和关节状态逐秒规划 57 个关节并观察反馈。
-- **实验与价值：** 新建的 RoboLab-Dex 仿真 120 项任务中成功 110 项（91.7%），计分修正后 113 项；真机五类任务 15 次试验成功 12 次。预先构建可复用的执行工具使通用推理能接入复杂身体。
-- **局限／跟进：** 仿真对比使用的原基准机器人构型不同，数字不能视为严格同体对比；真机样本少，需扩大任务和重复次数。
+- **作者／时间：** Ying Wu、Boxuan Dong、Heshuai Li 等；2026-12-24 UTC v1。
+- **问题与机制：** 比较世界动作模型与 VLA 时，骨干、动作头和数据常一起改变。作者使用相近规模的视频及视觉语言骨干、相同设计的 638M flow-matching 动作专家、相同示范与训练计划；WAM 仅训练时预测未来帧，推理直接从当前观测输出动作。
+- **实验与价值：** 三个基准共 114 任务中 WAM 赢 62、平 20；四项真机任务标准条件成功率 78% 对 72%，干扰条件 40% 对 26.67%。去除视频监督后 WAM 在六种设置均落后，提示未来视觉监督是重要因素。
+- **局限／跟进：** 骨干仍不同，不能把差距完全归因模型范式；真机仅四项任务，需更多骨干和数据规模复核。
 
-### [RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents](https://arxiv.org/abs/2612.41437)
+### [GroundedRUA: Local Physical Grounding for Long-Horizon Robot-Use Agents](https://arxiv.org/abs/2612.41331)
 
-- **作者／时间：** Zhexuan Xu、Yuchen Yan、Zuojun Li 等；2026-12-24 UTC v1。
-- **问题与机制：** 单一仿真器训练容易限制跨机器人泛化。系统通过统一 3D 感知、动作分块及坐标接口支持跨构型探索；异步基础设施处理不同任务时长，DAGPO 配合渐进课程及异步策略优化训练。
-- **实验与价值：** 训练覆盖 7 个模拟器、5 个物理引擎、10 种构型和 13,890 个场景；作者报告四个操作基准平均成功率 80.0%，并在四种真实平台上零样本迁移。值得关注异构环境规模化与执行接口共同设计。
-- **局限／跟进：** 真机任务覆盖仍有限，灵巧手和触觉未得到充分验证；大型模型时延和训练成本也影响部署。
+- **作者／时间：** Yuanshuai Li、Yuping Yan、Yunqi Zhao 等；2026-12-24 UTC v1。
+- **问题与机制：** 长任务的相机和控制状态未必暴露可达性、真实物理效果和修复对既有进度的破坏。系统以机器人自有观测和局部状态构造确定性计算：行动前检查耦合可达性，行动后诊断停滞和不确定抓取，并保护之前的任务进度；基础模型冻结，无需策略训练。
+- **实验与价值：** BEHAVIOR-1K 的 100 任务、300 回合成功率 70.7%，作者称同推理预算下高于先前通用 agent 21 个百分点；两次独立尝试 Pass@2 为 78.0%。消融中去掉动作物理检查与进度保持，20 任务完成率从 75% 降至 30%。
+- **局限／跟进：** 主要量化结果在仿真；虽然报告迁移至轮式双臂机器人，摘要未给真机统计，需查完整实验和扩展真实场景。
 
-### [EquiKey: Object-Centric SE(3)-Equivariant Keypose Guidance for One-Shot VLA Adaptation](https://arxiv.org/abs/2612.40587)
+### [AWKN-Mark: A Stage-Level Benchmark for Whole-Body Humanoid Loco-Manipulation with Real-to-Sim Validation](https://arxiv.org/abs/2612.41209)
 
-- **作者／时间：** Zhian Su、Wei Yu、Yicheng Ma、Xidan Zhang、Weijie Kong、Huixu Dong；2026-12-24 UTC v1。
-- **问题与机制：** 一次示范难以让通用 VLA 可靠推断新物体的精确三维姿态。EquiKey 从单条示范学习以物体为中心、对三维刚体变换等变的稀疏关键姿态；这些目标按时间输入冻结的关键姿态条件 VLA，后者根据实时观测生成连续动作。
-- **实验与价值：** RoboTwin 2.0 的 10 项新任务中 Easy／Hard 平均成功率 77.1%／76.9%；真实新任务一次示范成功率 73.3%，对照最强基线 18.3%。几何关键姿态为语义模型和精细控制提供可解释接口。
-- **局限／跟进：** 数据域和物体姿态估计误差可能影响关键姿态；需测试遮挡、长任务及更多实体机器人。
+- **作者／时间：** Haoyin Fan、Yifan Zhang、Xu Yang 等；2026-12-24 UTC v1。
+- **问题与机制：** 整体成败无法说明人形机器人在哪个阶段失败。基准针对 EngineAI T800 Pro 建立 18 项任务、62 个计分阶段与 1,800 条遥操作示范；满足物理条件后自动推进下一指令，不中断执行。
+- **实验与价值：** 六方法共 4,320 次仿真中，61 组整体成功率相同的成对比较有 48 组能由阶段得分区分；两种方法的四项任务真机排序与仿真一致。为诊断技能瓶颈和筛选策略提供更细粒度工具。
+- **局限／跟进：** 真实对照仅两方法四任务；单一机器人构型和校准场景不能保证对其他硬件的排名也有效。
 
-## 交叉方向：导航、空间记忆与协作
+## 交叉方向：SLAM 与系统
 
-### [Seasoned Place: Benchmarking Spatial Understanding for Seasoned Robots](https://arxiv.org/abs/2612.41439)
+### [HyViGS-SLAM: Hybrid Gaussian Splatting SLAM with Classical Visual-Inertial Estimation and Geometric Foundation Model](https://arxiv.org/abs/2612.41122)
 
-- **作者／时间：** Jonguk Cheon、Jeonghwa Heo、Seokjin Park 等；首尔大学、KAIST；2026-12-24 UTC v1。
-- **问题与机制：** 长期服务机器人需要理解活动如何改变物体位置，而非只存一张静态地图。基准记录两个真实房间的 180 个有序时段、362 个物体实例、RGB-D／激光／惯性数据，以及持续身份、6DoF 位姿和事件标签；五项任务评估地图、位置预测及事件推断。
-- **实验与价值：** 当时间与事件对应关系被打乱时，历史和时间基线加入事件信息，变化物体所在容器的预测准确率从 39.5% 升至 79.9%。该基准把长期记忆的时间规律与活动因果线索分开评估。
-- **局限／跟进：** 仅两个房间，活动按脚本重演；对自然生活、多地点及自动事件识别的泛化仍待验证。
+- **作者／时间：** Junxiang Pang、Lipu Zhou；2026-12-24 UTC v1。
+- **问题与机制：** 稠密高斯地图要兼顾定位、渲染和算力。异步架构让经典视觉惯性估计提供实时位姿，几何基础模型提供稠密先验，高斯地图按批扩展优化，并将密度控制与迭代次数解耦。
+- **实验与价值：** 多个真实数据集上报告有竞争力的定位和渲染；ORI R03–R05 序列帧率为所报告 VINGS-Mono 与 VIGS-SLAM 的 2.36–3.02 倍，GPU 峰值内存低 57.9%–71.8%。模块化设计值得资源受限导航系统关注。
+- **局限／跟进：** 数值限定在指定序列与对比设置，不能直接代表所有硬件；代码标称将发布，需验证异步延迟与长期地图稳定性。
 
-### [MAC-Nav: Multi-Agent Collaborative Navigation via Text-Based Reasoning Trace Sharing](https://arxiv.org/abs/2612.40565)
+### [From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf](https://arxiv.org/abs/2612.40954)
 
-- **作者／时间：** Li Wang、Yi Gao、Yasin Yazicioglu；美国东北大学；2026-12-24 UTC v1。
-- **问题与机制：** 多智能体探索需要共享信息，但完整地图和集中规划有成本。免训练方法将推理文本解析为位置、已探索区、物体、目标状态和意图五类字段，协调器周期性注入伙伴提示，并处理否定信息。
-- **实验与价值：** Habitat-Sim 的 13 个 HM3D 室内场景中，双智能体成功率由 73.3% 升至 90.0%，探索重叠减少 38.3%；但 SPL 从 0.733 降至 0.282，成功所需步数由 19.0 增至 33.8。它清楚展示协作覆盖与路径效率的权衡。
-- **局限／跟进：** 结果来自特定模型和室内仿真；文本同步延迟、坐标歧义及真实机器人通信中断需检验。
+- **作者／时间：** Yichong Zhang、Jiayi Qian、Yanxiang Zhu 等；2026-12-24 UTC v1。
+- **问题与机制：** 单看模型推理时延会遗漏高层策略和低层控制共用 GPU 时的干扰。EmbodiedPerf 同时规定推理、任务时延、能耗与任务结果的测量，建立成本模型，并用 Policy Backbone 协调共享 GPU 上的策略执行。
+- **实验与价值：** 在 Jetson Thor、H100、Jetson Orin 上，相比未协调并发，控制 P99 响应时间分别最多降低 5.8、3.0、2.8 倍；闭环仿真人形落地成功从 28/50 提升至 47/50。说明部署评测必须连接调度和物理任务。
+- **局限／跟进：** 落地结果是仿真且取决于工作负载；不同硬件、负载组合与真实电池约束需复测。
 
 ## 趋势
 
-几何关键姿态、可执行工具与异构仿真接口成为连接通用模型和物理动作的具体中间层；长期自治评价开始拆分时间与事件信息。多智能体成功率提升不等于执行效率提升，实验应同时报告路径与通信成本。
+世界模型的价值正从视觉生成转向可验证的动作条件预测；操作系统则越来越重视局部物理闭环、阶段诊断与共享算力下的控制尾延迟。上述均为单期研究信号，不能直接推断实车或规模化部署效果。
 
-# GitHub Trending 开源趋势晨报｜2026-12-28
+# GitHub Trending 开源趋势晨报｜2026-12-29
 
-## 数据口径
+数据为 [CopoHub 2026-12-28 日榜归档](https://github-trending.top/en/daily/2026-12-28) 的总 star 与当天榜单增量快照，不是 12 月 29 日实时计数；榜单窗口由第三方归档提供，热度不等同质量或安全认证。项目用途依榜单描述，走红原因均为编辑推测。
 
-以下数字是 [githubtrending.today 的 GitHub Trending 快照](https://githubtrending.today/)，采集于 **2026-12-27 07:52 UTC**；周榜来自[同一时刻的周榜](https://githubtrending.today/weekly/)。总星数为该时点快照，并非实时值；日增为 GitHub 榜面“today”，不保证严格滚动 24 小时，周增为 GitHub 的七天口径。走红原因均为基于功能与榜单的推断，不代表已验证传播来源。
+### [Thysrael/Horizon](https://github.com/Thysrael/Horizon)
 
-### [google/GNM](https://github.com/google/GNM)
+- **快照：** Python；20,996 stars，日榜 +1,579；类别：信息聚合／生产力。
+- **用途：** 收集信息并生成中英文 AI 新闻简报。**推测原因：** 用户希望将多源信息压缩为个人简报。**适合：** 研究人员和自托管信息流用户。
 
-- **Python｜人体建模与感知：** 10,294 stars，周增 7,764。项目构建参数化人体模型与感知生态，首个方向为 GNM Head。
-- **推断／适合：** 人体三维表达与视觉模型需求可能推动关注；适合研究数字人、三维感知的开发者。星数不能证明模型适用特定场景。
+### [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach)
 
-### [deepseek-ai/3FS](https://github.com/deepseek-ai/3FS)
-
-- **C++｜基础设施：** 12,913 stars，周增 2,021。面向 AI 训练和推理负载的高性能分布式文件系统。
-- **推断／适合：** 大规模训练的数据吞吐需求可能推动关注；适合存储系统和训练平台团队，实际收益须结合硬件和负载测试。
+- **快照：** Python；126,639 stars，日榜 +1,913；类别：Agent 工具。
+- **用途：** 为 agent 提供多个平台的读取和搜索 CLI。**推测原因：** 编码 agent 需要统一外部信息入口。**适合：** 构建检索工作流的开发者；接入前应核查目标平台权限及依赖。
 
 ### [google/or-tools](https://github.com/google/or-tools)
 
-- **C++｜优化工具：** 15,519 stars，日增 207。Google 的运筹优化工具集，支持约束、调度与路径等问题。
-- **推断／适合：** 对规划和资源分配的通用需求可能带来持续关注；适合物流调度、优化建模和机器人规划开发者。
-
-### [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action)
-
-- **TypeScript｜开发工具：** 11,105 stars，日增 253。把 Claude Code 工作流接入 GitHub Actions。
-- **推断／适合：** 编码代理进入代码协作流程可能带动关注；适合维护自动化工作流的仓库团队，使用前应检查工作流权限。
-
-### [future-agi/future-agi](https://github.com/future-agi/future-agi)
-
-- **Python｜AI 工程：** 6,678 stars，日增 906。项目提供 agent 与 LLM 应用的追踪、评估、模拟、数据集和网关等能力，支持自托管。
-- **推断／适合：** 将开发与上线评测放在一个平台的需求可能推动增长；适合需要比较和监控模型应用的工程团队。
+- **快照：** C++；15,942 stars，日榜 +649；类别：优化／开发工具。
+- **用途：** 运筹优化工具，覆盖约束规划等问题。**推测原因：** 路径、调度等实用问题仍有成熟求解器需求。**适合：** 物流、调度和规划工程师。
 
 ### [opendatalab/MinerU](https://github.com/opendatalab/MinerU)
 
-- **Python｜数据处理：** 86,589 stars，日增 71。将 PDF、Office 等复杂文档转换为适合模型处理的 Markdown／JSON。
-- **推断／适合：** 文档解析是检索和 agent 数据准备的共同瓶颈，可能解释持续关注；适合建设文档检索或数据摄取流程的团队。
+- **快照：** Python；87,146 stars，日榜 +963；类别：文档数据处理。
+- **用途：** 将 PDF、Office 等复杂文档转换为面向模型的 Markdown／JSON。**推测原因：** agent 和检索系统需要结构化文档输入。**适合：** 知识库及文档管线开发者。
 
-### [fastrepl/anarlog](https://github.com/fastrepl/anarlog)
+### [google-gemini/demolab](https://github.com/google-gemini/demolab)
 
-- **Rust｜生产力：** 14,731 stars，周增 3,827。本地优先的 AI 会议笔记工具，使用本地 SQLite 并支持自带模型服务密钥。
-- **推断／适合：** 对会议记录可控性和本地数据的需求可能推动增长；适合关注笔记工作流和数据存储位置的个人与团队。
+- **快照：** JavaScript；11,290 stars，日榜 +504；类别：Agent skills／开发工具。
+- **用途：** 汇集构建和复现 Gemini 演示的 skills、提示与脚本。**推测原因：** 可复用的演示工作流降低原型开发成本。**适合：** 多模态原型开发者；运行脚本前应检查来源与权限。
+
+### [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge)
+
+- **快照：** Python；8,947 stars，日榜 +770；类别：游戏工具／Agent skills。
+- **用途：** 使用 agent 工作流生成二维游戏角色、动作、地图及可玩内容。**推测原因：** 素材生产可以直接嵌入编码流程。**适合：** 独立游戏开发和原型设计人员。
 
 ## 趋势
 
-社区同时关注代理开发的执行、评估和文档输入链路；AI 基础设施与人体三维建模也在周榜获得关注。榜单反映短期关注而非质量认证或真实使用量。
+本期样本偏向 agent 的外部数据入口、可复用工作流和文档结构化，同时传统优化工具仍有稳定需求。走红归因是推测，榜单不能证明使用量、项目成熟度或 star 的真实性。
 
 ## 历史归档
+
+- 2026-12-29：[arXiv](reports/2026-12-29/arxiv.md)｜[GitHub Trending](reports/2026-12-29/github-trending.md)
 
 - [2026-12-28 arXiv](reports/2026-12-28/arxiv.md) · [GitHub Trending](reports/2026-12-28/github-trending.md)
 
