@@ -1,118 +1,121 @@
 # 自动驾驶、机器人与开源趋势日报
 
-## 最新一期｜2026-12-31
+## 最新一期｜2027-01-01
 
-- [arXiv 独立报告](reports/2026-12-31/arxiv.md)
-- [GitHub Trending 独立报告](reports/2026-12-31/github-trending.md)
+- [arXiv 独立报告](reports/2027-01-01/arxiv.md)
+- [GitHub Trending 独立报告](reports/2027-01-01/github-trending.md)
 - [分类趋势总结](CATEGORY_SUMMARY.md)
 
 以下直接展示本期两份报告正文。
 
-# arXiv 自动驾驶、机器人与具身智能晨报｜2026-12-31
+# arXiv 自动驾驶、机器人与具身智能晨报｜2027-01-01
 
-本期回溯 2026-12-25—28 UTC 首次提交的论文，含一篇 12-29 更新版本；日期依据 arXiv 原始记录，并非当日新稿。结果均为作者报告，预印本尚待独立复核。
+本期回溯 2026-12-26—28 UTC 首次提交的论文，并非当日新稿；作者结果来自预印本，尚待独立复核。已与本仓库历史报告按 arXiv 编号去重。
 
 ## 自动驾驶
 
-### [DAP-R2: Autoregressive Driving Policies via Reinforcement Learning and Test-Time Reflection](https://arxiv.org/abs/2612.43249)
+### [Agentic Iterative Training of Driving Controllers on Imperfect Behaviors](https://arxiv.org/abs/2612.42925)
 
-- **作者／时间：** Bin Zhang、Ruixun Liu、Bowen Ye、Hang Zhao；2026-12-27 UTC v1。
-- **问题：** 自回归动作 token 的监督模仿目标与闭环驾驶的安全指标不一致。
-- **机制与创新：** 训练时以未来鸟瞰图预测提供密集监督，部署时只展开动作；用与指标对齐的无 critic 强化学习优化策略，并在 token 层引入轻量风险反思以修正动作。
-- **实验与价值：** 作者报告 NAVSIM v1 PDMS 94.0、v2 EPDMS 91.1；展示把生成式离散动作预测转成闭环优化策略的路径。
-- **局限／跟进：** 结果为基准分数，不能推断真实道路安全；应核查反思模块的延迟、闭环误差及长尾表现。
+- **作者／时间：** Yuang Geng、Jianan Gu、Zhongzheng Ren Zhang 等；2026-12-26 UTC v1。
+- **问题：** 人类驾驶示范含错误动作，人工过滤费力，还可能误删有价值的罕见行为。
+- **机制与创新：** 智能体串联数据整理、训练、部署、再收集和超参选择；视觉—动作自编码器无监督打分，依据分布与部署反馈调整阈值，只把灰区交给视觉语言模型复核。
+- **实验与价值：** DonkeyCar 实验报告初始检测 AUC 0.94，四轮部署横向误差从 0.13 降至 0.09 米；最终较固定规则最多下降 10%，四轮选择性复核比一次全数据 VLM 清洗少用 92% token。提供将数据质量反馈纳入驾驶训练闭环的实例。
+- **局限／跟进：** 小型车辆与受控场地不能代表真实道路；需检查罕见危险场景误删率和跨域阈值稳定性。
 
-### [RaTrack2: Revisiting Moving Object Detection and Tracking with 4D Radar Point Cloud](https://arxiv.org/abs/2612.42403)
+### [DriveMem: Graph Memory for Experience-Guided Trajectory Selection in Autonomous Driving](https://arxiv.org/abs/2612.42869)
 
-- **作者／时间：** Aldrich Zhijun Pan、Hantao Zhong；2026-12-25 v1，12-29 UTC 更新 v2。
-- **问题：** 动态目标跟踪往往依赖类别标签和三维框，雷达点稀疏时可能引入额外误差。
-- **机制与创新：** 以跨帧多普勒特征轻量网络分割运动点，采用尺寸感知聚类和卡尔曼滤波关联，按统一点级口径评估，而非先拟合三维框。
-- **实验与价值：** View-of-Delft 上报告 HOTA 88.7、sAMOTA 96.8；最佳框方法为 69.7、80.5；网络 0.52M 参数、笔记本 GPU 约六分钟训练。适合关注低成本动态感知的读者。
-- **局限／跟进：** 点级指标与标准框级跟踪不能直接互换；需跨雷达、天气和密集交通场景验证。
+- **作者／时间：** Haipeng Liu、Ben Lu、Huimin Wang 等；2026-12-26 UTC v1。
+- **问题：** 多模态规划器有多条候选轨迹，却难以可靠选出安全有效的一条。
+- **机制与创新：** 离线评估候选，把成功选择及更优替代组织成按驾驶条件索引的图记忆；推理时稀有度感知检索原型，残差评估器融合场景与轨迹特征预测相对收益，再由风险门控限制安全分数下降后才允许切换。
+- **实验与价值：** 作者报告 NAVSIM v1 的 PDMS 91.6、v2 的 EPDMS 88.1，以及 NAVHARD 的 combined EPDMS 24.67；无需重训基础规划器即可利用历史评估经验。
+- **局限／跟进：** 无法产生候选集之外的轨迹；离线评分与风险阈值的可靠性、真实闭环安全仍需验证。
 
 ## 机器人／具身智能
 
-### [PointmapVLA: Scaling Robot Learning with Robot-Centric Pointmaps](https://arxiv.org/abs/2612.43639)
+### [AnchorWAM: Imagining Key Events for Faster and Reliable Robotic Manipulation](https://arxiv.org/abs/2612.42918)
 
-- **作者／时间：** Dongyoon Hwang、Dongjin Kim、Byungkun Lee 等；2026-12-27 UTC v1。
-- **问题：** 二维图像不直接提供操作所需的度量三维几何，预训练视觉语言模型也缺乏理解点图的先验。
-- **机制与创新：** 把机器人坐标系点图配对到示范与空间问答，同时监督三维定位、空间关系和动作；构建 210.3K 机器人示范及 10.7M 三维问答训练样本。
-- **实验与价值：** 作者报告 LIBERO 99.0%、LIBERO-Plus 92.4%、RoboCasa 78.2%，真机在未见高度、光照和视角下超过比较基线；说明显式几何与动作联合预训练值得关注。
-- **局限／跟进：** 依赖点图质量及坐标标定，需核验深度噪声、遮挡和跨机器人迁移。
+- **作者／时间：** Jiaming Huang、Sicheng He、Sunlai Chen 等；2026-12-26 UTC v1。
+- **问题：** 固定示范节奏既拖慢动作，又可能在抓取、释放等关键事件附近因提速而失败。
+- **机制与创新：** 远离事件时逐步拉大训练目标间隔，关键事件附近保留原速；锚点 token 预测下一关键帧的视觉特征，并同时引导未来帧预测和动作专家，推理时不生成未来帧。
+- **实验与价值：** LIBERO、LIBERO-Plus 和 RoboCasa 的每次成功所需模型调用减少 23.7%—35.3%；真机完成时间从 40.1 降到 26.3 秒，成功率从 75% 升到 90%。说明可按事件风险分配控制时间。
+- **局限／跟进：** 关键事件识别及其标注成本、复杂接触和分布外任务的稳定性仍需检验。
 
-### [VGN: Value-Guided Navigation from RGB for Robot Motion Planning](https://arxiv.org/abs/2612.43132)
+### [Multi-Arm Coordination With Unknown Payloads Using Self-Organizing Rough Neural Networks](https://arxiv.org/abs/2612.42899)
 
-- **作者／时间：** Md. Al-Masrur Khan、Mahmoud Ali、Lantao Liu；2026-12-27 UTC v1。
-- **问题：** 单目导航既需要可通行性，又难以低成本获得交互或轨迹监督。
-- **机制与创新：** 用视觉基础模型和经典规划器从静态 RGB 图像生成稠密可通行性与到目标代价伪标签，训练与下游规划器解耦的表示，无需机器人交互采样轨迹。
-- **实验与价值：** 作者在多个户外数据集、闭环仿真与 Unitree Go2 真机上报告有效的局部规划；摘要未给统一数值，因此不作量化比较。该结构便于研究低成本视觉导航。
-- **局限／跟进：** 伪标签误差与单目深度歧义可能传播到规划；应测试湿滑地面、遮挡和新地形。
+- **作者／时间：** Abderraouf Maoudj、Brahim Brahmi、Abdelaziz Khater 等；2026-12-26 UTC v1。
+- **问题：** 未知负载造成跟踪误差，固定安全裕量降低共享工作区的多臂效率。
+- **机制与创新：** 各臂力矩环中的自组织粗糙神经网络估计未建模力矩区间，仅在跟踪足够准确的区域积累可信度并缩小裕量，且不低于实测误差；协调图据此决定前进、等待或延后。
+- **实验与价值：** 作者报告最多十臂的文献基准、负载变化和真实工作站迁移实验；相较按数据覆盖直接缩小的裕量，其可信裕量在负载改变后较少被突破，并证明给定裕量内的安全性和活性。
+- **局限／跟进：** 理论保证依赖误差处于裕量内；应检查突发负载、传感延迟与真机规模扩展。
 
-## 交叉方向：视觉注意力与导航
+## 交叉方向：导航、操作与世界模型
 
-### [Learning Task-Relevant Gaze for Robust Visual Navigation](https://arxiv.org/abs/2612.42457)
+### [Where to Stand for Manipulation](https://arxiv.org/abs/2612.44096)
 
-- **作者／时间：** Seongjun Bae、Junyoung Kim、Seongil Hong、Jungill Kang；2026-12-26 UTC v1。
-- **问题：** 行为克隆可能依赖环境变化后失效的视觉线索，专家轨迹并不提供注视标注。
-- **机制与创新：** FoveaNav 的注视策略选择图像区域，导航 Transformer 对全图特征的交叉注意力重加权，同时保留周边上下文；交替用强化学习最小化专家轨迹预测误差、用行为克隆训练导航器。
-- **实验与价值：** 850 次室内外真机试验；四项分布外视觉变化任务中成功率 90%—100%，全图行为克隆为 0%—38%。展示无需人工注视标签的任务相关感知。
-- **局限／跟进：** 数字限于所测任务与扰动；需考察注意力选错、动态障碍及跨平台泛化。
+- **作者／时间：** Zehao Wu、Shoubin Chen、Xiandong Wu、Kai Zhang、Qingquan Li；2026-12-28 UTC v1。
+- **问题：** 移动机器人到达物体附近，并不意味着其站位足以完成后续操作。
+- **机制与创新：** StandReady 从单帧第一人称观测与指令预测可操作站位；训练时利用参考末端执行器轨迹评估候选站位，并用轨迹级奖励修正可供性监督，使导航终点受操作可行性约束。
+- **实验与价值：** 作者报告 RoboCasa 测试中，终点站位及下游操作成功率均优于比较基线，消融支持轨迹奖励和可行性修正；为导航与操作接口提供明确训练信号。
+- **局限／跟进：** 摘要未给出量化提升；依赖参考轨迹与仿真，需验证真实底盘定位、遮挡及跨平台迁移。
+
+### [AeroEVA: Unified World Modeling and VLM Policy Learning for Embodied Aerial Search](https://arxiv.org/abs/2612.44292)
+
+- **作者／时间：** Tianyi Gao、Danielle Beaulieu、Chih-Chuan Hsu 等；2026-12-28 UTC v1。
+- **问题：** 空中搜索需预测一次移动会揭示什么，同时结合任务目标和观测历史选择下一步。
+- **机制与创新：** 视觉塔按候选动作预测相邻区域的局部特征，文本状态转移与动作共同监督解码器；同一预测器还对候选动作相对目标打分，策略再判断何时采用一步预测与历史信息。
+- **实验与价值：** 作者报告模仿学习超过以往搜索方法，多轮强化学习将成功率优势扩大到近 20 个百分点；提出覆盖 13 种场景的 696 个 AeroTask 任务，并测试未见区域、文字及地面照片目标与灾害外观变化。
+- **局限／跟进：** 局部一步预测对长程遮挡与真实飞行动态的外推有限；需检验部署延迟、机载算力及安全避障。
 
 ## 趋势
 
-驾驶策略正将训练目标接近闭环指标，导航和操作则更明确地暴露几何、可通行性与任务相关视觉区域。上述结论来自不同基准，不能横向比较分数；真机安全和跨场景鲁棒性仍需验证。
+近期工作更重视可执行接口：驾驶用离线经验和风险门控筛选轨迹，移动操作把终点质量绑定后续任务，机器人控制按事件分配时间，空中搜索用可复用的一步预测辅助决策。这些作者报告的基准与小规模实验证据仍不能直接等同于真实环境安全。
 
-# GitHub Trending 开源趋势晨报｜2026-12-31
+# GitHub Trending 晨报｜2027-01-01
 
-以下数字来自 [The AI Gazette 2026-12-30 08:00 CET 快照](https://luongnv.com/news/trending/reports/2026-12-30.html)：总 star 为快照时值，“今日”增量为 GitHub Trending 显示的日窗口，并非经审计的滚动 24 小时。走红原因是编辑推断，不能仅凭 star 判定质量或排除操纵。
+数据为 [Noozlet 2026-12-31 GitHub Trending 日榜快照](https://noozlet.com/c/tech@noozlet.com/p/14946/trending-on-github-31-december-2026)所列 star 总数与当日增量，属于第三方记录，并非本次实时 API 计数；趋势榜不等于严格滚动 24 小时统计。用途以项目描述为依据，走红原因是推测，不能据 star 增长判断质量或真实性。
+
+### [cursor/plugins](https://github.com/cursor/plugins)
+
+- **快照：** 33,422 stars，日增 2,574；TypeScript／开发工具。
+- **用途：** Cursor 插件规范及官方插件。**推测走红原因：** 编码代理生态需要可复用的能力扩展。**适合：** 构建或维护 Cursor 工作流的开发者。
 
 ### [0x0funky/agent-sprite-forge](https://github.com/0x0funky/agent-sprite-forge)
 
-- **数据／类别：** 13,714 stars，日榜 +2,086；Python，创作类 agent skills。
-- **用途：** 从请求生成 2D 游戏角色、动作、地图及可在浏览器运行的游戏。
-- **原因推断／人群：** 可快速产出可见成果，适合独立游戏开发者和原型设计师。
+- **快照：** 15,263 stars，日增 2,326；Python／游戏素材与 agent skills。
+- **用途：** 通过 agent skills 将需求转为二维游戏角色、动作、地图等素材。**推测走红原因：** 可见的创作成果降低了试用门槛。**适合：** 独立游戏开发者和生成式素材实验者。
 
-### [Thysrael/Horizon](https://github.com/Thysrael/Horizon)
+### [mattpocock/skills](https://github.com/mattpocock/skills)
 
-- **数据／类别：** 24,132 stars，日榜 +1,197；Python，个人资讯工具。
-- **用途：** 用 AI 组织个性化新闻雷达。
-- **原因推断／人群：** 对信息过载的即时价值较易理解；适合需要筛选资讯的研究者和开发者。
+- **快照：** 362,865 stars，日增 1,689；Shell／编码技能。
+- **用途：** 面向软件工程的 agent skills 集合。**推测走红原因：** 开发者希望复用工程流程和任务指引。**适合：** 使用编码代理并愿意审核技能内容的工程团队。
 
-### [thisnick/agent-wechat](https://github.com/thisnick/agent-wechat)
+### [OpenBMB/VoxCPM](https://github.com/OpenBMB/VoxCPM)
 
-- **数据／类别：** 5,481 stars，日榜 +1,877；Rust，消息客户端和 agent 接口。
-- **用途：** 提供桌面、CLI、API 和 agent 场景的开源微信客户端替代方案。
-- **原因推断／人群：** 把消息工作流接到自动化工具有吸引力；适合研究消息集成的开发者，部署前需自行评估账户与数据权限。
-
-### [shinyobjectz/raea](https://github.com/shinyobjectz/raea)
-
-- **数据／类别：** 8,291 stars，日榜 +295；TypeScript，图形与视频开发工具。
-- **用途：** 通过 TypeScript、Solid 和 Three.js 制作视频、动态图形、3D 及游戏，使用本地 GPU 渲染。
-- **原因推断／人群：** 程序化媒介易与编码 agent 协作；适合前端开发者和动态设计团队。
-
-### [infiniflow/ragflow](https://github.com/infiniflow/ragflow)
-
-- **数据／类别：** 96,854 stars，日榜 +280；Go，检索与上下文基础设施。
-- **用途：** 为文档问答和 agent 构建检索增强上下文。
-- **原因推断／人群：** 文档解析与检索是生产系统常见需求；适合自托管知识库和 RAG 工程团队。
-
-### [Panniantong/Agent-Reach](https://github.com/Panniantong/Agent-Reach)
-
-- **数据／类别：** 130,699 stars，日榜 +1,676；Python，agent 数据访问工具。
-- **用途：** 为 agent 提供读取和搜索多个互联网平台的命令行入口。
-- **原因推断／人群：** 统一外部资料入口减少集成工作；适合研究助手和跨平台信息工具开发者，需核查各来源使用规则。
+- **快照：** 46,985 stars，日增 495；Python／语音生成。
+- **用途：** 多语言语音合成、声音设计及语音克隆模型。**推测走红原因：** 语音能力可嵌入多种交互产品。**适合：** 语音研究者及有授权音频应用开发者。
 
 ### [pbakaus/impeccable](https://github.com/pbakaus/impeccable)
 
-- **数据／类别：** 133,284 stars，日榜 +561；Rust，编码 agent 设计工具。
-- **用途：** 为编码 agent 提供设计指令及界面检查工具。
-- **原因推断／人群：** 生成界面后仍需一致的设计审查，适合产品设计师和前端团队；部分视觉检查需要渲染页面。
+- **快照：** 134,338 stars，日增 1,065；Rust／设计与编码代理。
+- **用途：** 为编码代理提供设计语言、审查与界面打磨指引。**推测走红原因：** AI 生成界面的视觉质量需要更明确的反馈。**适合：** 前端工程师及设计系统维护者。
+
+### [infiniflow/ragflow](https://github.com/infiniflow/ragflow)
+
+- **快照：** 97,387 stars，日增 635；Go／检索与 agent 上下文基础设施。
+- **用途：** 提供面向 agent 的检索增强生成及上下文处理能力。**推测走红原因：** 企业知识接入与长上下文管理需求持续。**适合：** 构建文档问答和检索应用的工程师。
+
+### [opendatalab/MinerU](https://github.com/opendatalab/MinerU)
+
+- **快照：** 90,082 stars，日增 403；Python／文档解析。
+- **用途：** 将 PDF、Office 等复杂文档转换为适合模型使用的 Markdown 或 JSON。**推测走红原因：** 可靠的数据摄取是检索与 agent 流程的共同瓶颈。**适合：** 数据工程师、研究人员及知识库维护者。
 
 ## 趋势
 
-榜单偏好能直接完成具体任务的 agent 工具：信息采集、媒体产出、界面审查与消息集成共同出现；检索基础设施仍受关注。日榜反映注意力，不能单独证明项目成熟度、持续活跃度或增长真实性。
+榜单偏好可直接安装或复用的代理扩展，以及将文档、语音和设计接入工作流的工具；这些推断仅描述所选快照，不能代表整个开源社区。采用第三方技能和插件前，应检查来源、权限及维护状态。
 
 ## 历史归档
+
+- **2027-01-01**：[arXiv](reports/2027-01-01/arxiv.md) · [GitHub Trending](reports/2027-01-01/github-trending.md)
 
 - 2026-12-31：[arXiv](reports/2026-12-31/arxiv.md) · [GitHub Trending](reports/2026-12-31/github-trending.md)
 
